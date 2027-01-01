@@ -170,7 +170,7 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
 #touchRing .tr-fg{stroke:var(--gold);stroke-dasharray:138.23;stroke-dashoffset:138.23}
 #touchRing .tr-ico{position:relative;font-size:17px;line-height:1;color:var(--gold-hi);
   text-shadow:0 1px 3px rgba(0,0,0,.6);transform:rotate(-8deg)}
-#touchRing.on .tr-fg{animation:ringFill .18s linear forwards}
+#touchRing.on .tr-fg{animation:ringFill .22s linear forwards}
 #touchRing.dig .tr-fg{stroke:var(--gold-hi);stroke-dashoffset:0}
 #touchRing.dig .tr-ico{animation:ringHit .2s ease-out}
 @keyframes ringFill{from{stroke-dashoffset:138.3}to{stroke-dashoffset:0}}
@@ -278,7 +278,8 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
 
 /* ── 가로 모드 (모바일 옆으로) ───────────────────────────── */
 @media (orientation:landscape) and (max-height:540px){
-  :root{--cell:clamp(26px,calc((100vw - 300px)/12 - 3px),38px)}
+  /* v2.1: 블록이 36종(5페이지)으로 늘어 가로에서도 핫바를 6×2 두 줄·44px 큰 칸으로 — 손가락으로 누르기 쉽게 */
+  :root{--cell:clamp(26px,calc((100vw - 359px)/6),44px)}
   #hud{top:calc(5px + var(--safe-t));gap:5px}
   .grp{padding:2px}
   .hbtn{width:29px;height:29px;font-size:14px}
@@ -291,12 +292,12 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
     grid-template-columns:repeat(2,46px);grid-template-rows:repeat(2,46px);gap:6px}
   #acts.fly{grid-template-columns:repeat(3,46px)}
   .act{width:46px;height:46px;font-size:11.5px;box-shadow:0 4px 12px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.05)}
-  #hotbar{bottom:calc(10px + var(--safe-b));grid-template-columns:repeat(12,var(--cell));gap:3px;padding:4px;border-radius:12px}
-  .slot{border-radius:7px}
+  #hotbar{bottom:calc(10px + var(--safe-b));grid-template-columns:repeat(6,var(--cell));gap:3px;padding:4px;border-radius:12px}
+  .slot{border-radius:9px}
   .slot canvas{width:calc(var(--cell) - 8px);height:calc(var(--cell) - 8px)}
-  #selName{bottom:calc(106px + var(--safe-b));font-size:12px;padding:3px 10px}
-  #pageChip{bottom:calc(62px + var(--safe-b));padding:2px}
-  #pageChip button{height:26px;min-width:48px;font-size:11px;padding:0 8px}
+  #selName{bottom:calc(158px + var(--safe-b));font-size:12px;padding:3px 10px}
+  #pageChip{bottom:calc(116px + var(--safe-b));padding:2px}
+  #pageChip button{height:30px;min-width:46px;font-size:11.5px;padding:0 8px}
   #hand{--hs:clamp(48px,16.2vh,70px);right:calc(8px + var(--safe-r));bottom:calc(clamp(116px,30vh,126px) + var(--safe-b));width:var(--hs);height:var(--hs)}
   #handBlock{width:calc(var(--hs) - 4px);height:calc(var(--hs) - 4px)}
   #handPick{right:calc(-2px + var(--safe-r));bottom:var(--safe-b);width:calc(var(--hs) * 1.2);height:calc(var(--hs) * 1.2)}
@@ -399,8 +400,9 @@ html.noskin #stick{display:none}
   <div id="pageChip" role="group" aria-label="블록 페이지">
     <button data-page="0" class="on" aria-pressed="true">1 기본</button>
     <button data-page="1" aria-pressed="false">2 추가</button>
-    <button data-page="2" aria-pressed="false">3 소품</button>
-    <button data-page="3" aria-pressed="false">4 생명</button>
+    <button data-page="2" aria-pressed="false">3 보석·색</button>
+    <button data-page="3" aria-pressed="false">4 소품</button>
+    <button data-page="4" aria-pressed="false">5 생명</button>
   </div>
   <div id="hotbar" role="toolbar" aria-label="블록 선택"></div>
 
@@ -438,7 +440,7 @@ html.noskin #stick{display:none}
         <div><b>시점</b><span>화면 아무 데나 드래그</span></div>
         <div><b>터치</b><span>블록 톡 탭 = 놓기 · 꾹 누르기 = 캐기 · 드래그 = 시점 회전</span></div>
         <div><b>확대</b><span>두 손가락으로 벌리거나 오므리기 · 상단 − 1.0× + · 컴퓨터는 마우스 휠</span></div>
-        <div><b>블록</b><span>핫바 1 기본 · 2 추가 · 3 소품(가구 12종) · 4 생명(사람·동물 소환)</span></div>
+        <div><b>블록</b><span>핫바 1 기본 · 2 추가 · 3 보석·색(양털·보석 12종) · 4 소품(가구 12종) · 5 생명(사람·동물 소환)</span></div>
         <div><b>캐기</b><span>가운데 + 가 가리키는 블록을 곡갱이로 캐요. 캔 자리엔 미니 블록이 톡!</span></div>
         <div><b>놓기</b><span>+ 옆에 붙을 면이 하늘색으로 빛나요. 그 면에 붙어요</span></div>
         <div><b>수집</b><span>가까이 가면 미니 블록·반짝이 아이템이 자석처럼 쏙 빨려 와요</span></div>
@@ -500,7 +502,8 @@ html.noskin #stick{display:none}
 var WORLD_W = 56, WORLD_D = 56, WORLD_H = 20;   // v1.3: 28×28×16 → 56×56×20 (4배 면적 · 높이 +4)
 var OX = 14, OZ = 14;                        // 구 28×28(중앙) → 새 56×56 오프셋
 /* 블록 ID — 1~12는 기존 저장값과 100% 호환되도록 그대로, 13~24는 v1.2 추가 블록.
-   (장식용 꽃은 저장 대상이 아니므로 13번에서 25번으로 옮겼다) */
+   (장식용 꽃은 저장 대상이 아니므로 13번에서 25번으로 옮겼다)
+   v2.1 신규 블록은 38~49번 — 기존 ID(1~25 블록, 26~37 소품)는 절대 바꾸지 않는다 */
 var AIR = 0, GRASS = 1, DIRT = 2, STONE = 3, WOOD = 4, PLANKS = 5, LEAVES = 6,
     SAND = 7, BRICK = 8, GLASS = 9, WATER = 10, WOOL = 11, LANTERN = 12,
     COBBLE = 13, DARKPLANKS = 14, BIRCH = 15, TERRACOTTA = 16, SNOW = 17, ICE = 18,
@@ -509,7 +512,12 @@ var AIR = 0, GRASS = 1, DIRT = 2, STONE = 3, WOOD = 4, PLANKS = 5, LEAVES = 6,
 /* v2.0 설치 소품 12종 (26~37) — 1~4개 복셀 박스 모델, bw.edits.v1 에 그대로 저장 */
 var PROP_BED = 26, PROP_CHAIR = 27, PROP_TABLE = 28, PROP_SHELF = 29, PROP_POT = 30, PROP_FENCE = 31,
     PROP_BENCH = 32, PROP_SIGN = 33, PROP_CHEST = 34, PROP_CAMPFIRE = 35, PROP_LAMP = 36, PROP_TORCH = 37;
+/* v2.1 신규 블록 12종 (38~49) — 1~25 블록·26~37 소품 ID는 그대로, 저장값(bw.edits.v1) 100% 호환 */
+var WOOL_LIME = 38, WOOL_PURPLE = 39, WOOL_ORANGE = 40, WOOL_RED = 41, WOOL_WHITE = 42,
+    EMERALD = 43, RUBY = 44, RAINBOW = 45, SANDSTONE = 46, MOSSY = 47, BOOKSHELF = 48, PUMPKIN = 49;
 var WATER_LEVEL = 4;
+/* v2.0.3: 물 최소 밝기 바닥·안개 완화 — 2D·WebGL 공용 상수 (engine2d.js의 물 그리기에도 쓰임) */
+var WATER_MIN_LR = 0.70, WATER_MIN_LG = 0.80, WATER_MIN_LB = 0.92, WATER_FOG_K = 0.62;
 
 var world = new Uint8Array(WORLD_W * WORLD_D * WORLD_H);
 
@@ -594,7 +602,11 @@ var TILE = {
   ice: 22, sakura: 23, gold: 24, diamond: 25, woolBlue: 26, woolPink: 27, woolYellow: 28,
   /* v2.0 소품·엔티티 팔레트 타일 (아틀라스 8×8 = 64칸 중 29~42 사용) */
   pWhite: 29, pCream: 30, pRed: 31, pBlue: 32, pYellow: 33, pGreen: 34, pDark: 35,
-  pMetal: 36, pPink: 37, pSkin: 38, pBookB: 39, pBookG: 40, pTeal: 41, pOrange: 42
+  pMetal: 36, pPink: 37, pSkin: 38, pBookB: 39, pBookG: 40, pTeal: 41, pOrange: 42,
+  /* v2.1 신규 블록 타일 15종 (아틀라스 8×8 중 43~57 사용) */
+  woolLime: 43, woolPurple: 44, woolOrange: 45, woolRed: 46, woolWhite: 47,
+  emerald: 48, ruby: 49, rainbow: 50, sandstone: 51, mossy: 52,
+  bookshelfTop: 53, bookshelfSide: 54, pumpkinSide: 55, pumpkinTop: 56, pumpkinBottom: 57
 };
 /* 2D 엔진 TILE_BASE 색상용 팔레트 (엔진2d가 부팅 때 rgb3로 변환해 채운다) */
 var PROP_TILE_LIST = [
@@ -628,15 +640,30 @@ BLOCK_DEF[DIAMOND] = { name: '다이아몬드', top: TILE.diamond, side: TILE.di
 BLOCK_DEF[WOOL_BLUE] = { name: '하늘 양털', top: TILE.woolBlue, side: TILE.woolBlue, bottom: TILE.woolBlue, icon: TILE.woolBlue };
 BLOCK_DEF[WOOL_PINK] = { name: '분홍 양털', top: TILE.woolPink, side: TILE.woolPink, bottom: TILE.woolPink, icon: TILE.woolPink };
 BLOCK_DEF[WOOL_YELLOW] = { name: '노랑 양털', top: TILE.woolYellow, side: TILE.woolYellow, bottom: TILE.woolYellow, icon: TILE.woolYellow };
-/* 핫바 1·2페이지 24종 + 3페이지 소품 12종 (4페이지 '생명'은 entities.js의 ENTITY_SLOTS) */
+/* ── v2.1 신규 블록 12종 (38~49): 양털 5색 · 보석 2종 · 무지개 · 모래벽돌 · 이끼 돌 · 책장 · 호박 등불 ── */
+BLOCK_DEF[WOOL_LIME] = { name: '초록 양털', top: TILE.woolLime, side: TILE.woolLime, bottom: TILE.woolLime, icon: TILE.woolLime };
+BLOCK_DEF[WOOL_PURPLE] = { name: '보라 양털', top: TILE.woolPurple, side: TILE.woolPurple, bottom: TILE.woolPurple, icon: TILE.woolPurple };
+BLOCK_DEF[WOOL_ORANGE] = { name: '주황 양털', top: TILE.woolOrange, side: TILE.woolOrange, bottom: TILE.woolOrange, icon: TILE.woolOrange };
+BLOCK_DEF[WOOL_RED] = { name: '빨강 양털', top: TILE.woolRed, side: TILE.woolRed, bottom: TILE.woolRed, icon: TILE.woolRed };
+BLOCK_DEF[WOOL_WHITE] = { name: '하양 양털', top: TILE.woolWhite, side: TILE.woolWhite, bottom: TILE.woolWhite, icon: TILE.woolWhite };
+BLOCK_DEF[EMERALD] = { name: '에메랄드 블록', top: TILE.emerald, side: TILE.emerald, bottom: TILE.emerald, icon: TILE.emerald };
+BLOCK_DEF[RUBY] = { name: '루비 블록', top: TILE.ruby, side: TILE.ruby, bottom: TILE.ruby, icon: TILE.ruby };
+BLOCK_DEF[RAINBOW] = { name: '무지개 블록', top: TILE.rainbow, side: TILE.rainbow, bottom: TILE.rainbow, icon: TILE.rainbow };
+BLOCK_DEF[SANDSTONE] = { name: '모래벽돌', top: TILE.sandstone, side: TILE.sandstone, bottom: TILE.sandstone, icon: TILE.sandstone };
+BLOCK_DEF[MOSSY] = { name: '이끼 낀 돌', top: TILE.mossy, side: TILE.mossy, bottom: TILE.mossy, icon: TILE.mossy };
+BLOCK_DEF[BOOKSHELF] = { name: '책장 블록', top: TILE.bookshelfTop, side: TILE.bookshelfSide, bottom: TILE.darkPlanks, icon: TILE.bookshelfSide };
+BLOCK_DEF[PUMPKIN] = { name: '호박 등불', top: TILE.pumpkinTop, side: TILE.pumpkinSide, bottom: TILE.pumpkinBottom, icon: TILE.pumpkinSide };
+/* 핫바 1·2페이지 24종 + 3페이지 '보석·색' 12종 + 4페이지 소품 12종 (5페이지 '생명'은 entities.js의 ENTITY_SLOTS) */
 var HOTBAR = [
   GRASS, DIRT, STONE, WOOD, PLANKS, LEAVES, SAND, BRICK, GLASS, WATER, WOOL, LANTERN,
   COBBLE, DARKPLANKS, BIRCH, TERRACOTTA, SNOW, ICE, SAKURA, GOLD, DIAMOND, WOOL_BLUE, WOOL_PINK, WOOL_YELLOW,
+  WOOL_LIME, WOOL_PURPLE, WOOL_ORANGE, WOOL_RED, WOOL_WHITE, EMERALD, RUBY, RAINBOW, SANDSTONE, MOSSY, BOOKSHELF, PUMPKIN,
   PROP_BED, PROP_CHAIR, PROP_TABLE, PROP_SHELF, PROP_POT, PROP_FENCE, PROP_BENCH, PROP_SIGN, PROP_CHEST, PROP_CAMPFIRE, PROP_LAMP, PROP_TORCH
 ];
 var HOTBAR_PAGE_SIZE = 12;   // 페이지당 칸 수
-var HOTBAR_PAGES = 4;        // 1 기본 · 2 추가 · 3 소품 · 4 생명
-var HOTBAR_ENTITY_BASE = 36; // HOTBAR 배열 길이(3페이지 끝) — 이후 12칸은 생명 탭 슬롯
+var HOTBAR_PAGES = 5;        // 1 기본 · 2 추가 · 3 보석·색 · 4 소품 · 5 생명
+var HOTBAR_ENTITY_PAGE = 4;  // '5 생명' 페이지 번호
+var HOTBAR_ENTITY_BASE = 48; // HOTBAR 배열 길이(4페이지 끝) — 이후 12칸은 생명 탭 슬롯
 
 /* ── v2.0 소품 12종 정의 + 복셀 모델 (1~4 박스, [0,1]³ 셀 공간) ── */
 BLOCK_DEF[PROP_BED] = { name: '침대', top: TILE.planks, side: TILE.darkPlanks, bottom: TILE.darkPlanks, icon: TILE.pRed };
@@ -1049,6 +1076,214 @@ function paintAtlas() {
   /* 미사용(잔디 흙 경계 보조) */
   fill(TILE.crack, '#7c4f31');
   speckle(TILE.crack, ['#6f472b', '#8a5c3b'], 0.4);
+
+  /* ── v2.1 신규 블록 타일 15종 (43~57) ──
+     기존 타일에 쓰인 rnd 순서를 건드리지 않도록 반드시 맨 끝에서 그린다 */
+  /* 1) 보송보송 양털 5색 — 밑색 + 곱슬 결 + 말랑한 밝은 솜털 뭉치 */
+  function plushWool(t, base, pals, hi) {
+    fill(t, base);
+    speckle(t, pals, 0.62);
+    for (var w = 0; w < 7; w++) {
+      var wx = 1 + ((rnd() * 12) | 0), wy = 1 + ((rnd() * 12) | 0);
+      px(t, wx, wy, hi); px(t, wx + 1, wy, hi);
+      px(t, wx, wy + 1, base); px(t, wx + 1, wy + 1, pals[0]);
+    }
+    for (var we = 0; we < 16; we++) px(t, we, 15, 'rgba(0,0,0,0.06)');
+  }
+  plushWool(TILE.woolLime, '#8fd45f', ['#a5e078', '#7cc44d', '#b7ea8e', '#6fb544'], '#c9f2a0');
+  plushWool(TILE.woolPurple, '#b48ce8', ['#c6a4f2', '#9d74d6', '#d4bbf8', '#8d63c8'], '#e4d2fc');
+  plushWool(TILE.woolOrange, '#f7a04c', ['#ffb56a', '#e8893a', '#ffc98c', '#dd7d2e'], '#ffd9a8');
+  plushWool(TILE.woolRed, '#e85b5b', ['#f47a7a', '#d14747', '#fa9696', '#c23c3c'], '#ffb3b3');
+  plushWool(TILE.woolWhite, '#fbfcff', ['#ffffff', '#e7edf8', '#f2f6fd', '#dbe4f1'], '#ffffff');
+
+  /* 2) 에메랄드 블록 — 민트빛 초록 보석 */
+  fill(TILE.emerald, '#27c88e');
+  speckle(TILE.emerald, ['#49e0aa', '#17a874', '#7bf0c8', '#33d69a'], 0.42);
+  var emo = tileOrigin(TILE.emerald);
+  c.fillStyle = 'rgba(210,255,236,0.34)';
+  c.fillRect(emo[0] + 3, emo[1] + 3, 10, 10);
+  c.fillStyle = 'rgba(190,255,230,0.95)';
+  c.fillRect(emo[0] + 3, emo[1] + 3, 3, 3);
+  c.fillRect(emo[0] + 11, emo[1] + 9, 2, 2);
+  c.fillStyle = 'rgba(255,255,255,0.9)';
+  c.fillRect(emo[0] + 6, emo[1] + 2, 1, 1); c.fillRect(emo[0] + 9, emo[1] + 11, 1, 1);
+  c.fillStyle = 'rgba(8,96,64,0.38)';
+  c.fillRect(emo[0], emo[1] + 15, 16, 1); c.fillRect(emo[0] + 15, emo[1], 1, 16);
+  c.fillRect(emo[0] + 2, emo[1] + 13, 12, 1);
+
+  /* 3) 루비 블록 — 반짝이는 진홍 보석 */
+  fill(TILE.ruby, '#e0345a');
+  speckle(TILE.ruby, ['#f55a7e', '#c01e42', '#ff87a5', '#d62a50'], 0.42);
+  var rbo = tileOrigin(TILE.ruby);
+  c.fillStyle = 'rgba(255,214,226,0.32)';
+  c.fillRect(rbo[0] + 3, rbo[1] + 3, 10, 10);
+  c.fillStyle = 'rgba(255,224,234,0.95)';
+  c.fillRect(rbo[0] + 3, rbo[1] + 3, 3, 3);
+  c.fillRect(rbo[0] + 11, rbo[1] + 9, 2, 2);
+  c.fillStyle = 'rgba(255,255,255,0.9)';
+  c.fillRect(rbo[0] + 6, rbo[1] + 2, 1, 1); c.fillRect(rbo[0] + 9, rbo[1] + 11, 1, 1);
+  c.fillStyle = 'rgba(96,6,30,0.4)';
+  c.fillRect(rbo[0], rbo[1] + 15, 16, 1); c.fillRect(rbo[0] + 15, rbo[1], 1, 16);
+  c.fillRect(rbo[0] + 2, rbo[1] + 13, 12, 1);
+
+  /* 4) 무지개 블록 — 가로 파스텔 무지개 6줄 */
+  var rbCols = ['#ff8f9c', '#ffb36b', '#ffe27a', '#9ce08a', '#8ec9ff', '#c5a3f5'];
+  for (var ry = 0; ry < TILE_PX; ry++) {
+    var rbBand = Math.min(5, Math.floor(ry * 6 / TILE_PX));
+    for (var rx = 0; rx < TILE_PX; rx++) {
+      var rbc = rbCols[rbBand];
+      if (rnd() < 0.12) rbc = 'rgba(255,255,255,0.62)';
+      px(TILE.rainbow, rx, ry, rbc);
+    }
+  }
+
+  /* 5) 모래벽돌 — 사막 성벽 느낌의 따뜻한 모래색 벽돌 */
+  fill(TILE.sandstone, '#e6c88e');
+  for (var sdB = 0; sdB < 4; sdB++) {
+    var sdOff = (sdB % 2) * 4;
+    for (var sdX = 0; sdX < 16; sdX++) {
+      for (var sdY = 0; sdY < 4; sdY++) {
+        var sdsx = (sdX + sdOff) % 16;
+        var sdc;
+        if (sdY === 3) sdc = '#c2a068';
+        else if (sdY === 0) sdc = '#f4dbaa';
+        else sdc = rnd() < 0.22 ? '#d9ba7c' : (rnd() > 0.85 ? '#efd49d' : '#e6c88e');
+        px(TILE.sandstone, sdsx, sdB * 4 + sdY, sdc);
+      }
+    }
+    for (var sdV = 0; sdV < 3; sdV++) {
+      px(TILE.sandstone, (sdOff + 7) % 16, sdB * 4 + sdV, '#c2a068');
+      px(TILE.sandstone, (sdOff + 8) % 16, sdB * 4 + sdV, '#d2b378');
+    }
+  }
+
+  /* 6) 이끼 낀 돌 — 회색 돌에 초록 이끼 패치 */
+  fill(TILE.mossy, '#8a918e');
+  speckle(TILE.mossy, ['#959d99', '#7c8480', '#a1a9a5', '#6f7773', '#adb5b0'], 0.52);
+  for (var mk = 0; mk < 4; mk++) {
+    var msx = (rnd() * 11) | 0, msy = (rnd() * 11) | 0;
+    for (var mss = 0; mss < 4; mss++) px(TILE.mossy, msx + mss, msy + ((mss > 1) ? 1 : 0), '#6a726e');
+  }
+  var mossPal = ['#5fa34c', '#4c8c3d', '#77b85f', '#3f7a34'];
+  var mossPatches = [[1, 1, 6, 4], [9, 2, 6, 3], [2, 9, 7, 5], [10, 10, 5, 5], [0, 6, 3, 3]];
+  for (var mp = 0; mp < mossPatches.length; mp++) {
+    var MP = mossPatches[mp];
+    for (var my = 0; my < MP[3]; my++) {
+      for (var mx = 0; mx < MP[2]; mx++) {
+        var mEdge = (mx === 0 || my === 0 || mx === MP[2] - 1 || my === MP[3] - 1);
+        if (mEdge && rnd() < 0.45) continue;
+        if (rnd() < 0.12) continue;
+        px(TILE.mossy, (MP[0] + mx) % 16, (MP[1] + my) % 16, mossPal[(rnd() * mossPal.length) | 0]);
+      }
+    }
+  }
+
+  /* 7) 책장 블록 — 옆면(알록달록 미니 책 2줄)과 윗면(나무 액자 판) */
+  fill(TILE.bookshelfSide, '#6b4630');
+  for (var bsy = 0; bsy < 16; bsy++) for (var bsx2 = 0; bsx2 < 16; bsx2++) if (rnd() < 0.15) px(TILE.bookshelfSide, bsx2, bsy, '#5e3d29');
+  for (var bsb = 0; bsb < 16; bsb++) {
+    px(TILE.bookshelfSide, bsb, 0, '#8a5a36');
+    px(TILE.bookshelfSide, bsb, 1, '#7a4d2e');
+    px(TILE.bookshelfSide, bsb, 7, '#a06c40');
+    px(TILE.bookshelfSide, bsb, 8, '#4c3121');
+    px(TILE.bookshelfSide, bsb, 15, '#4c3121');
+  }
+  var bookCols = ['#cf4f3e', '#4f86d6', '#4f9a55', '#f2c94c', '#9a6fd0', '#3fb5a8', '#e8873a', '#e9d9b8'];
+  function bookRow(y0, y1) {
+    var bx3 = 1, ci = (rnd() * bookCols.length) | 0;
+    while (bx3 < 15) {
+      var bw = 2 + ((rnd() * 2) | 0);
+      if (bx3 + bw > 15) bw = 15 - bx3;
+      var bc = bookCols[ci % bookCols.length];
+      ci += 1 + ((rnd() * 2) | 0);
+      var top = y0 + (rnd() < 0.4 ? 1 : 0);
+      for (var bxx = 0; bxx < bw; bxx++) {
+        for (var byy = top; byy <= y1; byy++) {
+          px(TILE.bookshelfSide, bx3 + bxx, byy, bxx === 0 ? 'rgba(0,0,0,0.24)' : bc);
+        }
+      }
+      px(TILE.bookshelfSide, bx3 + (bw > 2 ? 1 : 0), y0 + 2, 'rgba(255,246,200,0.85)');
+      for (var bxx2 = 0; bxx2 < bw; bxx2++) px(TILE.bookshelfSide, bx3 + bxx2, top, 'rgba(255,255,255,0.3)');
+      bx3 += bw;
+      if (rnd() < 0.25) bx3 += 1;
+    }
+  }
+  bookRow(2, 6);
+  bookRow(9, 14);
+
+  fill(TILE.bookshelfTop, '#c68c50');
+  speckle(TILE.bookshelfTop, ['#bd8347', '#d29a5d', '#c68c50', '#b57a41'], 0.5);
+  var bto = tileOrigin(TILE.bookshelfTop);
+  c.fillStyle = '#9a6a39';
+  c.fillRect(bto[0], bto[1], 16, 1); c.fillRect(bto[0], bto[1] + 15, 16, 1);
+  c.fillRect(bto[0], bto[1], 1, 16); c.fillRect(bto[0] + 15, bto[1], 1, 16);
+  c.fillStyle = '#e2b071';
+  c.fillRect(bto[0] + 1, bto[1] + 1, 14, 1); c.fillRect(bto[0] + 1, bto[1] + 1, 1, 14);
+  c.fillStyle = 'rgba(140,95,50,0.7)';
+  c.fillRect(bto[0] + 3, bto[1] + 5, 10, 1);
+  c.fillRect(bto[0] + 3, bto[1] + 10, 10, 1);
+  c.fillStyle = '#b07a45';
+  c.fillRect(bto[0] + 5, bto[1] + 4, 1, 3); c.fillRect(bto[0] + 11, bto[1] + 9, 1, 3);
+
+  /* 8) 호박 등불 — 옆면(웃는 얼굴) · 윗면(꼭지) · 아랫면 */
+  fill(TILE.pumpkinSide, '#f08528');
+  for (var pky = 0; pky < 16; pky++) {
+    for (var pkx = 0; pkx < 16; pkx++) {
+      var rib = pkx % 4;
+      var pcol = rib === 0 ? '#d96d1c' : (rib === 1 ? '#ff9d42' : (rnd() < 0.18 ? '#e77a22' : '#f08528'));
+      if (pky === 0) pcol = '#c9600f';
+      if (pky === 15) pcol = '#b8560c';
+      px(TILE.pumpkinSide, pkx, pky, pcol);
+    }
+  }
+  var pso = tileOrigin(TILE.pumpkinSide);
+  function jackPx(x, y, col) { c.fillStyle = col; c.fillRect(pso[0] + x, pso[1] + y, 1, 1); }
+  /* 왼쪽 눈 (삼각형) */
+  jackPx(3, 4, '#ffe37a'); jackPx(4, 4, '#ffe37a'); jackPx(5, 4, '#ffe37a');
+  jackPx(3, 5, '#ffe37a'); jackPx(4, 5, '#fff3b0'); jackPx(5, 5, '#ffe37a');
+  jackPx(4, 6, '#ffe37a');
+  /* 오른쪽 눈 */
+  jackPx(10, 4, '#ffe37a'); jackPx(11, 4, '#ffe37a'); jackPx(12, 4, '#ffe37a');
+  jackPx(10, 5, '#ffe37a'); jackPx(11, 5, '#fff3b0'); jackPx(12, 5, '#ffe37a');
+  jackPx(11, 6, '#ffe37a');
+  /* 콧구멍 */
+  jackPx(7, 7, '#ffd35c'); jackPx(8, 7, '#ffd35c'); jackPx(7, 8, '#ffd35c'); jackPx(8, 8, '#ffd35c');
+  /* 웃는 입 (들쭉날쭉 이) */
+  for (var jx = 3; jx <= 12; jx++) { jackPx(jx, 10, '#ffe37a'); jackPx(jx, 11, '#ffd35c'); }
+  jackPx(4, 12, '#ffe37a'); jackPx(5, 12, '#ffe37a');
+  jackPx(7, 12, '#ffe37a'); jackPx(8, 12, '#ffe37a');
+  jackPx(10, 12, '#ffe37a'); jackPx(11, 12, '#ffe37a');
+  /* 빛 번짐 */
+  jackPx(2, 4, 'rgba(255,225,130,0.45)'); jackPx(6, 5, 'rgba(255,225,130,0.45)');
+  jackPx(9, 5, 'rgba(255,225,130,0.45)'); jackPx(13, 5, 'rgba(255,225,130,0.45)');
+  jackPx(3, 9, 'rgba(255,225,130,0.4)'); jackPx(12, 9, 'rgba(255,225,130,0.4)');
+  jackPx(6, 13, 'rgba(255,225,130,0.35)'); jackPx(9, 13, 'rgba(255,225,130,0.35)');
+
+  fill(TILE.pumpkinTop, '#f28f30');
+  for (var pty = 0; pty < 16; pty++) {
+    for (var ptx = 0; ptx < 16; ptx++) {
+      var tdx = ptx - 7.5, tdy = pty - 7.5;
+      var tang = Math.atan2(tdy, tdx);
+      var tGroove = Math.abs(Math.round(tang / (Math.PI / 4)) * (Math.PI / 4) - tang) < 0.17;
+      var tcol = tGroove ? '#d96d1c' : (rnd() < 0.2 ? '#ffa64f' : '#f28f30');
+      px(TILE.pumpkinTop, ptx, pty, tcol);
+    }
+  }
+  var pto = tileOrigin(TILE.pumpkinTop);
+  c.fillStyle = '#4f8f35'; c.fillRect(pto[0] + 6, pto[1] + 6, 4, 4);
+  c.fillStyle = '#6fb552'; c.fillRect(pto[0] + 6, pto[1] + 6, 2, 2);
+  c.fillStyle = '#3a6e27'; c.fillRect(pto[0] + 9, pto[1] + 7, 1, 3); c.fillRect(pto[0] + 6, pto[1] + 9, 4, 1);
+  c.fillStyle = '#ffd27a'; c.fillRect(pto[0] + 7, pto[1] + 6, 1, 1);
+
+  fill(TILE.pumpkinBottom, '#e27c24');
+  for (var pby = 0; pby < 16; pby++) {
+    for (var pbx = 0; pbx < 16; pbx++) {
+      var bd2 = Math.max(Math.abs(pbx - 7.5), Math.abs(pby - 7.5));
+      var bcol2 = (pbx % 4 === 0) ? '#c9600f' : ((bd2 < 3.5) ? '#cf6a18' : '#e27c24');
+      if (rnd() < 0.15) bcol2 = '#ee8a30';
+      px(TILE.pumpkinBottom, pbx, pby, bcol2);
+    }
+  }
 }
 
 /* =========================================================================
@@ -1663,7 +1898,7 @@ var TIME_PRESET = {
   },
   night: {
     amb: [0.46, 0.52, 0.72], lamp: 0.55, fog: 0.16,
-    fogColor: [0.085, 0.115, 0.2], horizon: [0.10, 0.14, 0.26], top: [0.035, 0.05, 0.13], sea: [0.05, 0.075, 0.15],
+    fogColor: [0.13, 0.19, 0.34], horizon: [0.10, 0.14, 0.26], top: [0.035, 0.05, 0.13], sea: [0.11, 0.20, 0.36],
     sun: [-0.35, 0.62, -0.5], sunColor: [0.85, 0.9, 1.0], night: 1.0,
     cloud: [0.30, 0.37, 0.56], cloudAlpha: 0.58
   }
@@ -1685,6 +1920,7 @@ function buildMesh(mode) {
       for (var lx = 0; lx < WORLD_W; lx++) {
         var lb = world[vIndex(lx, ly, lz)];
         if (lb === LANTERN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
+        else if (lb === PUMPKIN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
         else if (lb === PROP_LAMP) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]);
         else if (lb === PROP_TORCH) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]);
         else if (lb === PROP_CAMPFIRE) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]);
@@ -1740,6 +1976,13 @@ function buildMesh(mode) {
       if (emissive) { r += 0.85; g += 0.62; b += 0.32; }
       lampLight(wx, wy, wz, light);
       r += light[0]; g += light[1]; b += light[2];
+      /* v2.0.3: 물(2D와 똑같이 aoOn=false로 들어옴)은 최소 밝기 바닥을 보장 —
+         밤·물 밑면(shade 0.56)·그늘진 각도에서도 검게 죽지 않고 맑은 파랑/청록으로 보인다 */
+      if (!aoOn) {
+        if (r < WATER_MIN_LR) r = WATER_MIN_LR;
+        if (g < WATER_MIN_LG) g = WATER_MIN_LG;
+        if (b < WATER_MIN_LB) b = WATER_MIN_LB;
+      }
       arr.push(wx, wy, wz, uv[0] + uvc[i][0] * uv[2], uv[1] + uvc[i][1] * uv[2], r, g, b);
     }
     idxArr.push(base, base + 1, base + 2, base, base + 2, base + 3);
@@ -1821,7 +2064,7 @@ function buildMesh(mode) {
         var transp = isTransparentBlock(id);
         var arrV = transp ? traV : opaV;
         var arrI = transp ? traI : opaI;
-        var emissive = id === LANTERN;
+        var emissive = id === LANTERN || id === PUMPKIN;
         for (var f = 0; f < 6; f++) {
           var face = FACES[f];
           var nx = x + face.n[0], ny = y + face.n[1], nz = z + face.n[2];
@@ -1895,7 +2138,7 @@ var WORLD_FS = [
   '  c *= 1.0 + wet * shim;',
   '  float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);',
   '  f = f * f;',
-  '  c = mix(c, uFogColor, f * 0.9);',
+  '  c = mix(c, uFogColor, f * mix(0.9, 0.55, wet));',   // v2.0.3: 물은 먼 곳에서도 안개에 검게 먹히지 않게(VS 2D WATER_FOG_K)
   '  gl_FragColor = vec4(c, t.a * uAlpha);',
   '}'
 ].join('\n');
@@ -2308,11 +2551,12 @@ var SFX_MAT = {
 function blockMaterial(id) {
   switch (id) {
     case GRASS: case DIRT: case LEAVES: case SAKURA: case FLOWER:
-    case WOOL: case WOOL_BLUE: case WOOL_PINK: case WOOL_YELLOW: return 'grass';
+    case WOOL: case WOOL_BLUE: case WOOL_PINK: case WOOL_YELLOW:
+    case WOOL_LIME: case WOOL_PURPLE: case WOOL_ORANGE: case WOOL_RED: case WOOL_WHITE: case RAINBOW: return 'grass';
     case SAND: return 'sand';
     case WATER: return 'water';
     case SNOW: case ICE: return 'snow';
-    case WOOD: case PLANKS: case DARKPLANKS: case BIRCH: return 'wood';
+    case WOOD: case PLANKS: case DARKPLANKS: case BIRCH: case BOOKSHELF: case PUMPKIN: return 'wood';
     default: return 'stone';
   }
 }
@@ -2454,6 +2698,9 @@ var R2_NEAR = 0.08;
 /* v1.3: 56×56×20 확장에 맞춘 2D 시야 거리 — 안개 11~26블록, 컬링 반경 27.5블록.
    (v1.2는 42블록 안개 · 44블록 컬링이라 커진 섬에서는 면 수가 4배로 늘어난다) */
 var R2_FOG_NEAR = 11, R2_FOG_FAR = 26, R2_CULL = 27.5, R2_FAR2 = R2_CULL * R2_CULL;
+/* v2.0.3: 물 전용 최소 밝기 바닥(WATER_MIN_LR/LG/LB)과 안개 완화 계수(WATER_FOG_K)는
+   engine.js에 공용 상수로 정의된다 — 밤(amb 0.46~0.72)·물 밑면(shade 0.56)·그늘진 각도에서도
+   물이 검은색이 아니라 맑은 파랑/청록으로 보이도록. (낮·노을의 밝은 물은 영향 없음) */
 function set2DViewRange(near, far, cull) {
   R2_FOG_NEAR = near; R2_FOG_FAR = far; R2_CULL = cull; R2_FAR2 = cull * cull;
 }
@@ -2493,7 +2740,25 @@ var C2 = {
   diamond: rgb3(0x5fd8de), diamondHi: rgb3(0xc4fbff), diamondLo: rgb3(0x3bb9c4), diamondShine: rgb3(0xf0ffff),
   woolBlue: rgb3(0x7fb2f0), woolBlueHi: rgb3(0xa9cffb), woolBlueLo: rgb3(0x5e92d4),
   woolPink: rgb3(0xf3a7c4), woolPinkHi: rgb3(0xfcd0e0), woolPinkLo: rgb3(0xdc80a4),
-  woolYellow: rgb3(0xf7d978), woolYellowHi: rgb3(0xfdebae), woolYellowLo: rgb3(0xe3bd52)
+  woolYellow: rgb3(0xf7d978), woolYellowHi: rgb3(0xfdebae), woolYellowLo: rgb3(0xe3bd52),
+  /* v2.1 신규 블록 12종 */
+  woolLime: rgb3(0x8fd45f), woolLimeHi: rgb3(0xc9f2a0), woolLimeLo: rgb3(0x6fb544),
+  woolPurple: rgb3(0xb48ce8), woolPurpleHi: rgb3(0xe4d2fc), woolPurpleLo: rgb3(0x8d63c8),
+  woolOrange: rgb3(0xf7a04c), woolOrangeHi: rgb3(0xffd9a8), woolOrangeLo: rgb3(0xdd7d2e),
+  woolRed: rgb3(0xe85b5b), woolRedHi: rgb3(0xffb3b3), woolRedLo: rgb3(0xc23c3c),
+  woolWhite: rgb3(0xfbfcff), woolWhiteHi: rgb3(0xffffff), woolWhiteLo: rgb3(0xdbe4f1),
+  emerald: rgb3(0x27c88e), emeraldHi: rgb3(0x7bf0c8), emeraldLo: rgb3(0x17a874), emeraldShine: rgb3(0xd2ffec),
+  ruby: rgb3(0xe0345a), rubyHi: rgb3(0xff87a5), rubyLo: rgb3(0xc01e42), rubyShine: rgb3(0xffd6e2),
+  rainbow: rgb3(0xe0b9b0), rainbowRed: rgb3(0xff8f9c), rainbowOrange: rgb3(0xffb36b), rainbowYellow: rgb3(0xffe27a),
+  rainbowGreen: rgb3(0x9ce08a), rainbowBlue: rgb3(0x8ec9ff), rainbowPurple: rgb3(0xc5a3f5), rainbowWhite: rgb3(0xffffff),
+  sandstone: rgb3(0xe6c88e), sandstoneHi: rgb3(0xf4dbaa), sandstoneLo: rgb3(0xc2a068),
+  mossy: rgb3(0x8a918e), mossyHi: rgb3(0xa1a9a5), mossyLo: rgb3(0x6a726e), moss: rgb3(0x5fa34c), mossLo: rgb3(0x3f7a34),
+  shelfTop: rgb3(0xc68c50), shelfTopFrame: rgb3(0x9a6a39), shelfTopHi: rgb3(0xe2b071),
+  shelfSide: rgb3(0x6b4630), shelfBoard: rgb3(0xa06c40), shelfBoardLo: rgb3(0x4c3121),
+  bookRed: rgb3(0xcf4f3e), bookBlue: rgb3(0x4f86d6), bookGreen: rgb3(0x4f9a55), bookYellow: rgb3(0xf2c94c),
+  bookPurple: rgb3(0x9a6fd0), bookTeal: rgb3(0x3fb5a8), bookOrange: rgb3(0xe8873a), bookCream: rgb3(0xe9d9b8),
+  pumpkin: rgb3(0xf08528), pumpkinHi: rgb3(0xff9d42), pumpkinLo: rgb3(0xd96d1c), pumpkinGlow: rgb3(0xffe37a),
+  pumpkinCore: rgb3(0xfff3b0), pumpkinStem: rgb3(0x4f8f35), pumpkinStemHi: rgb3(0x6fb552)
 };
 var TILE_BASE = [];
 TILE_BASE[TILE.grassTop] = C2.grassTop;
@@ -2523,6 +2788,22 @@ TILE_BASE[TILE.diamond] = C2.diamond;
 TILE_BASE[TILE.woolBlue] = C2.woolBlue;
 TILE_BASE[TILE.woolPink] = C2.woolPink;
 TILE_BASE[TILE.woolYellow] = C2.woolYellow;
+/* v2.1 신규 블록 타일 기본색 */
+TILE_BASE[TILE.woolLime] = C2.woolLime;
+TILE_BASE[TILE.woolPurple] = C2.woolPurple;
+TILE_BASE[TILE.woolOrange] = C2.woolOrange;
+TILE_BASE[TILE.woolRed] = C2.woolRed;
+TILE_BASE[TILE.woolWhite] = C2.woolWhite;
+TILE_BASE[TILE.emerald] = C2.emerald;
+TILE_BASE[TILE.ruby] = C2.ruby;
+TILE_BASE[TILE.rainbow] = C2.rainbow;
+TILE_BASE[TILE.sandstone] = C2.sandstone;
+TILE_BASE[TILE.mossy] = C2.mossy;
+TILE_BASE[TILE.bookshelfTop] = C2.shelfTop;
+TILE_BASE[TILE.bookshelfSide] = C2.shelfSide;
+TILE_BASE[TILE.pumpkinSide] = C2.pumpkin;
+TILE_BASE[TILE.pumpkinTop] = C2.pumpkin;
+TILE_BASE[TILE.pumpkinBottom] = C2.pumpkin;
 for (var _pt = 0; _pt < PROP_TILE_LIST.length; _pt++) TILE_BASE[PROP_TILE_LIST[_pt][0]] = rgb3(PROP_TILE_LIST[_pt][1]);
 
 /* ---------------- 면 목록 (월드가 바뀔 때만 재생성) ---------------- */
@@ -2543,6 +2824,7 @@ function buildFaces2D() {
       for (var lx = 0; lx < WORLD_W; lx++) {
         var lb = world[vIndex(lx, ly, lz)];
         if (lb === LANTERN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
+        else if (lb === PUMPKIN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
         else if (lb === PROP_LAMP) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]);
         else if (lb === PROP_TORCH) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]);
         else if (lb === PROP_CAMPFIRE) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]);
@@ -2628,7 +2910,7 @@ function buildFaces2D() {
         var def = BLOCK_DEF[id];
         if (!def) continue;
         var transp = isTransparentBlock(id);
-        var emissive = id === LANTERN ? R2_EMISSIVE : 0;
+        var emissive = (id === LANTERN || id === PUMPKIN) ? R2_EMISSIVE : 0;
 
         for (f = 0; f < 6; f++) {
           var face = FACES[f];
@@ -3038,6 +3320,146 @@ function drawTileDetails(tile, area, seed) {
       spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolYellowLo);
       spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolYellowHi);
       break;
+
+    /* ── v2.1 신규 블록 12종 픽셀 질감 힌트 ── */
+    case TILE.woolLime:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.woolLimeHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolLimeLo);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolLimeHi);
+      break;
+
+    case TILE.woolPurple:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.woolPurpleHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolPurpleLo);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolPurpleHi);
+      break;
+
+    case TILE.woolOrange:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.woolOrangeHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolOrangeLo);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolOrangeHi);
+      break;
+
+    case TILE.woolRed:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.woolRedHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolRedLo);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolRedHi);
+      break;
+
+    case TILE.woolWhite:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.woolWhiteHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.woolWhiteLo);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.woolWhiteHi);
+      break;
+
+    case TILE.emerald:
+      fq(0.14, 0.14, 0.42, 0.42, C2.emeraldShine, 0.55);
+      ln(0.60, 0.66, 0.86, 0.66, C2.emeraldHi, Math.max(1, sc * 0.06));
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.emeraldLo);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.emeraldHi);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.emeraldShine);
+      break;
+
+    case TILE.ruby:
+      fq(0.14, 0.14, 0.42, 0.42, C2.rubyShine, 0.55);
+      ln(0.60, 0.66, 0.86, 0.66, C2.rubyHi, Math.max(1, sc * 0.06));
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.rubyLo);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.rubyHi);
+      spk(0.15 + e * 0.7, 0.15 + a * 0.7, sp, C2.rubyShine);
+      break;
+
+    case TILE.rainbow: {
+      var nrEd = [0, 0.1875, 0.375, 0.5625, 0.6875, 0.875, 1];
+      var nrCol = [C2.rainbowRed, C2.rainbowOrange, C2.rainbowYellow, C2.rainbowGreen, C2.rainbowBlue, C2.rainbowPurple];
+      for (var nri = 0; nri < 6; nri++) fq(0, nrEd[nri], 1, nrEd[nri + 1], nrCol[nri]);
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.rainbowWhite);
+      break;
+    }
+
+    case TILE.sandstone:
+      ln(0, 0.25, 1, 0.25, C2.sandstoneLo, w);
+      ln(0, 0.50, 1, 0.50, C2.sandstoneLo, w);
+      ln(0, 0.75, 1, 0.75, C2.sandstoneLo, w);
+      if (area > 80) {
+        for (var nsr = 0; nsr < 4; nsr++) {
+          var nsx = (nsr % 2 === 0) ? 0.28 + (a - 0.5) * 0.06 : 0.72 + (b - 0.5) * 0.06;
+          ln(nsx, nsr * 0.25 + 0.04, nsx, (nsr + 1) * 0.25 - 0.03, C2.sandstoneLo, w);
+        }
+        spk(0.15 + c * 0.2, 0.04 + d * 0.16, sp, C2.sandstoneHi);
+        spk(0.55 + e * 0.25, 0.54 + a * 0.16, sp, C2.sandstoneHi);
+      }
+      break;
+
+    case TILE.mossy:
+      spk(0.15 + a * 0.7, 0.15 + b * 0.7, sp, C2.mossyHi);
+      spk(0.15 + c * 0.7, 0.15 + d * 0.7, sp, C2.mossyLo);
+      fq(0.06 + a * 0.08, 0.08 + b * 0.06, 0.36 + c * 0.1, 0.3 + d * 0.08, C2.moss, 0.92);
+      fq(0.58 + b * 0.08, 0.56 + e * 0.06, 0.94, 0.94, C2.mossLo, 0.85);
+      fq(0.05, 0.6 + c * 0.06, 0.28 + a * 0.08, 0.82 + d * 0.06, C2.moss, 0.82);
+      fq(0.64 + d * 0.1, 0.06 + a * 0.05, 0.9, 0.22 + b * 0.08, C2.mossLo, 0.8);
+      spk(0.15 + d * 0.7, 0.15 + e * 0.7, sp, C2.moss);
+      break;
+
+    case TILE.bookshelfTop:
+      fq(0, 0, 1, 0.06, C2.shelfTopFrame);
+      fq(0, 0.94, 1, 1, C2.shelfTopFrame);
+      fq(0, 0, 0.06, 1, C2.shelfTopFrame);
+      fq(0.94, 0, 1, 1, C2.shelfTopFrame);
+      fq(0.07, 0.07, 0.93, 0.12, C2.shelfTopHi);
+      ln(0.2, 0.36, 0.8, 0.36, C2.planksLine, w);
+      ln(0.2, 0.64, 0.8, 0.64, C2.planksLine, w);
+      spk(0.15 + a * 0.7, 0.2 + b * 0.6, sp, C2.planksLine);
+      break;
+
+    case TILE.bookshelfSide: {
+      fq(0, 0, 1, 0.05, C2.shelfBoard);
+      fq(0, 0.44, 1, 0.50, C2.shelfBoard);
+      fq(0, 0.50, 1, 0.54, C2.shelfBoardLo);
+      fq(0, 0.94, 1, 1, C2.shelfBoardLo);
+      if (area > 45) {
+        var nbCol = [C2.bookRed, C2.bookBlue, C2.bookGreen, C2.bookYellow, C2.bookPurple, C2.bookTeal, C2.bookOrange, C2.bookCream];
+        var nbx = 0.06;
+        var nbi = ((seed * 7) ^ 3) & 7;
+        var ng = 0;
+        while (nbx < 0.93 && ng < 10) {
+          var nbw = 0.11 + h2d(seed, 20 + nbi) * 0.07;
+          if (nbx + nbw > 0.94) nbw = 0.94 - nbx;
+          fq(nbx + 0.01, 0.08, nbx + nbw - 0.01, 0.43, nbCol[nbi & 7]);
+          fq(nbx + 0.01, 0.57, nbx + nbw - 0.01, 0.93, nbCol[(nbi + 3) & 7]);
+          nbi += 1 + (ng % 2);
+          nbx += nbw;
+          ng++;
+        }
+      }
+      break;
+    }
+
+    case TILE.pumpkinSide:
+      fq(0.19, 0.25, 0.38, 0.44, C2.pumpkinGlow);
+      fq(0.62, 0.25, 0.81, 0.44, C2.pumpkinGlow);
+      fq(0.44, 0.44, 0.56, 0.56, C2.pumpkinGlow);
+      fq(0.19, 0.63, 0.81, 0.78, C2.pumpkinGlow);
+      if (area > 60) {
+        fq(0.25, 0.65, 0.34, 0.76, C2.pumpkinCore);
+        fq(0.66, 0.65, 0.75, 0.76, C2.pumpkinCore);
+        ln(0.25, 0, 0.25, 1, C2.pumpkinLo, w);
+        ln(0.5, 0, 0.5, 1, C2.pumpkinLo, w);
+        ln(0.75, 0, 0.75, 1, C2.pumpkinLo, w);
+      }
+      break;
+
+    case TILE.pumpkinTop:
+      fq(0.40, 0.40, 0.60, 0.60, C2.pumpkinStem);
+      fq(0.42, 0.42, 0.51, 0.51, C2.pumpkinStemHi);
+      break;
+
+    case TILE.pumpkinBottom:
+      if (area > 60) {
+        ln(0.25, 0, 0.25, 1, C2.pumpkinLo, w);
+        ln(0.5, 0, 0.5, 1, C2.pumpkinLo, w);
+        ln(0.75, 0, 0.75, 1, C2.pumpkinLo, w);
+      }
+      break;
   }
 }
 
@@ -3108,16 +3530,23 @@ function drawFace2D(i) {
   var Lg = avgS * amb[1] + lg * F2.avgLg[i];
   var Lb = avgS * amb[2] + lg * F2.avgLb[i];
   if (fl & R2_EMISSIVE) { Lr += 0.85; Lg += 0.62; Lb += 0.32; }
+  var tile = F2.tile[i];
+  /* v2.0.3: 물은 시각·시간대와 무관하게 최소 파랑/청록 밝기를 보장 (밤·밑면·그늘에서도 검게 안 죽음) */
+  if (tile === TILE.water) {
+    if (Lr < WATER_MIN_LR) Lr = WATER_MIN_LR;
+    if (Lg < WATER_MIN_LG) Lg = WATER_MIN_LG;
+    if (Lb < WATER_MIN_LB) Lb = WATER_MIN_LB;
+  }
   if (Lr > 1.3) Lr = 1.3; if (Lg > 1.3) Lg = 1.3; if (Lb > 1.3) Lb = 1.3;
 
   var d = faceDist[i];
   var ff = (d - R2_FOG_NEAR) / (R2_FOG_FAR - R2_FOG_NEAR);
   if (ff < 0) ff = 0; else if (ff > 1) ff = 1;
   ff = ff * ff * 0.9;
+  if (tile === TILE.water) ff *= WATER_FOG_K;      // v2.0.3: 먼 물도 안개에 검게 먹히지 않게
   _Lr = Lr; _Lg = Lg; _Lb = Lb; _ff = ff;
   _fr = p.fogColor[0]; _fg = p.fogColor[1]; _fb = p.fogColor[2];
 
-  var tile = F2.tile[i];
   var base = TILE_BASE[tile] || C2.dirt;
 
   /* 경로 생성 */
@@ -3133,7 +3562,8 @@ function drawFace2D(i) {
       var wph = _shimT * 1.5 + F2.cx[i] * 0.9 + F2.cz[i] * 0.7;
       ctx.fillStyle = dc(base[0], base[1], base[2], 0.80 + 0.05 * Math.sin(wph));
       ctx.fill();
-      if (op === 4 && area >= 30) {
+      /* v2.0.3: 물 조각의 이음매(안티앨리어싱 틈)를 같은 색 테두리로 막아 밤에 검은 실금이 생기지 않게 */
+      if (op === 4) {
         ctx.strokeStyle = dc(base[0], base[1], base[2], 0.80);
         ctx.lineWidth = 1; ctx.stroke();
       }
@@ -3547,6 +3977,11 @@ function render2D() {
     var ys0 = Math.max(0, Math.min(H, yH));
     if (ys0 < H - 0.5) {
       var seaC = p.sea;
+      /* v2.0.3: 바다 배경색 하한 — 밤 프리셋이 바뀌어도 바다가 검은색으로 보이지 않게 */
+      var seaFloor = [0.10, 0.185, 0.33];
+      if (seaC[0] < seaFloor[0] || seaC[1] < seaFloor[1] || seaC[2] < seaFloor[2]) {
+        seaC = [Math.max(seaC[0], seaFloor[0]), Math.max(seaC[1], seaFloor[1]), Math.max(seaC[2], seaFloor[2])];
+      }
       var hAbove = eye1 - seaY;
       var seaGrad = ctx.createLinearGradient(0, ys0, 0, H);
       for (var sk = 0; sk <= 5; sk++) {
@@ -4125,7 +4560,7 @@ function tryEntityInteract() {
   if (titleActive()) return false;
   var e = pickEntityAim();
   if (!e) return false;
-  if (state.page === 3 && state.sel === HOTBAR_ENTITY_BASE + 9) {
+  if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + 9) {
     removeEntityByUser(e);
   } else {
     entReact(e, true);
@@ -4152,7 +4587,7 @@ function spawnEntityByUser(kind, x, y, z) {
   saveEntitiesNow();
   return e;
 }
-/* 4 생명 탭 '놓기' → 소환 (t: 터치 탭 등 지정 대상, 생략 시 중앙 조준선) */
+/* 5 생명 탭 '놓기' → 소환 (t: 터치 탭 등 지정 대상, 생략 시 중앙 조준선) */
 function placeEntityFromSlot(t) {
   var kind = ENTITY_SLOTS[state.sel - HOTBAR_ENTITY_BASE];
   var tg = t || target;
@@ -4383,6 +4818,7 @@ function rebuildPropFx() {
         if (b === PROP_CAMPFIRE) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.3, z: z + 0.5, kind: 0, ph: (x * 7 + z * 13) * 0.7 });
         else if (b === PROP_TORCH) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.78, z: z + 0.5, kind: 1, ph: (x * 5 + z * 11) * 0.9 });
         else if (b === PROP_LAMP) PROP_FX.lamps.push({ x: x + 0.5, y: y + 0.84, z: z + 0.5, ph: (x * 3 + z * 17) * 0.6 });
+        else if (b === PUMPKIN) PROP_FX.lamps.push({ x: x + 0.5, y: y + 0.5, z: z + 0.5, ph: (x * 5 + z * 13) * 0.6 });
       }
     }
   }
@@ -5133,6 +5569,19 @@ function mapCellColor(x, z) {
     case WOOL_BLUE: return '#7fb2f0';
     case WOOL_PINK: return '#f3a7c4';
     case WOOL_YELLOW: return '#f7d978';
+    /* v2.1 신규 블록 */
+    case WOOL_LIME: return '#9bd96a';
+    case WOOL_PURPLE: return '#b891ec';
+    case WOOL_ORANGE: return '#fca552';
+    case WOOL_RED: return '#ec6262';
+    case WOOL_WHITE: return '#fbfcff';
+    case EMERALD: return '#3fd6a0';
+    case RUBY: return '#e6456a';
+    case RAINBOW: return '#f0a6a0';
+    case SANDSTONE: return '#e6c88e';
+    case MOSSY: return '#7f9a76';
+    case BOOKSHELF: return '#c78b52';
+    case PUMPKIN: return '#ffa038';
     default: return '#8e949b';
   }
 }
@@ -5536,15 +5985,24 @@ function initGL() {
   aPosSea = gl.getAttribLocation(progSea, 'aPos');
 
   // 끝없는 바다 판 (월드 밖 물) — y = 물 표면
-  var seaY = WATER_LEVEL + 0.88, R = 220, cx = WORLD_W / 2, cz = WORLD_D / 2;
-  var sv = new Float32Array([
-    cx - R, seaY, cz - R, cx + R, seaY, cz - R, cx + R, seaY, cz + R,
-    cx - R, seaY, cz - R, cx + R, seaY, cz + R, cx - R, seaY, cz + R
-  ]);
+  // v2.0.3: 월드 전체를 덮는 한 장짜리 판 → '월드 바깥 테두리 4개 띠(사각 고리)'로 변경.
+  //  예전 판은 월드 안 물 타일 윗면과 높이가 정확히 같아 z-파이팅을 일으켰고(각도에 따라 판이 이김),
+  //  판 색은 밤에 거의 검정이라 그 부분이 검은 물로 보였으며, 얕은 바다의 해치/해저도 판이 가렸다.
+  var seaY = WATER_LEVEL + 0.88, R = 220;
+  var svArr = [];
+  function seaQuad(x0, z0, x1, z1) {
+    svArr.push(x0, seaY, z1, x1, seaY, z1, x1, seaY, z0,
+                x0, seaY, z1, x1, seaY, z0, x0, seaY, z0);
+  }
+  seaQuad(-R, -R, WORLD_W + R, 0);                  // 북쪽 띠 (z < 0)
+  seaQuad(-R, WORLD_D, WORLD_W + R, WORLD_D + R);   // 남쪽 띠 (z > WORLD_D)
+  seaQuad(-R, 0, 0, WORLD_D);                       // 서쪽 띠 (x < 0)
+  seaQuad(WORLD_W, 0, WORLD_W + R, WORLD_D);        // 동쪽 띠 (x > WORLD_W)
+  var sv = new Float32Array(svArr);
   bufSea = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, bufSea);
   gl.bufferData(gl.ARRAY_BUFFER, sv, gl.STATIC_DRAW);
-  seaCount = 6;
+  seaCount = svArr.length / 3;                      // 24 (4띠 × 2삼각형)
 
   bufOpaque = gl.createBuffer(); iboOpaque = gl.createBuffer();
   bufTrans = gl.createBuffer(); iboTrans = gl.createBuffer();
@@ -6119,9 +6577,9 @@ function update(dt) {
   // 조준선
   target = raycast(camBasis.eye, camDir(), 7);
 
-  // 길게 누르기 반복
+  // 길게 누르기 반복 — v2.0.3: 캐기(hold.dig)는 누르고 있어도 자동 반복하지 않는다(한 번 누름/홀드 = 1블록).
+  // 놓기(hold.place)만 기존처럼 반복 유지.
   var now = performance.now();
-  if (hold.dig && now - hold.digAt > (hold.digFirst ? 260 : 180)) { hold.digAt = now; hold.digFirst = false; digBlock(); }
   if (hold.place && now - hold.placeAt > (hold.placeFirst ? 280 : 200)) { hold.placeAt = now; hold.placeFirst = false; placeBlock(); }
 }
 
@@ -6197,6 +6655,12 @@ function digBlock(t) {
   if (digHitTimer) clearTimeout(digHitTimer);
   digHitTimer = setTimeout(function () { digHitTimer = 0; applyDigHit(tgt); }, 115);
 }
+/* v2.0.3: 블록을 하나 캘 때의 아주 짧은 진동 (navigator.vibrate 미지원 기기·WebView에서는 조용히 무시) */
+function hapticDig() {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') navigator.vibrate(12);
+  } catch (e) {}
+}
 function applyDigHit(t) {
   if (!t || titleActive()) return;
   var b = getBlock(t.x, t.y, t.z);
@@ -6211,13 +6675,14 @@ function applyDigHit(t) {
   }
   if (typeof spawnDigDrop === 'function') spawnDigDrop(t.x, t.y, t.z, b);   // 톡! 미니 블록 드롭
   sfx('dig', blockMaterial(b));     // 재질별 타격/파쇄음
+  hapticDig();                      // v2.0.3: 아주 짧은 진동(지원 기기에서만, 실패는 조용히 무시)
   camShakeAdd(0.014);               // 1~2px 미세 흔들림
   afterEdit();
 }
 
 function placeBlock(t) {
   if (titleActive()) return;
-  if (state.page === 3) { placeEntityFromSlot(t); return; }   // 4 생명 탭: 사람·동물 소환
+  if (state.page === HOTBAR_ENTITY_PAGE) { placeEntityFromSlot(t); return; }   // 5 생명 탭: 사람·동물 소환
   var tg = t || target;          // v2.0.2: 터치 톡 탭 등 지정 대상 놓기
   if (!tg) return;
   var x = tg.x + tg.nx, y = tg.y + tg.ny, z = tg.z + tg.nz;
@@ -6271,6 +6736,7 @@ function savePlayer() {
 }
 function savePrefs() {
   safeSet(KEY_PREFS, JSON.stringify({
+    v: 2,   // v2.1 핫바 5페이지(보석·색 추가) 레이아웃 — sel 인덱스 이동 마이그레이션 완료 표시
     mode: state.mode, sound: state.sound, sel: state.sel, zoom: Math.round(state.zoom * 100) / 100,
     bgmMuted: state.bgmMuted, bgmVol: Math.round(state.bgmVol * 100) / 100,
     sfxMuted: state.sfxMuted, sfxVol: Math.round(state.sfxVol * 100) / 100,
@@ -6297,12 +6763,20 @@ function loadSave() {
   var legacy = !(verNum >= WORLD_VER);
   var offX = legacy ? OX : 0, offZ = legacy ? OZ : 0;
   var raw = safeGet(KEY_PREFS);
+  var prefsMigrated = false;
   if (raw) {
     try {
       var p = JSON.parse(raw);
       if (p && TIME_PRESET[p.mode]) state.mode = p.mode;
       if (p && typeof p.sound === 'boolean') state.sound = p.sound;
-      if (p && typeof p.sel === 'number') state.sel = clamp(p.sel | 0, 0, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
+      if (p && typeof p.sel === 'number') {
+        var rawSel = p.sel | 0;
+        /* v2.1: 핫바 '3 보석·색' 페이지가 소품 앞에 생기며 소품(24~35)·생명(36~45) 슬롯이 +12 이동.
+           v2.1 이전 저장본(v 필드 없음)만 한 번 옮긴다. 기본·추가(0~23)는 그대로. */
+        if (p.v !== 2 && rawSel >= 24) { rawSel += 12; prefsMigrated = true; }
+        if (p.v !== 2) prefsMigrated = true;
+        state.sel = clamp(rawSel, 0, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
+      }
       if (p && isFinite(p.zoom)) state.zoom = clamp(+p.zoom, ZOOM_MIN, ZOOM_MAX);
       if (p && typeof p.bgmMuted === 'boolean') state.bgmMuted = p.bgmMuted;
       if (p && typeof p.sfxMuted === 'boolean') state.sfxMuted = p.sfxMuted; else state.sfxMuted = !state.sound;
@@ -6348,6 +6822,7 @@ function loadSave() {
   } else if (verRaw === null) {
     safeSet(KEY_VER, String(WORLD_VER));
   }
+  if (prefsMigrated) savePrefs();   // v2.1 핫바 인덱스 이동을 새 형식(v:2)으로 한 번 저장
 }
 
 function resetWorld() {
@@ -6411,14 +6886,14 @@ function slotIcon(cv, gi) {
 function buildHotbar() {
   elHotbar.innerHTML = '';
   var base = state.page * HOTBAR_PAGE_SIZE;
-  var count = state.page === 3 ? ENTITY_SLOTS.length : HOTBAR_PAGE_SIZE;
+  var count = state.page === HOTBAR_ENTITY_PAGE ? ENTITY_SLOTS.length : HOTBAR_PAGE_SIZE;
   for (var i = 0; i < count; i++) {
     (function (i) {
       var gi = base + i;
       if (gi >= TOTAL_SLOTS) return;
       var label = slotLabel(gi);
       if (!label) return;
-      var isRemove = state.page === 3 && gi === HOTBAR_ENTITY_BASE + 9;
+      var isRemove = state.page === HOTBAR_ENTITY_PAGE && gi === HOTBAR_ENTITY_BASE + 9;
       var b = document.createElement('button');
       b.className = 'slot' + (gi === state.sel ? ' on' : '') + (isRemove ? ' danger' : '');
       b.setAttribute('data-slot', String(gi));
@@ -6449,7 +6924,7 @@ function syncPageChip() {
 function setPage(p, silent) {
   var np = clamp(p | 0, 0, HOTBAR_PAGES - 1);
   state.page = np;
-  var maxSel = np === 3 ? HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1 : HOTBAR_ENTITY_BASE - 1;
+  var maxSel = np === HOTBAR_ENTITY_PAGE ? HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1 : HOTBAR_ENTITY_BASE - 1;
   state.sel = clamp(np * HOTBAR_PAGE_SIZE + (state.sel % HOTBAR_PAGE_SIZE), np * HOTBAR_PAGE_SIZE, maxSel);
   buildHotbar();
   syncPageChip();
@@ -6461,7 +6936,7 @@ function setPage(p, silent) {
 function selectSlot(i) {
   var prev = state.sel;
   state.sel = clamp(i | 0, 0, TOTAL_SLOTS - 1);
-  if (state.page === 3) state.sel = clamp(state.sel, HOTBAR_ENTITY_BASE, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
+  if (state.page === HOTBAR_ENTITY_PAGE) state.sel = clamp(state.sel, HOTBAR_ENTITY_BASE, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
   var pg = Math.floor(state.sel / HOTBAR_PAGE_SIZE);
   if (pg !== state.page) { state.page = pg; syncPageChip(); buildHotbar(); }
   var slots = elHotbar.children;
@@ -6598,7 +7073,7 @@ function updateHandBlock(force) {
   if (!force && handBlockId === key) return;
   handBlockId = key;
   if (!elHandBlock) return;
-  if (state.page === 3) {
+  if (state.page === HOTBAR_ENTITY_PAGE) {
     var kind = ENTITY_SLOTS[state.sel - HOTBAR_ENTITY_BASE];
     drawEntityIcon(elHandBlock, kind || 'remove');
   } else {
@@ -6931,8 +7406,10 @@ function resumeLookWithRemaining() {
   }
 }
 
-/* ---------------- v2.0.2: 화면 직접 터치 — 톡 탭=놓기 · 꾹 누르기=캐기 · 드래그=시점 ---------------- */
-var TOUCH_SLOP = 10, TOUCH_TAP_MS = 300, TOUCH_RING_MS = 140, TOUCH_DIG_MS = 320, TOUCH_REPEAT_MS = 220;
+/* ---------------- v2.0.2: 화면 직접 터치 — 톡 탭=놓기 · 꾹 누르기=캐기 · 드래그=시점 ----------------
+   v2.0.3: 꾹 누르기는 "한 번 누르면 딱 1블록" — 자동 반복 캐기 제거(아이들이 원치 않게 여러 칸을 파지 않도록).
+   손을 떼고 다시 눌러야 다음 블록을 캔다. 발동 시각도 320ms → 360ms로 조금 더 여유 있게. */
+var TOUCH_SLOP = 10, TOUCH_TAP_MS = 300, TOUCH_RING_MS = 140, TOUCH_DIG_MS = 360;
 var touchAct = null;
 var elTouchRing = document.getElementById('touchRing');
 
@@ -6962,7 +7439,6 @@ function cancelTouchAct() {
   if (!g) return;
   if (g.showTimer) clearTimeout(g.showTimer);
   if (g.digTimer) clearTimeout(g.digTimer);
-  if (g.repeatTimer) clearTimeout(g.repeatTimer);
   g.cancelled = true;
   touchRingHide();
 }
@@ -6983,7 +7459,7 @@ function doTouchDig(cx, cy) {
   if (titleActive()) return false;
   var e = touchEntityAt(cx, cy);
   if (e) {
-    if (state.page === 3 && state.sel === HOTBAR_ENTITY_BASE + 9) removeEntityByUser(e);
+    if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + 9) removeEntityByUser(e);
     else entReact(e, true);
     return true;
   }
@@ -6998,7 +7474,7 @@ function doTouchDig(cx, cy) {
 /* 터치 위치 톡 탭 — 블록·소품 놓기 / 4 생명 탭이면 그 위치에 소환 / ✕ 제거 도구면 개체 제거 */
 function doTouchTap(cx, cy) {
   if (titleActive()) return false;
-  if (state.page === 3) {
+  if (state.page === HOTBAR_ENTITY_PAGE) {
     if (state.sel === HOTBAR_ENTITY_BASE + 9) {
       var e = touchEntityAt(cx, cy);
       if (e) { removeEntityByUser(e); return true; }
@@ -7020,7 +7496,7 @@ function touchActDown(e) {
   var g = {
     id: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY,
     t0: performance.now(), drag: false, digging: false, cancelled: false,
-    showTimer: 0, digTimer: 0, repeatTimer: 0
+    showTimer: 0, digTimer: 0
   };
   touchAct = g;
   g.showTimer = setTimeout(function () {
@@ -7031,19 +7507,10 @@ function touchActDown(e) {
   g.digTimer = setTimeout(function () {
     g.digTimer = 0;
     if (touchAct !== g || g.drag || g.cancelled) return;
-    g.digging = true;
+    g.digging = true;                 // v2.0.3: 이번 꾹 누르기는 캐기를 이미 발동함 → 손을 뗄 때까지 다시 캐지 않는다(1회 = 1블록)
     if (elTouchRing && elTouchRing.hidden) touchRingShow(g.x, g.y);
     touchRingDig();
     doTouchDig(g.x, g.y);
-    (function rep() {
-      g.repeatTimer = setTimeout(function () {
-        g.repeatTimer = 0;
-        if (touchAct !== g || g.drag || g.cancelled) return;
-        touchRingDig();
-        doTouchDig(g.x, g.y);
-        rep();
-      }, TOUCH_REPEAT_MS);
-    })();
   }, TOUCH_DIG_MS);
 }
 function touchActUp(e) {
@@ -7053,7 +7520,6 @@ function touchActUp(e) {
   var wasDrag = g.cancelled || g.drag;
   if (g.showTimer) clearTimeout(g.showTimer);
   if (g.digTimer) clearTimeout(g.digTimer);
-  if (g.repeatTimer) clearTimeout(g.repeatTimer);
   touchRingHide();
   if (wasDrag) return;
   var ux = (typeof e.clientX === 'number' && (e.clientX || e.clientY)) ? e.clientX : g.x;
@@ -7113,7 +7579,6 @@ function onCanvasMove(e) {
     g.drag = true; g.cancelled = true;
     if (g.showTimer) { clearTimeout(g.showTimer); g.showTimer = 0; }
     if (g.digTimer) { clearTimeout(g.digTimer); g.digTimer = 0; }
-    if (g.repeatTimer) { clearTimeout(g.repeatTimer); g.repeatTimer = 0; }
     touchRingHide();
     applyLookDelta(e, e.clientX - g.sx, e.clientY - g.sy);
     look.x = e.clientX; look.y = e.clientY;
@@ -7249,7 +7714,7 @@ window.addEventListener('keydown', function (e) {
   if (k === 'r') { openResetConfirm(); }
   if (k >= '1' && k <= '9') selectSlot(state.page * HOTBAR_PAGE_SIZE + parseInt(k, 10) - 1);
   if (k === '0') selectSlot(state.page * HOTBAR_PAGE_SIZE + 9);
-  if (k === '-' || k === '=') { if (state.page < 3) selectSlot(state.page * HOTBAR_PAGE_SIZE + (k === '-' ? 10 : 11)); }
+  if (k === '-' || k === '=') { if (state.page !== HOTBAR_ENTITY_PAGE) selectSlot(state.page * HOTBAR_PAGE_SIZE + (k === '-' ? 10 : 11)); }
   /* v2.0.1: 비행 중에는 Q/C=하강, E=상승 키로 쓴다. 걷기 중에는 기존대로 Q/E 페이지 전환 */
   if (k === 'q') { if (!player.fly) setPage(state.page - 1); }
   if (k === 'e') { if (!player.fly) setPage(state.page + 1); }
@@ -7357,7 +7822,7 @@ function boot() {
   if (typeof initTitle === 'function') initTitle();
   document.getElementById('boot').classList.add('hide');
   requestAnimationFrame(loop);
-  window.__bwBuild = '2.0.2';
+  window.__bwBuild = '2.1.0';
   window.__bwEngine = use2D ? '2d' : 'webgl';
   window.__bwEngineName = use2D ? 'canvas2d' : glName;
   window.__bwReady = true;
