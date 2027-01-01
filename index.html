@@ -34,7 +34,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 /* ── 타이틀/포토 모드 중 게임 HUD 숨김 ─────────────────── */
 body.title-on #ui > *:not(#title):not(#boot){visibility:hidden!important}
 body.photo-on #hud,body.photo-on #stick,body.photo-on #acts,body.photo-on #hotbar,body.photo-on #pageChip,
-body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #mapPanel,body.photo-on #toast,body.photo-on #touchRing,body.photo-on #crackFx{visibility:hidden!important}
+body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #mapPanel,body.photo-on #toast,body.photo-on #touchRing,body.photo-on #crackFx,body.photo-on #btnRotate{visibility:hidden!important}
 
 /* ── 상단 HUD ─────────────────────────────────────────── */
 #hud{position:absolute;left:calc(10px + var(--safe-l));right:calc(10px + var(--safe-r));top:calc(8px + var(--safe-t));
@@ -99,11 +99,25 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
 .slot{width:var(--cell);height:var(--cell);border-radius:10px;position:relative;display:grid;place-items:center;
   background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.10);transition:transform .1s,box-shadow .16s,border-color .16s}
 .slot canvas{width:calc(var(--cell) - 10px);height:calc(var(--cell) - 10px);image-rendering:pixelated;display:block;border-radius:3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+/* v2.3: 4 소품 12종은 손그림 미니어처 아이콘(64×64) — 부드럽게 축소해 보여 준다 */
+.slot canvas.prop-ic{image-rendering:auto;border-radius:0;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
 .slot.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,0 0 14px rgba(255,207,106,.45);transform:translateY(-2px)}
 .slot.on::after{content:"";position:absolute;left:50%;bottom:-4px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:var(--gold)}
 .slot:active{transform:scale(.94)}
 .slot.danger{border-color:rgba(255,120,100,.45)}
 .slot.danger canvas{filter:none}
+
+/* ── v2.3: ↻ 방향 회전 버튼 (핫바 위 오른쪽 · 44×44 탭 영역) ── */
+#btnRotate{position:absolute;right:calc(8px + var(--safe-r));bottom:calc(460px + var(--safe-b));width:44px;height:44px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;pointer-events:auto;z-index:3;
+  background:linear-gradient(180deg,rgba(38,48,66,.72),rgba(16,23,34,.72));border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(0,0,0,.34),0 0 0 3px rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .08s,background .16s,border-color .16s}
+#btnRotate b{font-family:var(--font-d);font-weight:400;font-size:19px;color:var(--gold-hi);text-shadow:0 1px 4px rgba(0,0,0,.55)}
+#btnRotate small{font-family:var(--font-d);font-size:9px;color:var(--ink-dim);margin-top:-1px;letter-spacing:.02em}
+#btnRotate.aim{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,207,106,.35) inset,0 6px 18px rgba(0,0,0,.34)}
+#btnRotate:active{transform:scale(.92);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}
+#btnRotate:active b,#btnRotate:active small{color:#3a2500;text-shadow:none}
 
 /* ── 선택 블록 이름 ───────────────────────────────────── */
 #selName{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(322px + var(--safe-b));
@@ -351,6 +365,7 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
   #selName{bottom:calc(158px + var(--safe-b));font-size:12px;padding:3px 10px}
   #pageChip{bottom:calc(116px + var(--safe-b));padding:2px}
   #pageChip button{height:30px;min-width:46px;font-size:11.5px;padding:0 8px}
+  #btnRotate{bottom:calc(200px + var(--safe-b));right:calc(10px + var(--safe-r))}
   #hand{--hs:clamp(48px,16.2vh,70px);right:calc(8px + var(--safe-r));bottom:calc(clamp(116px,30vh,126px) + var(--safe-b));width:var(--hs);height:var(--hs)}
   #handBlock{width:calc(var(--hs) - 4px);height:calc(var(--hs) - 4px)}
   #handPick{right:calc(-2px + var(--safe-r));bottom:var(--safe-b);width:calc(var(--hs) * 1.2);height:calc(var(--hs) * 1.2)}
@@ -462,6 +477,7 @@ html.noskin #stick{display:none}
     <button data-page="4" aria-pressed="false">5 생명</button>
   </div>
   <div id="hotbar" role="toolbar" aria-label="블록 선택"></div>
+  <button id="btnRotate" aria-label="방향 돌리기" title="방향 돌리기 (R)" hidden><b>↻</b><small id="rotDir">북</small></button>
 
   <div id="mapPanel" hidden aria-label="섬 지도">
     <div class="map-head"><span>섬 지도</span><button id="btnMapClose" aria-label="지도 닫기">✕</button></div>
@@ -541,6 +557,8 @@ html.noskin #stick{display:none}
         <div><b>놓기</b><span>+ 옆에 붙을 면이 하늘색으로 빛나요. 그 면에 붙어요</span></div>
         <div><b>수집</b><span>가까이 가면 미니 블록·반짝이 아이템이 자석처럼 쏙 빨려 와요</span></div>
         <div><b>생명</b><span>4 생명 탭에서 사람·동물을 소환하고, ✕ 제거 도구로만 지울 수 있어요</span></div>
+        <div><b>소품</b><span>놓인 소품을 톡 누르면 상호작용! 보물상자 열기·닫기, 가로등·모닥불·횃불 켜고 끄기, 의자·벤치 앉기, 침대 쉬기, 책장·탁자·화분 톡!</span></div>
+        <div><b>회전</b><span>4 소품 탭에서 방향 소품을 고르고 ↻ (또는 R)를 누르면 놓을 방향이 90°씩 돌아가요. 놓인 방향 소품을 조준하고 ↻ 를 누르면 제자리에서 돌아가요</span></div>
         <div><b>교감</b><span>5 생명 탭의 🍎 먹이를 들고 동물을 톡 누르면 먹이를 주고, 다른 도구로 동물을 톡 누르면 쓰다듬어요 — 하트가 팡팡! 15초 동안 신나서 따라와요</span></div>
         <div><b>지도</b><span>상단 🗺️(또는 M) 로 섬 지도 · 📷(P) 로 사진 · ⚙️ 로 설정</span></div>
         <div><b>점프</b><span>한 번 누르면 점프, 빠르게 두 번 톡톡 누르면 비행을 켜고 꺼요. 비행 중엔 상승(▲)</span></div>
@@ -846,6 +864,76 @@ PROP_MODELS[PROP_TORCH] = [
   { x0: 0.43, y0: 0, z0: 0.43, x1: 0.57, y1: 0.66, z1: 0.57, t: TILE.planks },
   { x0: 0.34, y0: 0.64, z0: 0.34, x1: 0.66, y1: 0.98, z1: 0.66, t: TILE.pOrange, e: 1 }
 ];
+
+/* ── v2.3: 소품 상태(방향·열림·켜짐) + 회전 복셀 모델 ─────────────────────────
+   propState["x,y,z"] = { rot: 0..3, open: 0|1, on: 0|1 }  → bw.propState.v1 에 저장.
+   rot 0=북(-z) · 1=동(+x) · 2=남(+z) · 3=서(-x): 소품의 "앞면"이 향하는 방향(시계 방향 90°씩). */
+var PROP_DIR_NAMES = ['북', '동', '남', '서'];
+var propState = {};
+function isDirectionalProp(id) {
+  return id === PROP_BED || id === PROP_CHAIR || id === PROP_TABLE || id === PROP_SHELF ||
+         id === PROP_BENCH || id === PROP_SIGN || id === PROP_CHEST;
+}
+function isLightProp(id) { return id === PROP_LAMP || id === PROP_TORCH || id === PROP_CAMPFIRE; }
+function propKey(x, y, z) { return x + ',' + y + ',' + z; }
+function getPropMeta(x, y, z) { return propState[propKey(x, y, z)] || null; }
+function propRotAt(x, y, z) { var m = propState[propKey(x, y, z)]; return (m && m.rot) ? (m.rot & 3) : 0; }
+function propIsOpen(x, y, z) { var m = propState[propKey(x, y, z)]; return !!(m && m.open); }
+function propLightOn(x, y, z) { var m = propState[propKey(x, y, z)]; return !(m && m.on === 0); }
+/* 기본값(방향 0 · 닫힘 · 켜짐)만 남으면 항목을 지워 저장을 가볍게 유지한다 */
+function prunePropMeta(x, y, z) {
+  var k = propKey(x, y, z), m = propState[k];
+  if (!m) return;
+  var clean = {};
+  if (m.rot) clean.rot = m.rot & 3;
+  if (m.open) clean.open = 1;
+  if (m.on === 0) clean.on = 0;
+  if (clean.rot || clean.open || clean.on === 0) propState[k] = clean; else delete propState[k];
+}
+function setPropMeta(x, y, z, patch) {
+  var k = propKey(x, y, z), m = propState[k] || {};
+  if (patch) for (var p in patch) if (Object.prototype.hasOwnProperty.call(patch, p)) m[p] = patch[p];
+  propState[k] = m;
+  prunePropMeta(x, y, z);
+  return propState[k] || null;
+}
+function clearPropMeta(x, y, z) { delete propState[propKey(x, y, z)]; }
+
+/* 보물상자 열림 모델 — 뚜껑이 뒤로 젖혀지고 안에 보물이 반짝인다 */
+var PROP_MODELS_OPEN = {};
+PROP_MODELS_OPEN[PROP_CHEST] = [
+  { x0: 0.1, y0: 0, z0: 0.14, x1: 0.9, y1: 0.46, z1: 0.86, t: TILE.planks },
+  { x0: 0.42, y0: 0, z0: 0.1, x1: 0.58, y1: 0.46, z1: 0.9, t: TILE.gold },
+  { x0: 0.1, y0: 0.46, z0: 0.72, x1: 0.9, y1: 0.98, z1: 0.86, t: TILE.darkPlanks },
+  { x0: 0.42, y0: 0.46, z0: 0.68, x1: 0.58, y1: 0.98, z1: 0.9, t: TILE.gold },
+  { x0: 0.2, y0: 0.38, z0: 0.22, x1: 0.8, y1: 0.52, z1: 0.64, t: TILE.gold },
+  { x0: 0.28, y0: 0.52, z0: 0.27, x1: 0.42, y1: 0.66, z1: 0.41, t: TILE.diamond },
+  { x0: 0.56, y0: 0.52, z0: 0.31, x1: 0.7, y1: 0.63, z1: 0.45, t: TILE.emerald }
+];
+
+/* 소품 하나의 복셀 박스 목록 — 방향(rot)·열림·켜짐 상태를 반영해 돌려준다.
+   engine.js(WebGL) 와 engine2d.js(Canvas 2D) 가 같은 함수를 써서 두 엔진 모습이 늘 같다. */
+function propModelBoxes(id, rot, open, lightOn) {
+  var base = (id === PROP_CHEST && open && PROP_MODELS_OPEN[id]) ? PROP_MODELS_OPEN[id] : PROP_MODELS[id];
+  if (!base) return null;
+  var r = rot & 3, out = [];
+  for (var i = 0; i < base.length; i++) {
+    var b = base[i];
+    var nx0, nx1, nz0, nz1;
+    if (r === 1) { nx0 = 1 - b.z1; nx1 = 1 - b.z0; nz0 = b.x0; nz1 = b.x1; }
+    else if (r === 2) { nx0 = 1 - b.x1; nx1 = 1 - b.x0; nz0 = 1 - b.z1; nz1 = 1 - b.z0; }
+    else if (r === 3) { nx0 = b.z0; nx1 = b.z1; nz0 = 1 - b.x1; nz1 = 1 - b.x0; }
+    else { nx0 = b.x0; nx1 = b.x1; nz0 = b.z0; nz1 = b.z1; }
+    var lit = b.e ? !!lightOn : false;
+    var t = b.t;
+    if (b.e && !lightOn) {
+      /* 꺼진 발광 박스: 가로등 전구는 금속빛, 불꽃(모닥불·횃불)은 숯빛으로 식는다 */
+      t = (id === PROP_LAMP) ? TILE.pMetal : TILE.pDark;
+    }
+    out.push({ x0: nx0, y0: b.y0, z0: nz0, x1: nx1, y1: b.y1, z1: nz1, t: t, e: lit ? 1 : 0 });
+  }
+  return out;
+}
 
 /* =========================================================================
    1. 텍스처 아틀라스 (16 × 16 픽셀 아트, 4 × 4 = 64 × 64)
@@ -2020,9 +2108,9 @@ function buildMesh(mode) {
         var lb = world[vIndex(lx, ly, lz)];
         if (lb === LANTERN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
         else if (lb === PUMPKIN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
-        else if (lb === PROP_LAMP) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]);
-        else if (lb === PROP_TORCH) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]);
-        else if (lb === PROP_CAMPFIRE) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]);
+        else if (lb === PROP_LAMP) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]); }
+        else if (lb === PROP_TORCH) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]); }
+        else if (lb === PROP_CAMPFIRE) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]); }
       }
     }
   }
@@ -2117,7 +2205,7 @@ function buildMesh(mode) {
 
   /* 소품 1~4박스 복셀 모델을 월드 메시에 직접 채운다 */
   function pushPropModel(x, y, z, id) {
-    var boxes = PROP_MODELS[id];
+    var boxes = propModelBoxes(id, propRotAt(x, y, z), propIsOpen(x, y, z), propLightOn(x, y, z));
     if (!boxes) return;
     for (var bi = 0; bi < boxes.length; bi++) {
       var box = boxes[bi];
@@ -2755,6 +2843,24 @@ function audioSfx(kind, param, strength) {
     sfxTone(t, 'sine', 520, 260, 0.14, 0.08);
   } else if (kind === 'pop') {
     sfxTone(t, 'sine', 480, 340, 0.07, 0.1);
+  } else if (kind === 'chest') {
+    /* v2.3: 보물상자 열림 — 반짝이는 아르페지오 + 귀금속 잔향 */
+    sfxTone(t, 'sine', 1046.5, 1046.5, 0.18, 0.11);
+    sfxTone(t, 'sine', 1318.5, 1318.5, 0.20, 0.10, 0.07);
+    sfxTone(t, 'sine', 1568.0, 1568.0, 0.24, 0.09, 0.14);
+    sfxTone(t, 'triangle', 2093.0, 2093.0, 0.30, 0.07, 0.21);
+    sfxTone(t, 'sine', 2637.0, 2637.0, 0.26, 0.045, 0.28);
+    sfxNoise(t, 0.22, 0.06, 'highpass', 3600, 0.7, 0.02, 0.03);
+  } else if (kind === 'page') {
+    /* v2.3: 책장·탁자 — 사각사각 책장 넘기는 소리 */
+    sfxNoise(t, 0.11, 0.15, 'bandpass', 2100 * vp, 1.1, 0, 0.03);
+    sfxNoise(t, 0.10, 0.10, 'bandpass', 1500 * vp, 1.3, 0.085, 0.02);
+    sfxTone(t, 'sine', 620 * vp, 760 * vp, 0.07, 0.04, 0.02);
+  } else if (kind === 'switch') {
+    /* v2.3: 가로등·모닥불·횃불·보물상자 닫기 — 또각 톡 */
+    sfxNoise(t, 0.035, 0.16, 'bandpass', 1300 * vp, 1.8, 0, 0.002);
+    sfxTone(t, 'triangle', 300 * vp, 190 * vp, 0.075, 0.11);
+    sfxTone(t, 'sine', 520 * vp, 640 * vp, 0.05, 0.05, 0.01);
   } else if (kind === 'voice') {
     voiceSfx(t, param);
   }
@@ -2945,9 +3051,9 @@ function buildFaces2D() {
         var lb = world[vIndex(lx, ly, lz)];
         if (lb === LANTERN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
         else if (lb === PUMPKIN) lamps.push([lx + 0.5, ly + 0.5, lz + 0.5]);
-        else if (lb === PROP_LAMP) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]);
-        else if (lb === PROP_TORCH) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]);
-        else if (lb === PROP_CAMPFIRE) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]);
+        else if (lb === PROP_LAMP) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.84, lz + 0.5]); }
+        else if (lb === PROP_TORCH) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.8, lz + 0.5]); }
+        else if (lb === PROP_CAMPFIRE) { if (propLightOn(lx, ly, lz)) lamps.push([lx + 0.5, ly + 0.36, lz + 0.5]); }
       }
     }
   }
@@ -2995,9 +3101,10 @@ function buildFaces2D() {
           continue;
         }
 
-        /* v2.0 소품 — 1~4개 복셀 박스의 6면을 정적 면 목록에 직접 추가 (AO 없음, 램프 빛은 받음) */
+        /* v2.0 소품 — 1~4개 복셀 박스의 6면을 정적 면 목록에 직접 추가 (AO 없음, 램프 빛은 받음)
+           v2.3: 방향(rot)·열림·켜짐 상태를 반영한 박스 목록을 WebGL과 함께 쓴다 */
         if (isProp(id)) {
-          var pboxes = PROP_MODELS[id];
+          var pboxes = propModelBoxes(id, propRotAt(x, y, z), propIsOpen(x, y, z), propLightOn(x, y, z));
           if (pboxes) {
             for (var pb = 0; pb < pboxes.length; pb++) {
               var pbox = pboxes[pb];
@@ -4372,6 +4479,11 @@ function spawnEntity(kind, x, y, z, silent) {
   } else {
     var gh = groundAt(x, z);
     if (gh !== null) { e.gy = gh; e.y = gh; }
+    /* v2.3: 소환 자리가 블록·소품 속이면 가까운 빈 칸으로 */
+    if (gh !== null && entBlockedAt(e.x, e.y, e.z, D.r, D.h)) {
+      var clear = entFindClearSpotNear(e);
+      if (clear) { e.x = clear.x; e.z = clear.z; e.gy = clear.y; e.y = clear.y; }
+    }
     entPickTarget(e);
   }
   entities.push(e);
@@ -4475,19 +4587,85 @@ function entPickTarget(e) {
     var gh = groundAt(ox, oz);
     if (gh === null) continue;
     if (Math.abs(gh - e.gy) > 5) continue;
+    if (entBlockedAt(ox, gh, oz, D.r, D.h)) continue;   /* v2.3: 벽·소품 속을 목적지로 삼지 않는다 */
     e.tx = ox; e.tz = oz;
     return;
   }
   e.tx = undefined;
 }
-function entStep(e, dirAng, speed, dt) {
-  var ux = Math.sin(dirAng), uz = Math.cos(dirAng);
-  var nx = e.x + ux * speed * dt, nz = e.z + uz * speed * dt;
-  if (nx < 2.5 || nz < 2.5 || nx > WORLD_W - 2.5 || nz > WORLD_D - 2.5) return false;
+/* =========================================================================
+   v2.3: 지면 엔티티(사람·양·강아지·돼지·병아리) 충돌
+   · 단단한 블록 + 모든 소품(26~37)을 몸 반경·키 높이로 막는다.
+   · 단단한 블록 1칸 단차는 위 2칸이 비어 있을 때만 올라가고, 소품·2칸 이상 벽은 통과 불가.
+   · 나비(날개)·물고기(헤엄)는 그대로 자유롭게 움직인다.
+   ========================================================================= */
+function entCellBlocked(bx, by, bz) {
+  var b = getBlock(bx, by, bz);
+  if (b <= 0) return false;
+  return isSolidForWalk(b) || isProp(b);
+}
+/* (x, y, z) 에 몸 반경 r·키 h 로 서 있을 수 있는지 — 발밑 y 부터 위로 h 범위에 막는 블록·소품이 있으면 true */
+function entFootBlockedAt(x, y, z, r, h, wantProp) {
+  var rr = (r || 0.4), y0 = y + 0.04, y1 = y + (h || 1) - 0.04;
+  var minX = Math.floor(x - rr), maxX = Math.floor(x + rr - 1e-6);
+  var minZ = Math.floor(z - rr), maxZ = Math.floor(z + rr - 1e-6);
+  var minY = Math.floor(y0), maxY = Math.floor(y1);
+  for (var by = minY; by <= maxY; by++) {
+    for (var bz = minZ; bz <= maxZ; bz++) {
+      for (var bx = minX; bx <= maxX; bx++) {
+        var b = getBlock(bx, by, bz);
+        if (b <= 0) continue;
+        if (wantProp ? isProp(b) : (isSolidForWalk(b) || isProp(b))) return true;
+      }
+    }
+  }
+  return false;
+}
+function entBlockedAt(x, y, z, r, h) { return entFootBlockedAt(x, y, z, r, h, false); }
+function entBlockedPropAt(x, y, z, r, h) { return entFootBlockedAt(x, y, z, r, h, true); }
+/* 한 걸음 후보 자리 검사 — 갈 수 있으면 그 자리의 바닥 높이(gh), 안 되면 null */
+function entTryMove(e, nx, nz, D) {
+  var mdx = nx - e.x, mdz = nz - e.z, ml = Math.hypot(mdx, mdz) || 1;
+  var ux = mdx / ml, uz = mdz / ml;
+  if (nx < 2.5 || nz < 2.5 || nx > WORLD_W - 2.5 || nz > WORLD_D - 2.5) return null;
   var gh = groundAt(nx, nz);
-  if (gh === null) return false;                 // 물 회피
-  if (Math.abs(gh - e.gy) > 1.05) return false;  // 벽·절벽·1칸 초과 단차 회피
-  e.x = nx; e.z = nz; e.gy = gh; e.y = gh;
+  if (gh === null) return null;                 // 물 회피
+  var dy = gh - e.gy;
+  if (dy > 1.05 || dy < -1.05) return null;     // 1칸 초과 단차·벽 회피
+  if (dy > 0.05) {
+    /* 1칸 단차(단단한 블록 하나): 올라간 자리 + 머리 위 2칸이 모두 비어야 올라간다 */
+    if (entBlockedAt(nx, gh, nz, D.r, 2.0)) return null;
+    return gh;
+  }
+  if (!entBlockedAt(nx, gh, nz, D.r, D.h)) return gh;
+  /* v2.3: 몸이 닿은 것이 소품이 아니고, 진행 방향 바로 앞 칸이 딱 1칸 높은 단단한 블록이며
+     올라간 자리 위 2칸이 비어 있을 때에만 살짝 올라간다 (소품·2칸 이상 벽은 절대 통과 불가) */
+  if (entBlockedPropAt(nx, gh, nz, D.r, D.h)) return null;
+  var ah = groundAt(Math.floor(nx + ux * (D.r + 0.06)) + 0.5, Math.floor(nz + uz * (D.r + 0.06)) + 0.5);
+  if (ah === null) return null;
+  if (ah - gh <= 0.05 || ah - gh > 1.05) return null;
+  if (ah - e.gy > 1.05) return null;
+  if (entBlockedAt(nx, ah, nz, D.r, 2.0)) return null;
+  return ah;
+}
+function entStep(e, dirAng, speed, dt) {
+  var D = e.def;
+  var ux = Math.sin(dirAng), uz = Math.cos(dirAng);
+  var stepX = ux * speed * dt, stepZ = uz * speed * dt;
+  var nx = e.x + stepX, nz = e.z + stepZ;
+  var mx = nx, mz = nz;
+  var gh = entTryMove(e, nx, nz, D);
+  if (gh === null) {
+    /* v2.3: 막히면 축 하나만 남겨 미끄러지듯 이동 — 벽·소품을 뚫지 않고 옆으로 비켜 간다 */
+    var gx = entTryMove(e, e.x + stepX, e.z, D);
+    if (gx !== null) { mx = e.x + stepX; mz = e.z; gh = gx; }
+    else {
+      var gz = entTryMove(e, e.x, e.z + stepZ, D);
+      if (gz !== null) { mx = e.x; mz = e.z + stepZ; gh = gz; }
+    }
+    if (gh === null) return false;
+  }
+  e.x = mx; e.z = mz; e.gy = gh; e.y = gh;
   e.yaw = entLerpAngle(e.yaw, dirAng, Math.min(1, dt * 7));
   e.moving = true;
   e.phase += dt * (4.2 + speed * 4.6);
@@ -4775,6 +4953,72 @@ function spawnEntityByUser(kind, x, y, z) {
   saveEntitiesNow();
   return e;
 }
+/* =========================================================================
+   v2.3: 플레이어가 놓은 블록·소품과 겹치는 엔티티를 가장 가까운 빈 칸으로 살짝 비켜준다
+   ========================================================================= */
+function entIsGround(e) { return e.def.group === 'villager' || e.def.group === 'animal'; }
+function entOverlapsCell(e, x, y, z) {
+  var D = e.def, r = D.r || 0.4;
+  if (e.x + r <= x || e.x - r >= x + 1) return false;
+  if (e.z + r <= z || e.z - r >= z + 1) return false;
+  if (e.y + (D.h || 1) <= y || e.y >= y + 1) return false;
+  return true;
+}
+function entFindClearSpotNear(e) {
+  var D = e.def;
+  var bx = Math.floor(e.x), bz = Math.floor(e.z);
+  for (var ring = 1; ring <= 6; ring++) {
+    var best = null, bestD = 1e9;
+    for (var dz = -ring; dz <= ring; dz++) {
+      for (var dx = -ring; dx <= ring; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+        var cx = bx + dx, cz = bz + dz;
+        if (cx < 3 || cz < 3 || cx > WORLD_W - 4 || cz > WORLD_D - 4) continue;
+        var px = cx + 0.5, pz = cz + 0.5;
+        var gh = groundAt(px, pz);
+        if (gh === null) continue;
+        if (Math.abs(gh - e.gy) > 2) continue;
+        if (entBlockedAt(px, gh, pz, D.r, D.h)) continue;
+        var dd = Math.hypot(px - e.x, pz - e.z);
+        if (dd < bestD) { bestD = dd; best = { x: px, z: pz, y: gh }; }
+      }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+function nudgeEntityOut(e) {
+  var spot = entFindClearSpotNear(e);
+  if (!spot) return false;
+  e.x = spot.x; e.z = spot.z; e.gy = spot.y; e.y = spot.y;
+  e.hopT = 0.3;                                   /* 놀라서 살짝 폴짝 */
+  e.tx = undefined; e.tz = undefined; e.mode = 'idle'; e.modeT = 0.6 + Math.random() * 0.8; e.blockT = 0;
+  entDirty = true;
+  return true;
+}
+/* (x,y,z) 칸에 새 블록·소품이 생겼을 때 그 칸과 몸이 겹치는 지면 엔티티를 비켜준다 */
+function nudgeEntitiesFromBlock(x, y, z) {
+  var moved = 0;
+  for (var i = 0; i < entities.length; i++) {
+    var e = entities[i];
+    if (!entIsGround(e)) continue;
+    if (!entOverlapsCell(e, x, y, z)) continue;
+    if (nudgeEntityOut(e)) moved++;
+  }
+  if (moved) entStamp++;
+  return moved;
+}
+/* 저장에서 읽은 엔티티가 (예전 버전 저장 등으로) 블록·소품 속에 들어가 있으면 밖으로 꺼낸다 */
+function nudgeEntitiesOutOfBlocks() {
+  var moved = 0;
+  for (var i = 0; i < entities.length; i++) {
+    var e = entities[i];
+    if (!entIsGround(e)) continue;
+    if (entBlockedAt(e.x, e.y, e.z, e.def.r, e.def.h)) { if (nudgeEntityOut(e)) moved++; }
+  }
+  if (moved) entStamp++;
+  return moved;
+}
 /* 5 생명 탭 '놓기' → 소환 (t: 터치 탭 등 지정 대상, 생략 시 중앙 조준선) */
 function placeEntityFromSlot(t) {
   var kind = ENTITY_SLOTS[state.sel - HOTBAR_ENTITY_BASE];
@@ -4995,18 +5239,25 @@ function spawnPoof(x, y, z) {
 }
 
 /* ---------------- 소품 연출 (캠프파이어 불꽃·연기 · 횃불 · 가로등 후광) ---------------- */
-var PROP_FX = { flames: [], lamps: [] };
+var FLAME_MAX_PX = 170;   /* v2.3: 카메라가 바짝 붙어도 불꽃 스프라이트가 거대해지지 않게 하는 최대 투영 배율(px/블록) */
+var PROP_FX = { flames: [], lamps: [], chests: [], lastFlame: null };
 function rebuildPropFx() {
   PROP_FX.flames.length = 0;
   PROP_FX.lamps.length = 0;
+  PROP_FX.chests.length = 0;
+  PROP_FX.lastFlame = null;
   var plane = WORLD_W * WORLD_D;
   for (var y = 0; y < WORLD_H; y++) {
     for (var z = 0; z < WORLD_D; z++) {
       for (var x = 0; x < WORLD_W; x++) {
         var b = world[x + z * WORLD_W + y * plane];
-        if (b === PROP_CAMPFIRE) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.3, z: z + 0.5, kind: 0, ph: (x * 7 + z * 13) * 0.7 });
-        else if (b === PROP_TORCH) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.78, z: z + 0.5, kind: 1, ph: (x * 5 + z * 11) * 0.9 });
-        else if (b === PROP_LAMP) PROP_FX.lamps.push({ x: x + 0.5, y: y + 0.84, z: z + 0.5, ph: (x * 3 + z * 17) * 0.6 });
+        var lit = propLightOn(x, y, z);
+        if (b === PROP_CAMPFIRE) { if (lit) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.3, z: z + 0.5, kind: 0, ph: (x * 7 + z * 13) * 0.7 }); }
+        else if (b === PROP_TORCH) { if (lit) PROP_FX.flames.push({ x: x + 0.5, y: y + 0.78, z: z + 0.5, kind: 1, ph: (x * 5 + z * 11) * 0.9 }); }
+        else if (b === PROP_LAMP) { if (lit) PROP_FX.lamps.push({ x: x + 0.5, y: y + 0.84, z: z + 0.5, ph: (x * 3 + z * 17) * 0.6 }); }
+        else if (b === PROP_CHEST) {
+          if (propIsOpen(x, y, z)) PROP_FX.chests.push({ x: x + 0.5, y: y + 0.78, z: z + 0.5, ph: (x * 5 + z * 19) * 0.7 });
+        }
         else if (b === PUMPKIN) PROP_FX.lamps.push({ x: x + 0.5, y: y + 0.5, z: z + 0.5, ph: (x * 5 + z * 13) * 0.6 });
       }
     }
@@ -5036,9 +5287,23 @@ function occludedFromEye(wx, wy, wz) {
   }
   return false;
 }
+function drawStar4(c, x, y, r, rot, col, alpha) {
+  c.save();
+  c.globalAlpha = alpha;
+  c.translate(x, y); c.rotate(rot);
+  c.fillStyle = col;
+  c.beginPath();
+  c.moveTo(0, -r); c.quadraticCurveTo(r * 0.18, -r * 0.18, r, 0);
+  c.quadraticCurveTo(r * 0.18, r * 0.18, 0, r);
+  c.quadraticCurveTo(-r * 0.18, r * 0.18, -r, 0);
+  c.quadraticCurveTo(-r * 0.18, -r * 0.18, 0, -r);
+  c.closePath(); c.fill();
+  c.restore();
+}
 function drawPropFx(c, tSec) {
   var W = elFx.width, H = elFx.height;
   var p = TIME_PRESET[state.mode] || TIME_PRESET.day;
+  PROP_FX.lastFlame = null;
   /* 가로등 후광 (노을·밤) */
   if (p.lamp > 0.05 && PROP_FX.lamps.length) {
     if (!ambient.glow) buildGlowSprite();
@@ -5059,6 +5324,27 @@ function drawPropFx(c, tSec) {
     }
     c.restore();
   }
+  /* v2.3: 열린 보물상자 위로 반짝이는 금빛·보석별 (열림/닫힘 상태가 한눈에 보인다) */
+  if (PROP_FX.chests.length) {
+    for (var ci = 0; ci < PROP_FX.chests.length; ci++) {
+      var C = PROP_FX.chests[ci];
+      var cdx = C.x - player.x, cdz = C.z - player.z;
+      if (cdx * cdx + cdz * cdz > 576) continue;
+      if (occludedFromEye(C.x, C.y, C.z)) continue;
+      var sc = projPoint(C.x, C.y, C.z);
+      if (!sc || sc.s < 3) continue;
+      var unit = Math.min(sc.s, FLAME_MAX_PX);
+      var twk = 0.5 + 0.5 * Math.sin(tSec * 3.4 + C.ph);
+      for (var k2 = 0; k2 < 4; k2++) {
+        var a2 = tSec * 1.3 + k2 * 1.57 + C.ph;
+        var rx = Math.cos(a2) * 0.30 * unit, ry = (0.04 + 0.16 * Math.abs(Math.sin(a2 * 1.4))) * unit;
+        var sr = (0.055 + 0.035 * Math.sin(tSec * 5 + k2 * 2 + C.ph)) * unit;
+        var col2 = k2 === 0 ? '#fff6c8' : (k2 === 1 ? '#ffd15c' : (k2 === 2 ? '#8ff0cf' : '#b9dcff'));
+        drawStar4(c, sc.x + rx, sc.y - ry, Math.max(2, sr), a2 * 0.8, col2, 0.55 + 0.4 * twk);
+      }
+    }
+    c.globalAlpha = 1;
+  }
   /* 캠프파이어 불꽃+연기 · 횃불 불꽃 */
   for (var j = 0; j < PROP_FX.flames.length; j++) {
     var F = PROP_FX.flames[j];
@@ -5067,10 +5353,13 @@ function drawPropFx(c, tSec) {
     if (occludedFromEye(F.x, F.y, F.z)) continue;
     var sf = projPoint(F.x, F.y, F.z);
     if (!sf || sf.s < 3) continue;
-    var px1 = sf.s;
+    /* v2.3: 바짝 가까이서도 불꽃이 화면을 덮지 않도록 투영 배율을 FLAME_MAX_PX 로 제한 */
+    var px1 = Math.min(sf.s, FLAME_MAX_PX);
     var flick = 0.82 + 0.18 * Math.sin(tSec * 13 + F.ph) + 0.08 * Math.sin(tSec * 23.7 + F.ph * 2);
     var bw = (F.kind === 0 ? 0.30 : 0.17) * px1;
     var fh = (F.kind === 0 ? 0.62 : 0.30) * px1 * flick;
+    var lf = PROP_FX.lastFlame;
+    if (!lf || fh > lf.fh) PROP_FX.lastFlame = { kind: F.kind, s: +sf.s.toFixed(2), px: +px1.toFixed(2), bw: +bw.toFixed(2), fh: +fh.toFixed(2), clamped: sf.s > FLAME_MAX_PX };
     c.save();
     c.globalCompositeOperation = 'lighter';
     c.globalAlpha = 0.85;
@@ -6037,6 +6326,7 @@ function refreshWorldUI() {
 }
 function wmSaveActive() {
   saveEdits(); savePlayer(); savePrefs();
+  if (typeof savePropState === 'function') savePropState();
   if (typeof saveEntitiesNow === 'function') saveEntitiesNow();
   markSlotSaved(worlds.active);
   refreshWorldUI();
@@ -6079,6 +6369,7 @@ function wmBuildSaveObject() {
     savedAt: new Date().toISOString(),
     edits: JSON.parse(JSON.stringify(edits)),
     entities: ents,
+    propState: (typeof propState !== 'undefined') ? JSON.parse(JSON.stringify(propState)) : {},
     player: {
       x: Math.round(player.x * 100) / 100, y: Math.round(player.y * 100) / 100, z: Math.round(player.z * 100) / 100,
       yaw: Math.round(player.yaw * 10000) / 10000, pitch: Math.round(player.pitch * 10000) / 10000, fly: !!player.fly
@@ -6184,6 +6475,37 @@ function wmValidateSave(obj) {
   }
   var pl = obj.player;
   if (!pl || typeof pl !== 'object' || !isFinite(pl.x) || !isFinite(pl.y) || !isFinite(pl.z)) return { ok: false, error: '플레이어 위치가 없어요.' };
+  /* v2.3: 소품 상태(방향·열림·켜짐)는 선택 항목 — 예전(v2.2) 저장 파일에는 없어도 그대로 불러온다 */
+  var propsOut = {};
+  if (obj.propState !== undefined && obj.propState !== null) {
+    if (typeof obj.propState !== 'object' || Array.isArray(obj.propState)) return { ok: false, error: '소품 상태가 잘못됐어요.' };
+    var pn = 0;
+    for (var pk in obj.propState) {
+      if (!Object.prototype.hasOwnProperty.call(obj.propState, pk)) continue;
+      if (++pn > 60000) return { ok: false, error: '소품 상태가 너무 많아요.' };
+      var pp = String(pk).split(',');
+      if (pp.length !== 3) return { ok: false, error: '소품 위치가 잘못됐어요.' };
+      var px = Number(pp[0]), py = Number(pp[1]), pz = Number(pp[2]);
+      if (!isFinite(px) || !isFinite(py) || !isFinite(pz) || Math.floor(px) !== px || Math.floor(py) !== py || Math.floor(pz) !== pz) return { ok: false, error: '소품 위치가 잘못됐어요.' };
+      if (!inWorld(px, py, pz)) return { ok: false, error: '월드 밖의 소품이 들어 있어요.' };
+      var pv = obj.propState[pk];
+      if (!pv || typeof pv !== 'object' || Array.isArray(pv)) return { ok: false, error: '소품 상태가 잘못됐어요.' };
+      var pc = {};
+      if (pv.rot !== undefined) {
+        if (typeof pv.rot !== 'number' || !isFinite(pv.rot) || Math.floor(pv.rot) !== pv.rot || pv.rot < 0 || pv.rot > 3) return { ok: false, error: '소품 방향 값이 잘못됐어요.' };
+        if (pv.rot) pc.rot = pv.rot;
+      }
+      if (pv.open !== undefined) {
+        if (pv.open !== 0 && pv.open !== 1 && pv.open !== true && pv.open !== false) return { ok: false, error: '소품 상태가 잘못됐어요.' };
+        if (pv.open === 1 || pv.open === true) pc.open = 1;
+      }
+      if (pv.on !== undefined) {
+        if (pv.on !== 0 && pv.on !== 1 && pv.on !== true && pv.on !== false) return { ok: false, error: '소품 상태가 잘못됐어요.' };
+        if (pv.on === 0 || pv.on === false) pc.on = 0;
+      }
+      if (pc.rot || pc.open || pc.on === 0) propsOut[propKey(px, py, pz)] = pc;
+    }
+  }
   var nm = typeof obj.name === 'string' ? obj.name.trim().slice(0, 16) : '';
   return {
     ok: true,
@@ -6191,6 +6513,7 @@ function wmValidateSave(obj) {
       name: nm,
       edits: editsOut,
       entities: entsOut,
+      propState: propsOut,
       player: {
         x: clamp(+pl.x, 1, WORLD_W - 1), y: clamp(+pl.y, 0, WORLD_H + 6), z: clamp(+pl.z, 1, WORLD_D - 1),
         yaw: isFinite(pl.yaw) ? +pl.yaw : 0, pitch: isFinite(pl.pitch) ? clamp(+pl.pitch, -1.45, 1.45) : 0, fly: !!pl.fly
@@ -6202,6 +6525,7 @@ function wmWriteSlot(slot, save) {
   safeSet(slotKey('edits', slot), JSON.stringify(save.edits));
   safeSet(slotKey('entities', slot), JSON.stringify(save.entities));
   safeSet(slotKey('player', slot), JSON.stringify(save.player));
+  safeSet(slotKey('props', slot), JSON.stringify(save.propState || {}));
   safeSet(slotKey('ver', slot), String(WORLD_VER));
   if (save.name) {
     var clash = false;
@@ -6536,7 +6860,8 @@ function surfaceY(x, z) {
 var ZOOM_MIN = 0.6, ZOOM_MAX = 2.5, ZOOM_STEP = 0.2;
 var state = {
   mode: 'day', sound: true, sel: 0, zoom: 1, page: 0,
-  bgmMuted: false, bgmVol: 0.55, sfxMuted: false, sfxVol: 0.8, lookSens: 1.0
+  bgmMuted: false, bgmVol: 0.55, sfxMuted: false, sfxVol: 0.8, lookSens: 1.0,
+  propRot: null   /* v2.3: 다음에 놓을 방향 소품의 각도(0~3). null이면 놓을 때 플레이어 쪽을 자동으로 바라본다 */
 };
 var player = {
   x: SPAWN.x, y: SPAWN.y, z: SPAWN.z, vy: 0,
@@ -6545,6 +6870,9 @@ var player = {
 var edits = {};           // "x,y,z" -> block id
 var editDirty = false, playerDirty = false;
 var KEY_EDITS = 'bw.edits.v1', KEY_PLAYER = 'bw.player.v1', KEY_PREFS = 'bw.prefs.v1', KEY_VER = 'bw.worldVer';
+var KEY_PROPSTATE = 'bw.propState.v1';   /* v2.3: 소품 방향·열림·켜짐 상태 (슬롯 1) */
+var propDirty = false;
+var sitState = { on: false, x: 0, y: 0, z: 0, dip: 0 };
 var WORLD_VER = 2;       // v1.3 확장 월드(56×56×20) 버전 — 구 28×28 저장값은 1회만 (+14,0,+14) 이동
 
 /* =========================================================================
@@ -6573,12 +6901,14 @@ function slotKey(kind, slot) {
     if (kind === 'edits') return KEY_EDITS;
     if (kind === 'player') return KEY_PLAYER;
     if (kind === 'entities') return KEY_ENT;
+    if (kind === 'props') return KEY_PROPSTATE;
     if (kind === 'ver') return KEY_VER;
   }
   var p = 'bw.slot' + s + '.';
   if (kind === 'edits') return p + 'edits.v1';
   if (kind === 'player') return p + 'player.v1';
   if (kind === 'entities') return p + 'entities.v1';
+  if (kind === 'props') return p + 'propState.v1';
   if (kind === 'ver') return p + 'worldVer';
   return null;
 }
@@ -6780,7 +7110,7 @@ function buildViewProj() {
     right[2] * dir[0] - right[0] * dir[2],
     right[0] * dir[1] - right[1] * dir[0]
   ];
-  var eyeY = player.y + 1.62 + camBob;
+  var eyeY = player.y + 1.62 + camBob - sitState.dip * 0.46;
   var eye = [player.x, eyeY, player.z];
   /* v2.0: 캐기 미세 흔들림(1~2px) */
   if (camShake.mag > 0.0003) {
@@ -7143,6 +7473,12 @@ function update(dt) {
   var len = Math.hypot(mx, mz);
   if (len > 1) { mx /= len; mz /= len; }
 
+  /* v2.3: 의자·벤치에 앉은 뒤 조이스틱·점프를 쓰면 스스로 일어난다 */
+  if (sitState.on && (len > 0.08 || hold.jump || keyState[' '])) standUp(true);
+  var sitTarget = sitState.on ? 1 : 0;
+  sitState.dip += (sitTarget - sitState.dip) * Math.min(1, dt * 9);
+  if (!sitState.on && sitState.dip < 0.002) sitState.dip = 0;
+
   var jumpHeld = hold.jump || keyState[' '];
   /* v2.0.1: 비행 상승·하강 입력 — Space/E·상승 버튼 = 상승, Shift/Q/C·하강 버튼 = 하강 */
   var upHeld = jumpHeld || (player.fly && keyState['e']);
@@ -7262,6 +7598,7 @@ function update(dt) {
 
   // 조준선
   target = raycast(camBasis.eye, camDir(), 7);
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
 
   // 길게 누르기 반복 — v2.0.3: 캐기(hold.dig)는 누르고 있어도 자동 반복하지 않는다(한 번 누름/홀드 = 1블록).
   // 놓기(hold.place)만 기존처럼 반복 유지.
@@ -7358,6 +7695,7 @@ function applyDigHit(t) {
   spawnDigParticles(t, b);
   setBlock(t.x, t.y, t.z, AIR);
   edits[cellKey(t.x, t.y, t.z)] = 0;
+  if (isProp(b)) { clearPropMeta(t.x, t.y, t.z); propDirty = true; }
   // 발밑을 걷어내면 그 위에 살고 있던 꽃도 함께 정리한다
   if (getBlock(t.x, t.y + 1, t.z) === FLOWER) {
     var fs = editSnapshotAt(t.x, t.y + 1, t.z);
@@ -7396,6 +7734,16 @@ function placeBlock(t) {
   snapshotSetAfter(snap, id);
   setBlock(x, y, z, id);
   edits[cellKey(x, y, z)] = id;
+  /* v2.3: 소품이면 방향(자동으로 플레이어 쪽을 바라보거나 ↻로 정한 각도)을 함께 저장 */
+  if (isProp(id)) {
+    var prot = 0;
+    if (isDirectionalProp(id)) prot = (state.propRot !== null) ? (state.propRot & 3) : autoPropRotForCell(x, z);
+    setPropMeta(x, y, z, { rot: prot, open: 0, on: 1 });
+    snap.afterProp = clonePropMeta(getPropMeta(x, y, z));
+    propDirty = true;
+  }
+  /* v2.3: 놓은 칸과 몸이 겹치는 사람·동물은 가장 가까운 빈 칸으로 살짝 비켜준다 */
+  if (typeof nudgeEntitiesFromBlock === 'function') nudgeEntitiesFromBlock(x, y, z);
   pushUndoEntry(id === WATER ? '물 놓기' : '놓기', [snap]);
   /* v2.2: 물가에 블록을 놓으면 잔잔한 물결 + 첨벙 소리 */
   maybeSplashFromBlock(x, y, z, id);
@@ -7415,8 +7763,16 @@ function editSnapshotAt(x, y, z) {
     beforeBlock: getBlock(x, y, z),
     beforeHad: Object.prototype.hasOwnProperty.call(edits, k),
     beforeVal: edits[k],
-    afterBlock: AIR
+    afterBlock: AIR,
+    beforeProp: clonePropMeta(getPropMeta(x, y, z)),
+    afterProp: clonePropMeta(getPropMeta(x, y, z))
   };
+}
+function clonePropMeta(m) { return m ? { rot: m.rot || 0, open: m.open || 0, on: (m.on === 0 ? 0 : 1) } : null; }
+/* 스냅샷의 소품 상태를 월드에 되돌린다 (기본값뿐이면 항목을 지워 깔끔하게) */
+function restorePropMeta(x, y, z, m) {
+  clearPropMeta(x, y, z);
+  if (m) setPropMeta(x, y, z, m);
 }
 function snapshotSetAfter(snap, afterId) { snap.afterBlock = afterId; }
 function pushUndoEntry(label, changes) {
@@ -7440,6 +7796,12 @@ function undoLastEdit() {
     setBlock(c.x, c.y, c.z, c.beforeBlock);
     var k = cellKey(c.x, c.y, c.z);
     if (c.beforeHad) edits[k] = c.beforeVal; else delete edits[k];
+    /* v2.3: 소품 방향·열림·켜짐 상태도 놓기/캐기 전으로 함께 되돌린다 */
+    if (isProp(c.beforeBlock) || isProp(c.afterBlock) || c.beforeProp) {
+      restorePropMeta(c.x, c.y, c.z, isProp(c.beforeBlock) ? c.beforeProp : null);
+      propDirty = true;
+    }
+    if (isProp(c.beforeBlock) && typeof nudgeEntitiesFromBlock === 'function') nudgeEntitiesFromBlock(c.x, c.y, c.z);
   }
   uploadMesh();
   if (typeof rebuildPropFx === 'function') rebuildPropFx();
@@ -7462,6 +7824,224 @@ function afterEdit() {
   editDirty = true;
   scheduleSave();
   showSelName(slotLabel(state.sel), 700);
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
+}
+
+/* =========================================================================
+   v2.3: 소품 상호작용(톡!) · 방향 회전(↻) · 파티클
+   · 놓인 소품을 톡 탭하면 상태가 바뀐다: 보물상자 열기/닫기 · 가로등·횃불·모닥불 켜기/끄기
+     · 의자·벤치 앉기/일어나기 · 침대 쉬기 · 책장·탁자 아이디어 · 화분·울타리·표지판 교감
+   · ↻ 버튼(또는 R): 조준한 방향 소품을 제자리 90° 회전, 또는 다음에 놓을 각도 회전
+   ========================================================================= */
+var TREASURE_TOASTS = [
+  '반짝! 에메랄드 보석을 찾았어요!',
+  '와! 금화 주머니 발견!',
+  '우와! 반짝이는 다이아몬드!',
+  '보물 지도 한 장을 찾았어요!',
+  '금빛 왕관이 반짝!'
+];
+var IDEA_TOASTS = [
+  '무지개 지붕 집은 어때요?',
+  '바다 옆에 등대를 세워 봐요!',
+  '벚꽃 아래 작은 정자를 지어 봐요!',
+  '2층 오두막에 굴뚝을 달아 봐요!',
+  '캠프파이어 옆에 통나무 의자를 놓아 봐요!',
+  '하늘색 양털로 구름 침대를 만들어 봐요!'
+];
+var propToastIdx = 0;
+
+/* 플레이어가 서 있는 쪽을 바라보도록 소품 방향(0=북 1=동 2=남 3=서)을 정한다 */
+function autoPropRotForCell(x, z) {
+  var dx = player.x - (x + 0.5), dz = player.z - (z + 0.5);
+  if (Math.abs(dx) >= Math.abs(dz)) return dx >= 0 ? 1 : 3;
+  return dz >= 0 ? 2 : 0;
+}
+function autoPropRotForNext() {
+  var tg = target;
+  if (tg) {
+    var px = tg.x + tg.nx, pz = tg.z + tg.nz;
+    if (inWorld(px, tg.y + tg.ny, pz)) return autoPropRotForCell(px, pz);
+  }
+  return autoPropRotForCell(Math.floor(player.x - Math.sin(player.yaw)), Math.floor(player.z - Math.cos(player.yaw)));
+}
+
+function spawnPropBurst(wx, wy, wz, cols, n, opt) {
+  if (!fxCtx) return;
+  var p = projPoint(wx, wy, wz);
+  if (!p) return;
+  opt = opt || {};
+  var spread = opt.spread || 0.7;
+  if (particles.length > 70) particles.splice(0, particles.length - 70);
+  for (var i = 0; i < n; i++) {
+    var ang = Math.random() * Math.PI * 2, sp = (30 + Math.random() * 95) * (0.6 + spread * 0.7);
+    var lf = (opt.life || 0.62) + Math.random() * 0.36;
+    particles.push({
+      x: p.x + (Math.random() - 0.5) * 14 * spread, y: p.y + (Math.random() - 0.5) * 14 * spread,
+      vx: Math.cos(ang) * sp, vy: -55 - Math.random() * 130 * spread,
+      size: (opt.size || 4) + Math.random() * (opt.sizeVar || 4),
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 9,
+      life: lf, max: lf, col: cols[(Math.random() * cols.length) | 0],
+      star: !!opt.star
+    });
+  }
+}
+
+function propStateChanged() {
+  uploadMesh();
+  if (typeof rebuildPropFx === 'function') rebuildPropFx();
+  if (typeof invalidateMinimap === 'function') invalidateMinimap();
+  propDirty = true;
+  scheduleSave();
+  if (camBasis && camBasis.eye) target = raycast(camBasis.eye, camDir(), 7);
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
+}
+
+function standUp(quiet) {
+  if (!sitState.on) { sitState.dip = 0; return false; }
+  sitState.on = false;
+  if (!quiet) { sfx('pop'); showToast('일어났어요!'); }
+  return true;
+}
+
+function interactProp(x, y, z, id) {
+  if (titleActive()) return false;
+  var name = (BLOCK_DEF[id] && BLOCK_DEF[id].name) || '소품';
+  var cx = x + 0.5, cz = z + 0.5;
+  if (id === PROP_CHEST) {
+    if (!propIsOpen(x, y, z)) {
+      setPropMeta(x, y, z, { open: 1 });
+      spawnPropBurst(cx, y + 0.62, cz, ['#ffe6a8', '#ffd15c', '#7bf0c8', '#8ec9ff', '#ff9bc7', '#fffdf2'], 22, { star: true, spread: 1.25, size: 5, sizeVar: 6, life: 0.85 });
+      sfx('chest');
+      showToast(TREASURE_TOASTS[propToastIdx++ % TREASURE_TOASTS.length]);
+      camPulseAdd(0.03);
+      handPlaceFx();
+    } else {
+      setPropMeta(x, y, z, { open: 0 });
+      spawnPropBurst(cx, y + 0.6, cz, ['#e9d9b8', '#b07a45', '#ffd15c'], 9, { spread: 0.7 });
+      sfx('switch');
+      showToast('보물상자를 닫았어요');
+    }
+    propStateChanged();
+    return true;
+  }
+  if (isLightProp(id)) {
+    var wasOn = propLightOn(x, y, z);
+    setPropMeta(x, y, z, { on: wasOn ? 0 : 1 });
+    if (wasOn) {
+      spawnPropBurst(cx, y + 0.6, cz, ['#cdd5e0', '#9aa3b2', '#7a8496'], 10, { spread: 0.8 });
+      sfx('switch');
+      showToast((id === PROP_CAMPFIRE ? '모닥불' : name) + '을 껐어요');
+    } else {
+      spawnPropBurst(cx, y + 0.62, cz, ['#ffe6a8', '#ffb347', '#ff7a2a', '#fff6cc'], 14, { star: true, spread: 1.0 });
+      sfx('chime');
+      showToast(id === PROP_CAMPFIRE ? '모닥불에 불을 붙였어요!' : (name + '을 켰어요!'));
+      camPulseAdd(0.02);
+    }
+    propStateChanged();
+    return true;
+  }
+  if (id === PROP_BED) {
+    spawnPropBurst(cx, y + 0.62, cz, ['#fff7e6', '#cfe6ff', '#ffe6a8'], 14, { star: true, spread: 1.0, life: 0.8 });
+    if (typeof spawnHearts === 'function') spawnHearts(cx, y + 0.75, cz, 3);
+    var slept = state.mode !== 'day';
+    if (slept) setMode('day', true);
+    sfx('chime');
+    showToast(slept ? '포근하게 푹 쉬었어요! 아침이 밝았어요' : '포근하게 푹 쉬었어요! 기분이 좋아요');
+    return true;
+  }
+  if (id === PROP_CHAIR || id === PROP_BENCH) {
+    if (sitState.on) {
+      standUp(false);
+    } else {
+      sitState.on = true; sitState.x = cx; sitState.y = y; sitState.z = cz;
+      if (player.fly) { player.fly = false; syncFlyButton(); }
+      sfx('chime');
+      showToast((id === PROP_BENCH ? '벤치' : '의자') + '에 잠깐 쉬어가요~');
+      spawnPropBurst(cx, y + 0.55, cz, ['#fff7e6', '#ffe6a8', '#d8ffd0'], 8, { star: true, spread: 0.8 });
+    }
+    return true;
+  }
+  if (id === PROP_SHELF || id === PROP_TABLE) {
+    spawnPropBurst(cx, y + 0.7, cz, ['#fffdf6', '#cfe6ff', '#ffe6a8'], 8, { spread: 0.7 });
+    sfx('page');
+    showToast(IDEA_TOASTS[propToastIdx++ % IDEA_TOASTS.length]);
+    return true;
+  }
+  if (id === PROP_POT) {
+    spawnPropBurst(cx, y + 0.7, cz, ['#ffc4dc', '#f2a0bc', '#a9e5b0', '#fff6cc'], 14, { star: true, spread: 0.95 });
+    sfx('chime');
+    showToast('꽃에 물을 주었어요! 활짝 피었어요');
+    return true;
+  }
+  if (id === PROP_FENCE) {
+    spawnPropBurst(cx, y + 0.55, cz, ['#e9d9b8', '#d9a468', '#b07a45'], 9, { spread: 0.8 });
+    sfx('select');
+    showToast('튼튼한 울타리! 우리 집을 지켜 줘요');
+    return true;
+  }
+  if (id === PROP_SIGN) {
+    spawnPropBurst(cx, y + 0.75, cz, ['#fff7e6', '#ffe6a8', '#8ec9ff'], 9, { star: true, spread: 0.8 });
+    sfx('page');
+    showToast('여기는 내가 만든 멋진 곳!');
+    return true;
+  }
+  spawnPropBurst(cx, y + 0.6, cz, ['#fff7e6', '#ffe6a8', '#ffc4dc'], 10, { star: true, spread: 0.8 });
+  sfx('chime');
+  showToast(name + '을 살펴봤어요!');
+  return true;
+}
+
+/* ↻ 버튼/키: 조준한 방향 소품을 제자리에서 90° 돌리거나, 들고 있는 방향 소품의 다음 놓을 각도를 돌린다 */
+function rotateAction() {
+  if (titleActive()) return false;
+  var tg = target;
+  var tgtId = tg ? getBlock(tg.x, tg.y, tg.z) : 0;
+  if (tg && isDirectionalProp(tgtId)) {
+    var nr = (propRotAt(tg.x, tg.y, tg.z) + 1) & 3;
+    setPropMeta(tg.x, tg.y, tg.z, { rot: nr });
+    spawnPropBurst(tg.x + 0.5, tg.y + 0.6, tg.z + 0.5, ['#fff7e6', '#ffe6a8', '#cfe6ff'], 8, { star: true, spread: 0.8 });
+    sfx('ui');
+    camPulseAdd(0.012);
+    propStateChanged();
+    showToast('방향을 돌렸어요! (' + PROP_DIR_NAMES[nr] + ')');
+    return true;
+  }
+  if (state.page === 3) {
+    var holdId = HOTBAR[state.sel];
+    if (isDirectionalProp(holdId)) {
+      var cur = (state.propRot !== null) ? (state.propRot & 3) : autoPropRotForNext();
+      state.propRot = (cur + 1) & 3;
+      updateHandBlock(true);
+      handSwapFx();
+      syncRotateBtn();
+      sfx('select');
+      showToast('방향을 돌렸어요! (' + PROP_DIR_NAMES[state.propRot] + ')');
+      return true;
+    }
+  }
+  showToast('방향을 돌릴 소품을 조준하거나 4 소품 탭에서 골라 주세요');
+  sfx('pop');
+  return false;
+}
+
+var rotBtnLastShow = null;
+function syncRotateBtn() {
+  var el = document.getElementById('btnRotate');
+  if (!el) return;
+  var tg = target;
+  var aimProp = !!(tg && isDirectionalProp(getBlock(tg.x, tg.y, tg.z)));
+  var selProp = state.page === 3 && isDirectionalProp(HOTBAR[state.sel]);
+  var show = !titleActive() && (aimProp || selProp);
+  if (show !== rotBtnLastShow) {
+    rotBtnLastShow = show;
+    el.hidden = !show;
+  }
+  el.classList.toggle('aim', show && aimProp);
+  var dirEl = document.getElementById('rotDir');
+  if (dirEl && show) {
+    var dir = aimProp ? PROP_DIR_NAMES[propRotAt(tg.x, tg.y, tg.z)] : PROP_DIR_NAMES[(state.propRot !== null) ? state.propRot : 0];
+    if (dirEl.textContent !== dir) dirEl.textContent = dir;
+  }
 }
 
 /* =========================================================================
@@ -7535,6 +8115,46 @@ function saveEdits(slot) {
   editDirty = false;
   markSlotSaved(s);
 }
+/* v2.3: 소품 상태(방향·열림·켜짐) 저장/불러오기 — 슬롯 1은 bw.propState.v1, 슬롯 2·3은 bw.slotN.propState.v1 */
+function sanitizePropState(raw) {
+  var out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (var k in raw) {
+    if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+    var parts = String(k).split(',');
+    if (parts.length !== 3) continue;
+    var x = Number(parts[0]), y = Number(parts[1]), z = Number(parts[2]);
+    if (!isFinite(x) || !isFinite(y) || !isFinite(z) || Math.floor(x) !== x || Math.floor(y) !== y || Math.floor(z) !== z) continue;
+    if (!inWorld(x, y, z)) continue;
+    var v = raw[k];
+    if (!v || typeof v !== 'object') continue;
+    var clean = {};
+    if (isFinite(v.rot)) { var r = Math.floor(+v.rot) & 3; if (r) clean.rot = r; }
+    if (v.open === 1 || v.open === true) clean.open = 1;
+    if (v.on === 0 || v.on === false) clean.on = 0;
+    if (clean.rot || clean.open || clean.on === 0) out[propKey(x, y, z)] = clean;
+  }
+  return out;
+}
+function savePropState(slot) {
+  var s = slot || worlds.active;
+  safeSet(slotKey('props', s), JSON.stringify(propState));
+  propDirty = false;
+}
+function loadPropState(slot) {
+  var s = slot || worlds.active;
+  propState = {};
+  var raw = safeGet(slotKey('props', s));
+  if (!raw) return;
+  try { propState = sanitizePropState(JSON.parse(raw)); } catch (e) { propState = {}; }
+  /* 지금 월드에 실제로 있는 소품만 남긴다 (블록이 캐여 사라진 소품의 옛 상태는 버림) */
+  for (var k in propState) {
+    if (!Object.prototype.hasOwnProperty.call(propState, k)) continue;
+    var p = k.split(',');
+    var b = getBlock(+p[0], +p[1], +p[2]);
+    if (!isProp(b)) delete propState[k];
+  }
+}
 function savePlayer(slot) {
   if (title.state === 'title' || title.state === 'glide') return;   // 타이틀 궤도 카메라로 저장값을 덮지 않는다
   var s = slot || worlds.active;
@@ -7560,6 +8180,7 @@ function scheduleSave() {
   saveTimer = setTimeout(function () {
     saveTimer = 0;
     if (editDirty) saveEdits();
+    if (propDirty) savePropState();
     savePlayer();
     savePrefs();
   }, 260);
@@ -7648,6 +8269,7 @@ function loadSlotWorld(slot) {
   } else if (verRaw === null) {
     safeSet(slotKey('ver', s), String(WORLD_VER));
   }
+  loadPropState(s);
 }
 function loadSave() {
   loadPrefs();
@@ -7659,8 +8281,9 @@ function switchSlot(targetSlot) {
   var t = clamp(targetSlot | 0, 1, WORLD_SLOTS);
   if (t === worlds.active) return false;
   if (titleActive()) return false;
-  /* 1) 지금 슬롯 저장 (블록·자리·생명) */
+  /* 1) 지금 슬롯 저장 (블록·자리·생명·소품 상태) */
   saveEdits(); savePlayer(); savePrefs();
+  if (propDirty || Object.keys(propState).length || safeGet(slotKey('props')) !== null) savePropState();
   if (typeof saveEntitiesNow === 'function') saveEntitiesNow();
   /* 2) 활성 슬롯 바꿔 목표 슬롯 읽기 */
   worlds.active = t;
@@ -7671,6 +8294,7 @@ function switchSlot(targetSlot) {
   undoStack.length = 0; syncUndoBtn();
   particles.length = 0; ripples.length = 0; puffs.length = 0;
   hearts.length = 0; if (typeof drops !== 'undefined') drops.length = 0;
+  sitState.on = false; sitState.dip = 0;
   cancelTouchAct();
   if (typeof rebuildPropFx === 'function') rebuildPropFx();
   if (typeof invalidateMinimap === 'function') invalidateMinimap();
@@ -7695,8 +8319,12 @@ function resetWorld() {
   /* v2.2: 지금 활성 슬롯 하나만 처음 섬으로 되돌린다 (다른 슬롯은 손대지 않는다) */
   var s = worlds.active;
   edits = {};
+  propState = {};
+  propDirty = false;
+  sitState.on = false; sitState.dip = 0;
   safeDel(slotKey('edits', s));
   safeDel(slotKey('player', s));
+  safeDel(slotKey('props', s));
   safeSet(slotKey('ver', s), String(WORLD_VER));
   generateWorld(20260101);
   undoStack.length = 0; syncUndoBtn();
@@ -7737,10 +8365,226 @@ var elHotbar = document.getElementById('hotbar');
 var elSelName = document.getElementById('selName');
 var selNameTimer = 0;
 
+/* =========================================================================
+   v2.3: 4 소품 12종 미니어체 손그림 아이콘 — 핫바(64×64)·1인칭 손(232×232) 공용
+   64×64 설계 좌표로 그려서 어느 크기로도 똑같은 모양이 되게 한다.
+   방향 소품은 rot(0~3) 만큼 시계 방향 90°씩 돌려 그린다.
+   ========================================================================= */
+function drawPropArt(c, S, id, rot) {
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, S, S);
+  c.imageSmoothingEnabled = true;
+  try { c.imageSmoothingQuality = 'high'; } catch (e) {}
+  var k = S / 64;
+  c.translate(S * 0.5, S * 0.5);
+  c.rotate((rot & 3) * Math.PI * 0.5);
+  c.scale(k, k);
+  c.translate(-32, -32);
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  var INK = '#3b2a1b';
+  function rrPath(x, y, w, h, r) {
+    r = Math.min(r, w * 0.5, h * 0.5);
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  function rrect(x, y, w, h, r) { c.beginPath(); rrPath(x, y, w, h, r); }
+  function rr(x, y, w, h, r, fill, stroke, lw) {
+    rrect(x, y, w, h, r);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function circle(cx, cy, r, fill, stroke, lw) {
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function ell(cx, cy, rx, ry, rot2, fill, stroke, lw) {
+    c.beginPath(); c.ellipse(cx, cy, rx, ry, rot2 || 0, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function line(x1, y1, x2, y2, w, col) {
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2);
+    c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  }
+  function poly(pts, fill, stroke, lw) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function star4(cx, cy, r, fill) {
+    c.beginPath();
+    c.moveTo(cx, cy - r); c.quadraticCurveTo(cx + r * 0.2, cy - r * 0.2, cx + r, cy);
+    c.quadraticCurveTo(cx + r * 0.2, cy + r * 0.2, cx, cy + r);
+    c.quadraticCurveTo(cx - r * 0.2, cy + r * 0.2, cx - r, cy);
+    c.quadraticCurveTo(cx - r * 0.2, cy - r * 0.2, cx, cy - r);
+    c.closePath(); c.fillStyle = fill; c.fill();
+  }
+
+  if (id === PROP_BED) {
+    rr(10, 48, 7, 8, 2, '#7d5330');
+    rr(47, 48, 7, 8, 2, '#7d5330');
+    rr(5, 14, 9, 38, 3.5, '#b07a45');
+    rr(7.4, 18, 2.6, 28, 1.3, '#d9a468', null);
+    rr(11, 42, 46, 8, 2.5, '#a06c40');
+    rr(12, 31, 45, 12, 4, '#fdf7ea');
+    rr(31, 28, 27, 14, 3.5, '#cf4f3e');
+    line(31.5, 33, 57.5, 33, 1.6, '#a53a2c');
+    rr(34, 35, 3, 3, 1, '#ffe6a8', null); rr(40, 35, 3, 3, 1, '#ffe6a8', null); rr(46, 35, 3, 3, 1, '#ffe6a8', null);
+    rr(14, 24, 16, 10, 4.5, '#fffdf6');
+    rr(52, 26, 6, 20, 2, '#b07a45');
+  } else if (id === PROP_CHAIR) {
+    rr(38, 10, 7, 34, 2.5, '#b07a45');
+    rr(45, 14, 5, 30, 2, '#a06c40');
+    rr(39.4, 13.5, 9.5, 4.6, 1.6, '#e6b877', null);
+    rr(41, 40, 6, 16, 2, '#8a5a33');
+    rr(14, 38, 7, 18, 2, '#b07a45');
+    line(18, 48, 44, 48, 2.6, '#8a5a33');
+    rr(10, 31, 41, 9, 3, '#e6b877');
+    line(13, 35.5, 48, 35.5, 1.4, '#b98a52');
+  } else if (id === PROP_TABLE) {
+    rr(10, 30, 8, 26, 2.5, '#a06c40');
+    rr(46, 30, 8, 26, 2.5, '#a06c40');
+    line(18, 50, 46, 50, 2.6, '#8a5a33');
+    rr(9, 28, 46, 6, 2, '#b07a45');
+    rr(4, 20, 56, 9, 3.5, '#e6b877');
+    line(8, 23.4, 56, 23.4, 1.6, '#f7d49a');
+    ell(20, 18.5, 8, 2.8, 0, '#fff7e6');
+    circle(20, 16.8, 2.6, '#e8a25c', null);
+    rr(36, 9.5, 11, 11, 2.5, '#4f86d6');
+    c.beginPath(); c.arc(48, 15, 3.6, -1.15, 1.15); c.strokeStyle = INK; c.lineWidth = 2.2; c.stroke();
+  } else if (id === PROP_SHELF) {
+    rr(11, 5, 42, 54, 4, '#b07a45');
+    rr(15, 9, 34, 46, 2, '#5d3d29', null);
+    rr(14, 22, 36, 3.4, 1, '#e0b070', INK, 1.4);
+    rr(14, 36, 36, 3.4, 1, '#e0b070', INK, 1.4);
+    rr(14, 50, 36, 3.4, 1, '#e0b070', INK, 1.4);
+    var bcols = ['#4f86d6', '#cf4f3e', '#4f9a55', '#f2c94c', '#9a6fd0', '#e8873a', '#3fb5a8', '#f2a0bc'];
+    var rows = [[10.4, 11.4], [26.2, 9.6], [40.2, 9.6]];
+    for (var ri = 0; ri < 3; ri++) {
+      var colIdx = ri * 3;
+      for (var bi = 0; bi < 5; bi++) {
+        var bx = 17 + bi * 6.2;
+        var bh = rows[ri][1] - ((bi + ri) % 2) * 1.4;
+        rr(bx, rows[ri][0] + (rows[ri][1] - bh), 5, bh, 1, bcols[(colIdx + bi) % bcols.length], '#2e2118', 1);
+      }
+    }
+  } else if (id === PROP_POT) {
+    line(32, 33, 32, 20, 3.2, '#4f9a44');
+    ell(24, 27, 8, 4, -0.65, '#59a84e');
+    ell(40, 26, 8, 4, 0.65, '#4f9a44');
+    poly([[18, 36], [46, 36], [41.5, 56], [22.5, 56]], '#d98b5f');
+    rr(15, 31, 34, 7.5, 3.5, '#c4744c');
+    line(23, 41, 25, 52, 2.4, 'rgba(255,255,255,0.35)');
+    for (var pi = 0; pi < 5; pi++) {
+      var pa = pi * Math.PI * 2 / 5 - Math.PI / 2;
+      circle(32 + Math.cos(pa) * 7.4, 15 + Math.sin(pa) * 7.4, 5.4, '#f2a0bc', INK, 1.8);
+    }
+    circle(32, 15, 4.6, '#ffd15c', INK, 1.8);
+    circle(30.5, 13.5, 1.4, '#fff3b0', null);
+  } else if (id === PROP_FENCE) {
+    rr(5, 26, 54, 7, 2.5, '#b07a45');
+    rr(5, 42, 54, 7, 2.5, '#b07a45');
+    poly([[11, 56], [11, 17], [16.5, 8], [22, 17], [22, 56]], '#e6b877');
+    poly([[37, 56], [37, 17], [42.5, 8], [48, 17], [48, 56]], '#d9a468');
+    line(14.5, 20, 14.5, 52, 1.4, '#b98a52');
+    line(45, 20, 45, 52, 1.4, '#b07a45');
+  } else if (id === PROP_BENCH) {
+    rr(11, 10, 6, 28, 2.5, '#b07a45');
+    rr(47, 10, 6, 28, 2.5, '#b07a45');
+    rr(7, 8, 50, 7, 3, '#e0b070');
+    rr(7, 18, 50, 7, 3, '#e0b070');
+    rr(9, 41, 7, 15, 2, '#8a5a33');
+    rr(48, 41, 7, 15, 2, '#8a5a33');
+    line(16, 49, 48, 49, 2.6, '#7d5330');
+    rr(3, 26, 9, 6, 2.5, '#c98a4e');
+    rr(52, 26, 9, 6, 2.5, '#c98a4e');
+    rr(3, 32, 58, 9, 3.5, '#e6b877');
+    line(6, 36.5, 58, 36.5, 1.4, '#c99a5e');
+  } else if (id === PROP_SIGN) {
+    rr(28.5, 30, 7, 26, 2.5, '#b07a45');
+    rr(22, 53, 20, 5, 2.5, '#8a5a33');
+    rr(6, 9, 52, 24, 4.5, '#f7ecd0');
+    line(13, 17, 47, 17, 3, '#8a6a4a');
+    line(13, 25, 35, 25, 3, '#8a6a4a');
+    circle(45, 25.5, 3.4, '#4f86d6', INK, 1.6);
+    star4(51, 14, 4.5, '#ffd15c');
+  } else if (id === PROP_CHEST) {
+    rr(7, 29, 50, 25, 3.5, '#a06c40');
+    line(8, 37, 56, 37, 1.5, '#7d5330');
+    line(8, 45.5, 56, 45.5, 1.5, '#7d5330');
+    c.beginPath();
+    c.moveTo(7, 29); c.quadraticCurveTo(7, 10, 32, 10); c.quadraticCurveTo(57, 10, 57, 29); c.closePath();
+    c.fillStyle = '#8a5a33'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
+    c.beginPath(); c.moveTo(14, 25); c.quadraticCurveTo(15.5, 15, 28, 13.5);
+    c.strokeStyle = 'rgba(255,230,170,0.55)'; c.lineWidth = 2.4; c.stroke();
+    rr(27, 11.2, 10, 42.4, 2, '#f2c94c');
+    rr(26, 24.5, 12, 13.5, 3, '#ffd15c');
+    circle(32, 29.6, 2, '#5a3a1f', null, 0);
+    line(32, 29.6, 32, 35, 2, '#5a3a1f');
+    circle(12.5, 33, 1.8, '#f2c94c', null, 0);
+    circle(51.5, 33, 1.8, '#f2c94c', null, 0);
+    star4(49, 14.5, 4.6, '#fff3b0');
+  } else if (id === PROP_CAMPFIRE) {
+    c.save(); c.translate(32, 48); c.rotate(-0.5); rr(-22, -5, 44, 10, 5, '#8a5a33'); circle(-18, 0, 3.3, '#f0cc93', INK, 1.6); c.restore();
+    c.save(); c.translate(32, 48); c.rotate(0.5); rr(-22, -5, 44, 10, 5, '#a06c40'); circle(-18, 0, 3.3, '#f0cc93', INK, 1.6); c.restore();
+    c.beginPath();
+    c.moveTo(20, 44); c.quadraticCurveTo(14, 29, 32, 8);
+    c.quadraticCurveTo(50, 29, 44, 44); c.quadraticCurveTo(38, 48.5, 32, 48.5); c.quadraticCurveTo(26, 48.5, 20, 44);
+    c.closePath(); c.fillStyle = '#ff8a2a'; c.fill(); c.strokeStyle = '#c25a14'; c.lineWidth = 2; c.stroke();
+    c.beginPath();
+    c.moveTo(25.5, 43); c.quadraticCurveTo(22, 32, 32, 17);
+    c.quadraticCurveTo(42, 32, 38.5, 43); c.quadraticCurveTo(32, 47, 25.5, 43);
+    c.closePath(); c.fillStyle = '#ffd15c'; c.fill();
+    ell(32, 38, 4.2, 6.4, 0, '#fff6cc', null, 0);
+    circle(17, 21, 2.2, '#ffd15c', null, 0); circle(48, 19, 1.8, '#ffb347', null, 0); circle(45, 12, 1.5, '#ffe6a8', null, 0);
+  } else if (id === PROP_LAMP) {
+    line(32, 2.5, 32, 6.5, 2.4, '#ffd15c');
+    line(15.5, 8, 19, 11.2, 2.4, '#ffd15c');
+    line(48.5, 8, 45, 11.2, 2.4, '#ffd15c');
+    rr(21, 52, 22, 8, 3, '#363b48');
+    rr(29, 27, 6, 27, 2, '#8d97a6');
+    line(31, 30, 31, 52, 1.6, 'rgba(255,255,255,0.35)');
+    rr(19, 11, 26, 20, 5, '#363b48');
+    rr(22.5, 14.5, 19, 13, 3.2, '#ffe066', '#f2c94c', 1.8);
+    circle(32, 21, 4.4, '#fffbe0', null, 0);
+    rr(26, 5.5, 12, 7, 2.5, '#363b48');
+  } else if (id === PROP_TORCH) {
+    rr(28.5, 26, 7, 32, 3, '#b07a45');
+    line(31, 29, 31, 54, 1.4, '#d9a468');
+    rr(27, 39, 10, 5, 1.6, '#7d5330');
+    c.beginPath();
+    c.moveTo(21, 27); c.quadraticCurveTo(18, 15, 32, 4.5);
+    c.quadraticCurveTo(46, 15, 43, 27); c.quadraticCurveTo(39, 32, 32, 32); c.quadraticCurveTo(25, 32, 21, 27);
+    c.closePath(); c.fillStyle = '#ff8a2a'; c.fill(); c.strokeStyle = '#c25a14'; c.lineWidth = 2; c.stroke();
+    c.beginPath();
+    c.moveTo(26, 26); c.quadraticCurveTo(24, 18, 32, 10);
+    c.quadraticCurveTo(40, 18, 38, 26); c.quadraticCurveTo(32, 30, 26, 26);
+    c.closePath(); c.fillStyle = '#ffd15c'; c.fill();
+    ell(32, 23.5, 3.2, 4.4, 0, '#fff6cc', null, 0);
+    circle(18, 14, 1.8, '#ffd15c', null, 0); circle(46, 13, 1.6, '#ffb347', null, 0);
+  }
+  c.restore();
+}
+function drawPropIcon(cv, id) {
+  drawPropArt(cv.getContext('2d'), cv.width, id, 0);
+}
+function drawPropHand(cv, id, rot) {
+  drawPropArt(cv.getContext('2d'), cv.width, id, rot || 0);
+}
+
 function drawBlockIcon(cv, id) {
   var c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
   c.clearRect(0, 0, cv.width, cv.height);
+  if (isProp(id)) { drawPropIcon(cv, id); return; }
   var def = BLOCK_DEF[id];
   var t = def.icon;
   var sx = (t % ATLAS_COLS) * TILE_PX, sy = Math.floor(t / ATLAS_COLS) * TILE_PX;
@@ -7769,13 +8613,15 @@ function buildHotbar() {
       var label = slotLabel(gi);
       if (!label) return;
       var isRemove = state.page === HOTBAR_ENTITY_PAGE && gi === HOTBAR_ENTITY_BASE + 9;
+      var isPropIcon = gi < HOTBAR_ENTITY_BASE && isProp(HOTBAR[gi]);
       var b = document.createElement('button');
       b.className = 'slot' + (gi === state.sel ? ' on' : '') + (isRemove ? ' danger' : '');
       b.setAttribute('data-slot', String(gi));
       b.setAttribute('aria-label', label);
       b.setAttribute('title', label);
       var cv = document.createElement('canvas');
-      cv.width = 32; cv.height = 32;
+      if (isPropIcon) { cv.width = 64; cv.height = 64; cv.className = 'prop-ic'; }
+      else { cv.width = 32; cv.height = 32; }
       slotIcon(cv, gi);
       b.appendChild(cv);
       b.addEventListener('pointerdown', function (e) {
@@ -7798,12 +8644,15 @@ function syncPageChip() {
 
 function setPage(p, silent) {
   var np = clamp(p | 0, 0, HOTBAR_PAGES - 1);
+  var changed = np !== state.page;
   state.page = np;
   var maxSel = np === HOTBAR_ENTITY_PAGE ? HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1 : HOTBAR_ENTITY_BASE - 1;
   state.sel = clamp(np * HOTBAR_PAGE_SIZE + (state.sel % HOTBAR_PAGE_SIZE), np * HOTBAR_PAGE_SIZE, maxSel);
+  if (changed) state.propRot = null;   /* v2.3: 다른 탭으로 옴기면 다음 놓을 방향은 다시 자동 */
   buildHotbar();
   syncPageChip();
   updateHandBlock(true);
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
   savePrefs();
   if (!silent) { sfx('select'); showSelName(slotLabel(state.sel), 1200); }
 }
@@ -7818,7 +8667,8 @@ function selectSlot(i) {
   var base = state.page * HOTBAR_PAGE_SIZE;
   for (var k = 0; k < slots.length; k++) slots[k].classList.toggle('on', (base + k) === state.sel);
   showSelName(slotLabel(state.sel), 1400);
-  if (state.sel !== prev) { updateHandBlock(true); handSwapFx(); }
+  if (state.sel !== prev) { state.propRot = null; updateHandBlock(true); handSwapFx(); }
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
   sfx('select');
   savePrefs();
 }
@@ -7952,7 +8802,9 @@ function updateHandBlock(force) {
     var kind = ENTITY_SLOTS[state.sel - HOTBAR_ENTITY_BASE];
     drawEntityIcon(elHandBlock, kind || 'remove');
   } else {
-    drawIsoBlock(elHandBlock, HOTBAR[state.sel]);
+    var hid = HOTBAR[state.sel];
+    if (isProp(hid)) drawPropHand(elHandBlock, hid, (state.propRot !== null) ? state.propRot : 0);
+    else drawIsoBlock(elHandBlock, hid);
   }
 }
 
@@ -8210,7 +9062,18 @@ function stepFx(dt) {
     fxCtx.globalAlpha = a;
     fxCtx.translate(q.x, q.y); fxCtx.rotate(q.rot);
     fxCtx.fillStyle = q.col;
-    fxCtx.fillRect(-q.size * 0.5, -q.size * 0.5, q.size, q.size);
+    if (q.star) {
+      /* v2.3: 소품 상호작용 반짝이 — 작은 네갈래 별 */
+      var ss = q.size * 1.15;
+      fxCtx.beginPath();
+      fxCtx.moveTo(0, -ss); fxCtx.quadraticCurveTo(ss * 0.22, -ss * 0.22, ss, 0);
+      fxCtx.quadraticCurveTo(ss * 0.22, ss * 0.22, 0, ss);
+      fxCtx.quadraticCurveTo(-ss * 0.22, ss * 0.22, -ss, 0);
+      fxCtx.quadraticCurveTo(-ss * 0.22, -ss * 0.22, 0, -ss);
+      fxCtx.closePath(); fxCtx.fill();
+    } else {
+      fxCtx.fillRect(-q.size * 0.5, -q.size * 0.5, q.size, q.size);
+    }
     fxCtx.restore();
   }
   if (typeof stepEntityFx === 'function') stepEntityFx(dt, tSec, fxCtx);
@@ -8573,6 +9436,9 @@ function doTouchTap(cx, cy) {
   }
   var hit = raycastAt(cx, cy, 7);
   if (!hit) return false;
+  /* v2.3: 이미 놓인 소품을 톡 누르면 새 소품을 놓지 않고 그 소품과 상호작용한다 */
+  var hitB = getBlock(hit.x, hit.y, hit.z);
+  if (isProp(hitB)) return interactProp(hit.x, hit.y, hit.z, hitB);
   placeBlock(hit);
   return true;
 }
@@ -8774,6 +9640,9 @@ bindHold(document.getElementById('btnFly'), function () { toggleFlyMode(); }, nu
 (function () {
   var bu = document.getElementById('btnUndo');
   if (bu) bu.addEventListener('click', function (e) { e.preventDefault(); undoLastEdit(); });
+  /* v2.3: ↻ 회전 버튼 — 44×44 탭 영역, 눌린 틴 표시 */
+  var br = document.getElementById('btnRotate');
+  if (br) br.addEventListener('click', function (e) { e.preventDefault(); rotateAction(); });
 })();
 
 /* ---------------- HUD ---------------- */
@@ -8824,7 +9693,7 @@ window.addEventListener('keydown', function (e) {
   if (k === 'p') { if (photo.active) closePhoto(); else takePhoto(); return; }
   if (k === 'f') { toggleFlyMode(); return; }
   if (k === 'z') { undoLastEdit(); return; }
-  if (k === 'r') { openResetConfirm(); }
+  if (k === 'r') { rotateAction(); return; }
   if (k >= '1' && k <= '9') selectSlot(state.page * HOTBAR_PAGE_SIZE + parseInt(k, 10) - 1);
   if (k === '0') selectSlot(state.page * HOTBAR_PAGE_SIZE + 9);
   if (k === '-' || k === '=') { if (state.page !== HOTBAR_ENTITY_PAGE) selectSlot(state.page * HOTBAR_PAGE_SIZE + (k === '-' ? 10 : 11)); }
@@ -8861,6 +9730,7 @@ document.addEventListener('visibilitychange', function () {
   if (document.hidden) {
     if (title.state === 'play') {
       saveEdits(); savePlayer(); savePrefs();
+      if (propDirty) savePropState();
       if (typeof saveEntitiesNow === 'function') saveEntitiesNow();
     }
     if (typeof bgmPause === 'function') bgmPause();      // 백그라운드에서 BGM 자동 일시정지
@@ -8938,9 +9808,10 @@ function boot() {
   onResize();
   buildViewProj();
   if (typeof initTitle === 'function') initTitle();
+  if (typeof syncRotateBtn === 'function') syncRotateBtn();
   document.getElementById('boot').classList.add('hide');
   requestAnimationFrame(loop);
-  window.__bwBuild = '2.2.0';
+  window.__bwBuild = '2.3.0';
   window.__bwEngine = use2D ? '2d' : 'webgl';
   window.__bwEngineName = use2D ? 'canvas2d' : glName;
   window.__bwReady = true;
@@ -8971,6 +9842,8 @@ window.__bwFxInfo = function () {
     particles: particles.length,
     propFlames: (typeof PROP_FX !== 'undefined') ? PROP_FX.flames.length : 0,
     propLamps: (typeof PROP_FX !== 'undefined') ? PROP_FX.lamps.length : 0,
+    propChests: (typeof PROP_FX !== 'undefined' && PROP_FX.chests) ? PROP_FX.chests.length : 0,
+    flame: (typeof PROP_FX !== 'undefined') ? PROP_FX.lastFlame : null,
     ripples: ripples.length, puffs: puffs.length,
     splashCount: fxCounters.splash, landDustCount: fxCounters.landDust,
     underwater: underwaterOn,
@@ -8993,6 +9866,25 @@ window.__bwUndoInfo = function () {
 window.__bwUndo = function () { return undoLastEdit(); };
 window.__bwUnderwater = function () { return { underwater: eyeSubmerged(), flag: underwaterOn, eyeY: camBasis.eye ? +camBasis.eye[1].toFixed(3) : null, surfaceY: WATER_LEVEL + 0.88 }; };
 window.__bwJumpInfo = function () { return { lastTap: jumpTap.last, fly: player.fly }; };
+
+/* v2.3 검수용 API — 소품 상태·회전·앉기·불꽃 크기 */
+window.__bwPropInfo = function (x, y, z) {
+  var b = getBlock(x, y, z);
+  return {
+    id: b, isProp: isProp(b), directional: isDirectionalProp(b), rot: propRotAt(x, y, z),
+    open: propIsOpen(x, y, z), lightOn: propLightOn(x, y, z), meta: getPropMeta(x, y, z),
+    nextRot: state.propRot, sit: { on: sitState.on, dip: +sitState.dip.toFixed(3) }
+  };
+};
+window.__bwPropStateAll = function () { return JSON.parse(JSON.stringify(propState)); };
+window.__bwFireInfo = function () {
+  return {
+    flames: PROP_FX.flames.map(function (f) { return { x: f.x, y: f.y, z: f.z, kind: f.kind }; }),
+    lamps: PROP_FX.lamps.map(function (l) { return { x: l.x, y: l.y, z: l.z }; }),
+    chests: PROP_FX.chests.map(function (cc) { return { x: cc.x, y: cc.y, z: cc.z }; }),
+    lastFlame: PROP_FX.lastFlame, maxPx: FLAME_MAX_PX
+  };
+};
 
 try {
   boot();
