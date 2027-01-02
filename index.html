@@ -34,7 +34,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 /* ── 타이틀/포토 모드 중 게임 HUD 숨김 ─────────────────── */
 body.title-on #ui > *:not(#title):not(#boot){visibility:hidden!important}
 body.photo-on #hud,body.photo-on #stick,body.photo-on #acts,body.photo-on #hotbar,body.photo-on #pageChip,
-body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #mapPanel,body.photo-on #toast,body.photo-on #touchRing,body.photo-on #crackFx,body.photo-on #btnRotate{visibility:hidden!important}
+body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #mapPanel,body.photo-on #toast,body.photo-on #touchRing,body.photo-on #crackFx,body.photo-on #btnRotate,body.photo-on #btnHotbarFold{visibility:hidden!important}
 
 /* ── 상단 HUD ─────────────────────────────────────────── */
 #hud{position:absolute;left:calc(10px + var(--safe-l));right:calc(10px + var(--safe-r));top:calc(8px + var(--safe-t));
@@ -91,21 +91,33 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
 .act small{display:block;font-family:var(--font-b);font-size:9px;opacity:.75;letter-spacing:.04em;margin-top:-2px}
 #btnFly.on{background:radial-gradient(circle at 38% 30%,#a9e5ff,#49a3d8);color:#062033;border-color:rgba(255,255,255,.8);text-shadow:none}
 
-/* ── 핫바 ────────────────────────────────────────────── */
+/* ── 핫바 (v2.4: 더 슬림하고 낮은 반투명 스타일 — 칸 크기는 44px 유지) ────── */
 #hotbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(166px + var(--safe-b));
-  display:grid;grid-template-columns:repeat(6,var(--cell));gap:5px;padding:6px;border-radius:16px;
-  background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 10px 26px rgba(0,0,0,.32);pointer-events:auto;touch-action:manipulation}
-.slot{width:var(--cell);height:var(--cell);border-radius:10px;position:relative;display:grid;place-items:center;
-  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.10);transition:transform .1s,box-shadow .16s,border-color .16s}
+  display:grid;grid-template-columns:repeat(6,var(--cell));gap:3px;padding:4px;border-radius:14px;
+  background:rgba(14,20,32,.34);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(0,0,0,.24);pointer-events:auto;touch-action:manipulation}
+.slot{width:var(--cell);height:var(--cell);border-radius:9px;position:relative;display:grid;place-items:center;
+  background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.08);transition:transform .1s,box-shadow .16s,border-color .16s}
 .slot canvas{width:calc(var(--cell) - 10px);height:calc(var(--cell) - 10px);image-rendering:pixelated;display:block;border-radius:3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 /* v2.3: 4 소품 12종은 손그림 미니어처 아이콘(64×64) — 부드럽게 축소해 보여 준다 */
 .slot canvas.prop-ic{image-rendering:auto;border-radius:0;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
-.slot.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,0 0 14px rgba(255,207,106,.45);transform:translateY(-2px)}
+.slot.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,0 0 12px rgba(255,207,106,.42);transform:translateY(-2px)}
 .slot.on::after{content:"";position:absolute;left:50%;bottom:-4px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:var(--gold)}
+/* v2.4: 먹이 낚시대를 들고 있을 때 지금 달린 먹이 칸 표시 */
+.slot.bait{box-shadow:0 0 0 2px rgba(255,150,110,.9) inset}
 .slot:active{transform:scale(.94)}
 .slot.danger{border-color:rgba(255,120,100,.45)}
 .slot.danger canvas{filter:none}
+/* ── v2.4: ▾ 핫바 접기/펼치기 버튼 (44×44 탭 영역 · 핫바 오른쪽 옆) ── */
+#btnHotbarFold{position:absolute;right:calc(3px + var(--safe-r));bottom:calc(194px + var(--safe-b));width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;font-family:var(--font-d);font-size:19px;line-height:1;pointer-events:auto;z-index:4;
+  color:var(--gold-hi);text-shadow:0 1px 4px rgba(0,0,0,.55);
+  background:linear-gradient(180deg,rgba(38,48,66,.66),rgba(16,23,34,.66));border:1.5px solid rgba(255,255,255,.24);
+  box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .08s,background .16s,border-color .16s}
+#btnHotbarFold:active{transform:scale(.92);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#3a2500;text-shadow:none}
+/* v2.4: 핫바가 접힌 상태 — 핫바·탭·이름표·회전 버튼을 깔끔하게 숨긴다 */
+body.hb-collapsed #hotbar,body.hb-collapsed #pageChip,body.hb-collapsed #selName,body.hb-collapsed #btnRotate{display:none!important}
 
 /* ── v2.3: ↻ 방향 회전 버튼 (핫바 위 오른쪽 · 44×44 탭 영역) ── */
 #btnRotate{position:absolute;right:calc(8px + var(--safe-r));bottom:calc(460px + var(--safe-b));width:44px;height:44px;border-radius:50%;
@@ -242,6 +254,19 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
 .set-grid .btn.wide{grid-column:1 / -1}
 .step-tag{font-family:var(--font-b);font-size:11px;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
 
+/* ── v2.4: 월드 관리 — 새 월드 지도 템플릿 선택 (기본 섬 / 아늑한 집) ── */
+.wm-tpl{margin:0 0 8px;padding:8px 8px 9px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.wm-tpl-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--font-d);font-size:12.5px;color:var(--ink);margin:0 0 6px}
+.wm-tpl-head small{font-family:var(--font-b);font-size:11px;color:var(--gold-hi)}
+.wm-tpl-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wm-tpl-btn{min-height:52px;padding:6px 8px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);color:var(--ink);transition:background .16s,border-color .16s,transform .1s}
+.wm-tpl-btn b{font-family:var(--font-d);font-weight:400;font-size:13.5px;line-height:1.2}
+.wm-tpl-btn small{font-size:10.5px;color:var(--ink-dim);line-height:1.25}
+.wm-tpl-btn.on{background:linear-gradient(180deg,rgba(255,207,106,.24),rgba(255,207,106,.07));border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,207,106,.35) inset}
+.wm-tpl-btn.on small{color:var(--ink)}
+.wm-tpl-btn:active{transform:scale(.97)}
+
 /* ── v2.2: 월드 관리 (슬롯 3개 · 저장/불러오기/내보내기/새로 시작) ────── */
 .wm{margin:12px 0 4px;padding:10px 10px 9px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
 .wm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--font-d);font-size:14.5px;color:var(--ink);margin:0 0 8px}
@@ -360,7 +385,8 @@ body.photo-on #selName,body.photo-on #hand,body.photo-on #cross,body.photo-on #m
   #acts.fly{grid-template-columns:repeat(3,46px)}
   .act{width:46px;height:46px;font-size:11.5px;box-shadow:0 4px 12px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.05)}
   #hotbar{bottom:calc(10px + var(--safe-b));grid-template-columns:repeat(6,var(--cell));gap:3px;padding:4px;border-radius:12px}
-  .slot{border-radius:9px}
+  #btnHotbarFold{left:calc(116px + var(--safe-l));right:auto;bottom:calc(16px + var(--safe-b));width:44px;height:44px;border-radius:12px;font-size:17px}
+  .slot{border-radius:8px}
   .slot canvas{width:calc(var(--cell) - 8px);height:calc(var(--cell) - 8px)}
   #selName{bottom:calc(158px + var(--safe-b));font-size:12px;padding:3px 10px}
   #pageChip{bottom:calc(116px + var(--safe-b));padding:2px}
@@ -422,6 +448,7 @@ html.noskin #stick{display:none}
   html.noskin #pageChip{bottom:calc(82px + var(--safe-b))}
   html.noskin #selName{bottom:calc(132px + var(--safe-b))}
   html.noskin #hand{bottom:calc(150px + var(--safe-b))}
+  html.noskin #btnHotbarFold{left:calc(50% + 180px);right:auto;bottom:calc(80px + var(--safe-b))}
 }
 @media (prefers-reduced-motion:reduce){
   #boot .cube{animation:none}
@@ -475,8 +502,10 @@ html.noskin #stick{display:none}
     <button data-page="2" aria-pressed="false">3 보석·색</button>
     <button data-page="3" aria-pressed="false">4 소품</button>
     <button data-page="4" aria-pressed="false">5 생명</button>
+    <button data-page="5" aria-pressed="false">6 먹이</button>
   </div>
   <div id="hotbar" role="toolbar" aria-label="블록 선택"></div>
+  <button id="btnHotbarFold" aria-label="블록 창 접기" aria-expanded="true" title="블록 창 접기">▾</button>
   <button id="btnRotate" aria-label="방향 돌리기" title="방향 돌리기 (R)" hidden><b>↻</b><small id="rotDir">북</small></button>
 
   <div id="mapPanel" hidden aria-label="섬 지도">
@@ -503,6 +532,13 @@ html.noskin #stick{display:none}
       </div>
       <div class="wm" id="worldMgr" aria-label="월드 관리">
         <div class="wm-head"><span>🌍 월드 관리</span><small id="wmNow">지금 슬롯 1</small></div>
+        <div class="wm-tpl" id="wmTpl">
+          <div class="wm-tpl-head"><span>🗺️ 새 월드 지도</span><small id="wmTplNow">기본 섬</small></div>
+          <div class="wm-tpl-row" role="group" aria-label="새 월드 지도 템플릿">
+            <button class="wm-tpl-btn on" id="wmTplIsland" data-tpl="island" aria-pressed="true"><b>🏝️ 기본 섬</b><small>초원 섬 · 오두막</small></button>
+            <button class="wm-tpl-btn" id="wmTplCozy" data-tpl="cozy" aria-pressed="false"><b>🏠 아늑한 집</b><small>실내 꾸미기 · 반려동물</small></button>
+          </div>
+        </div>
         <div id="wmSlots"></div>
         <div class="wm-acts">
           <button class="wm-btn primary" id="wmSave">💾 지금 월드 저장</button>
@@ -512,7 +548,7 @@ html.noskin #stick{display:none}
           <button class="wm-btn danger-soft wide" id="wmNewWorld">🆕 새로 시작</button>
         </div>
         <div class="wm-confirm" id="wmNewConfirm" hidden>
-          <p>정말 초기화할까요? <b id="wmNewName">슬롯 1</b>만 처음 섬으로 돌아가요. 다른 슬롯은 그대로 남아 있어요.</p>
+          <p>정말 초기화할까요? <b id="wmNewName">슬롯 1</b>을 <b id="wmNewTpl">기본 섬</b> 지도로 새로 시작해요. 다른 슬롯은 그대로 남아 있어요.</p>
           <div class="wm-row">
             <button class="wm-btn" id="wmNewCancel">취소</button>
             <button class="wm-btn danger" id="wmNewOk">새로 시작</button>
@@ -552,19 +588,22 @@ html.noskin #stick{display:none}
         <div><b>시점</b><span>화면 아무 데나 드래그</span></div>
         <div><b>터치</b><span>블록 톡 탭 = 놓기 · 꾹 누르기 = 캐기 · 드래그 = 시점 회전</span></div>
         <div><b>확대</b><span>두 손가락으로 벌리거나 오므리기 · 상단 − 1.0× + · 컴퓨터는 마우스 휠</span></div>
-        <div><b>블록</b><span>핫바 1 기본 · 2 추가 · 3 보석·색(양털·보석 12종) · 4 소품(가구 12종) · 5 생명(사람·동물 소환)</span></div>
+        <div><b>블록</b><span>핫바 1 기본 · 2 추가 · 3 보석·색(양털·보석 12종) · 4 소품(가구 12종) · 5 생명(사람·동물 소환, 고양이!) · 6 먹이(먹이 5종 + 낚시대)</span></div>
         <div><b>캐기</b><span>가운데 + 가 가리키는 블록을 곡갱이로 캐요. 캔 자리엔 미니 블록이 톡!</span></div>
         <div><b>놓기</b><span>+ 옆에 붙을 면이 하늘색으로 빛나요. 그 면에 붙어요</span></div>
         <div><b>수집</b><span>가까이 가면 미니 블록·반짝이 아이템이 자석처럼 쏙 빨려 와요</span></div>
         <div><b>생명</b><span>4 생명 탭에서 사람·동물을 소환하고, ✕ 제거 도구로만 지울 수 있어요</span></div>
-        <div><b>소품</b><span>놓인 소품을 톡 누르면 상호작용! 보물상자 열기·닫기, 가로등·모닥불·횃불 켜고 끄기, 의자·벤치 앉기, 침대 쉬기, 책장·탁자·화분 톡!</span></div>
+        <div><b>소품</b><span>놓인 소품을 톡 누르면 상호작용! 보물상자 열기·닫기, 가로등·모닥불·횃불 켜고 끄기, 의자·벤치 앉기, 새 침대에서 쉬기, 책장·탁자·화분 톡!</span></div>
         <div><b>회전</b><span>4 소품 탭에서 방향 소품을 고르고 ↻ (또는 R)를 누르면 놓을 방향이 90°씩 돌아가요. 놓인 방향 소품을 조준하고 ↻ 를 누르면 제자리에서 돌아가요</span></div>
         <div><b>교감</b><span>5 생명 탭의 🍎 먹이를 들고 동물을 톡 누르면 먹이를 주고, 다른 도구로 동물을 톡 누르면 쓰다듬어요 — 하트가 팡팡! 15초 동안 신나서 따라와요</span></div>
+        <div><b>먹이</b><span>6 먹이 탭에서 사과·생선·당근·뼈다귀·씨앗을 골라 동물을 톡 누르면 먹이를 줘요. 고양이는 🐟생선, 강아지는 🦴뼈다귀, 양은 🥕당근, 병아리는 🌾씨앗이 최애! 최애 먹이는 큰 반짝이와 하트가 팡팡 터지고 30초 따라와요</span></div>
+        <div><b>낚시대</b><span>6 먹이 탭의 🎣 낚시대를 들면 줄 끝에 먹이를 단 낚시대가 보여요. 끌리는 동물이 반경 안에서 총총 따라와요(최애는 더 멀리서 더 빨리!) — 먹이 칸을 탭하면 낚시대를 유지한 채 먹이만 바꿔요</span></div>
+        <div><b>접기</b><span>핫바 옆 ▾ 버튼을 누르면 블록 창을 깔끔하게 접고 ▴로 다시 펼쳐요</span></div>
         <div><b>지도</b><span>상단 🗺️(또는 M) 로 섬 지도 · 📷(P) 로 사진 · ⚙️ 로 설정</span></div>
         <div><b>점프</b><span>한 번 누르면 점프, 빠르게 두 번 톡톡 누르면 비행을 켜고 꺼요. 비행 중엔 상승(▲)</span></div>
         <div><b>비행</b><span>하늘을 날아요. 비행 중엔 상승·하강 버튼이 나와요. 시선을 아래로 두고 앞으로 가면 내려가고, 위로 두고 가면 올라가요</span></div>
         <div><b>되돌리기</b><span>상단 ↩(또는 Z) — 방금 캐거나 놓은 블록을 한 번에 되돌려요 (최근 20번)</span></div>
-        <div><b>월드</b><span>⚙️ 설정의 월드 관리에서 슬롯 1·2·3에 따로 저장하고, 파일·코드로 내보내고 불러올 수 있어요</span></div>
+        <div><b>월드</b><span>⚙️ 설정의 월드 관리에서 슬롯 1·2·3에 따로 저장하고, 파일·코드로 내보내고 불러올 수 있어요. 새로 시작할 때 🏝️ 기본 섬 / 🏠 아늑한 집(실내 꾸미기 + 반려동물) 지도를 고를 수 있어요</span></div>
         <div><b>컴퓨터</b><span>WASD · 마우스 드래그 · Space 점프/상승 · F 비행 · 비행 중 Shift·Q·C 하강 · 1~0 블록 · 휠 줌 · 좌클릭 캐기 / 우클릭 놓기 · 걷기 중 Q/E 페이지</span></div>
       </div>
       <p>지은 건축물과 서 있는 자리는 저절로 저장돼요. 다음에 열면 그대로 이어져요.</p>
@@ -723,14 +762,18 @@ var TILE = {
   /* v2.1 신규 블록 타일 15종 (아틀라스 8×8 중 43~57 사용) */
   woolLime: 43, woolPurple: 44, woolOrange: 45, woolRed: 46, woolWhite: 47,
   emerald: 48, ruby: 49, rainbow: 50, sandstone: 51, mossy: 52,
-  bookshelfTop: 53, bookshelfSide: 54, pumpkinSide: 55, pumpkinTop: 56, pumpkinBottom: 57
+  bookshelfTop: 53, bookshelfSide: 54, pumpkinSide: 55, pumpkinTop: 56, pumpkinBottom: 57,
+  /* v2.4 동물·새 침대 팔레트 타일 6종 (아틀라스 8×8 중 58~63 사용) */
+  pBlush: 58, pInk: 59, pGray: 60, pTabby: 61, pCoral: 62, pMint: 63
 };
 /* 2D 엔진 TILE_BASE 색상용 팔레트 (엔진2d가 부팅 때 rgb3로 변환해 채운다) */
 var PROP_TILE_LIST = [
   [TILE.pWhite, 0xf4efe2], [TILE.pCream, 0xe9d9b8], [TILE.pRed, 0xcf4f3e], [TILE.pBlue, 0x4f86d6],
   [TILE.pYellow, 0xf2c94c], [TILE.pGreen, 0x59a84e], [TILE.pDark, 0x363b48], [TILE.pMetal, 0x8d97a6],
   [TILE.pPink, 0xf2a0bc], [TILE.pSkin, 0xf2c9a0], [TILE.pBookB, 0x3f6fb5], [TILE.pBookG, 0x4f9a55],
-  [TILE.pTeal, 0x3fb5a8], [TILE.pOrange, 0xe8873a]
+  [TILE.pTeal, 0x3fb5a8], [TILE.pOrange, 0xe8873a],
+  [TILE.pBlush, 0xffaac0], [TILE.pInk, 0x332926], [TILE.pGray, 0x9aa3ad],
+  [TILE.pTabby, 0x9c5a1e], [TILE.pCoral, 0xf2705c], [TILE.pMint, 0x7fd6c2]
 ];
 var BLOCK_DEF = {};
 BLOCK_DEF[GRASS] = { name: '잔디', top: TILE.grassTop, side: TILE.grassSide, bottom: TILE.dirt, icon: TILE.grassSide };
@@ -778,9 +821,14 @@ var HOTBAR = [
   PROP_BED, PROP_CHAIR, PROP_TABLE, PROP_SHELF, PROP_POT, PROP_FENCE, PROP_BENCH, PROP_SIGN, PROP_CHEST, PROP_CAMPFIRE, PROP_LAMP, PROP_TORCH
 ];
 var HOTBAR_PAGE_SIZE = 12;   // 페이지당 칸 수
-var HOTBAR_PAGES = 5;        // 1 기본 · 2 추가 · 3 보석·색 · 4 소품 · 5 생명
+var HOTBAR_PAGES = 6;        // 1 기본 · 2 추가 · 3 보석·색 · 4 소품 · 5 생명 · 6 먹이(v2.4)
 var HOTBAR_ENTITY_PAGE = 4;  // '5 생명' 페이지 번호
 var HOTBAR_ENTITY_BASE = 48; // HOTBAR 배열 길이(4페이지 끝) — 이후 12칸은 생명 탭 슬롯
+var HOTBAR_FOOD_PAGE = 5;    // v2.4: '6 먹이' 페이지 번호 (먹이 5종 + 먹이 낚시대)
+var HOTBAR_FOOD_BASE = 60;   // 생명 탭 12칸 다음 — 60..64 먹이 5종, 65 낚시대
+/* v2.4 먹이 5종 + 먹이 낚시대(rod) — 6 먹이 탭 6칸 */
+var FOOD_SLOTS = ['apple', 'fish', 'carrot', 'bone', 'seed', 'rod'];
+var HOTBAR_ROD_SLOT = 65;
 
 /* ── v2.0 소품 12종 정의 + 복셀 모델 (1~4 박스, [0,1]³ 셀 공간) ── */
 BLOCK_DEF[PROP_BED] = { name: '침대', top: TILE.planks, side: TILE.darkPlanks, bottom: TILE.darkPlanks, icon: TILE.pRed };
@@ -797,11 +845,61 @@ BLOCK_DEF[PROP_LAMP] = { name: '가로등', top: TILE.pYellow, side: TILE.pYello
 BLOCK_DEF[PROP_TORCH] = { name: '횃불', top: TILE.pOrange, side: TILE.pOrange, bottom: TILE.planks, icon: TILE.pOrange };
 
 var PROP_MODELS = {};
+/* v2.4: 침대 완전 리디자인 — 아치형 나무 헤드보드(슬랫 장식·하트 엠블럼·기둥 장식) + 낮은 풋보드
+   + 네 개의 나무 다리 + 두툼한 흰 매트리스 + 도톰한 베개 2개 + 코랄/민트/베이지 체크 이불 + 흰 접힌 깃 */
 PROP_MODELS[PROP_BED] = [
-  { x0: 0, y0: 0, z0: 0, x1: 1, y1: 0.3, z1: 1, t: TILE.darkPlanks },
-  { x0: 0.06, y0: 0.3, z0: 0.04, x1: 0.94, y1: 0.52, z1: 0.96, t: TILE.pWhite },
-  { x0: 0.1, y0: 0.52, z0: 0.06, x1: 0.44, y1: 0.68, z1: 0.4, t: TILE.pCream },
-  { x0: 0.24, y0: 0.52, z0: 0.46, x1: 0.9, y1: 0.6, z1: 0.94, t: TILE.pRed }
+  /* 1) 네 개의 나무 다리 — 바닥에 착 붙는다 (y0=0) */
+  { x0: 0.035, y0: 0, z0: 0.025, x1: 0.135, y1: 0.92, z1: 0.125, t: TILE.darkPlanks },      /* 머리맡 왼 기둥 */
+  { x0: 0.865, y0: 0, z0: 0.025, x1: 0.965, y1: 0.92, z1: 0.125, t: TILE.darkPlanks },      /* 머리맡 오른 기둥 */
+  { x0: 0.045, y0: 0, z0: 0.885, x1: 0.125, y1: 0.40, z1: 0.965, t: TILE.darkPlanks },      /* 발치 왼 다리 */
+  { x0: 0.875, y0: 0, z0: 0.885, x1: 0.955, y1: 0.40, z1: 0.965, t: TILE.darkPlanks },      /* 발치 오른 다리 */
+  /* 2) 기둥 꼭지(둥근 장식) */
+  { x0: 0.045, y0: 0.92, z0: 0.035, x1: 0.125, y1: 0.985, z1: 0.115, t: TILE.planks },
+  { x0: 0.875, y0: 0.92, z0: 0.035, x1: 0.955, y1: 0.985, z1: 0.115, t: TILE.planks },
+  /* 3) 헤드보드 본판 + 아치형 윗단(계단식 둥근 아치) */
+  { x0: 0.09, y0: 0.20, z0: 0.03, x1: 0.91, y1: 0.70, z1: 0.095, t: TILE.planks },
+  { x0: 0.09, y0: 0.70, z0: 0.035, x1: 0.91, y1: 0.78, z1: 0.095, t: TILE.planks },
+  { x0: 0.17, y0: 0.78, z0: 0.035, x1: 0.83, y1: 0.85, z1: 0.095, t: TILE.planks },
+  { x0: 0.30, y0: 0.85, z0: 0.035, x1: 0.70, y1: 0.915, z1: 0.095, t: TILE.planks },
+  /* 4) 헤드보드 아치 장식: 짙은 세로 슬랫 2개 + 가운데 분홍 하트 엠블럼(베개 위로 보이게 아치 높이에) */
+  { x0: 0.205, y0: 0.70, z0: 0.095, x1: 0.25, y1: 0.78, z1: 0.11, t: TILE.darkPlanks },
+  { x0: 0.75, y0: 0.70, z0: 0.095, x1: 0.795, y1: 0.78, z1: 0.11, t: TILE.darkPlanks },
+  { x0: 0.446, y0: 0.772, z0: 0.095, x1: 0.50, y1: 0.832, z1: 0.112, t: TILE.pPink },
+  { x0: 0.50, y0: 0.772, z0: 0.095, x1: 0.554, y1: 0.832, z1: 0.112, t: TILE.pPink },
+  { x0: 0.458, y0: 0.732, z0: 0.095, x1: 0.542, y1: 0.782, z1: 0.112, t: TILE.pPink },
+  { x0: 0.478, y0: 0.698, z0: 0.095, x1: 0.522, y1: 0.742, z1: 0.112, t: TILE.pPink },
+  /* 5) 낮은 풋보드(발치) + 상단 레일 */
+  { x0: 0.09, y0: 0.26, z0: 0.905, x1: 0.91, y1: 0.40, z1: 0.955, t: TILE.planks },
+  { x0: 0.06, y0: 0.40, z0: 0.895, x1: 0.94, y1: 0.455, z1: 0.965, t: TILE.darkPlanks },
+  /* 6) 침대 프레임(매트리스 받침) + 폭신한 매트리스 + 크림 배색 밴드 */
+  { x0: 0.07, y0: 0.20, z0: 0.11, x1: 0.93, y1: 0.28, z1: 0.90, t: TILE.darkPlanks },
+  { x0: 0.075, y0: 0.28, z0: 0.105, x1: 0.925, y1: 0.545, z1: 0.90, t: TILE.pWhite },
+  { x0: 0.068, y0: 0.28, z0: 0.10, x1: 0.932, y1: 0.335, z1: 0.905, t: TILE.pCream },
+  /* 7) 도톰한 베개(살짝 둥근 쿠션 2개) */
+  { x0: 0.14, y0: 0.545, z0: 0.14, x1: 0.52, y1: 0.64, z1: 0.40, t: TILE.pWhite },
+  { x0: 0.175, y0: 0.64, z0: 0.175, x1: 0.485, y1: 0.684, z1: 0.365, t: TILE.pCream },
+  { x0: 0.58, y0: 0.545, z0: 0.16, x1: 0.86, y1: 0.625, z1: 0.38, t: TILE.pMint },
+  { x0: 0.61, y0: 0.625, z0: 0.19, x1: 0.83, y1: 0.662, z1: 0.35, t: TILE.pMint },
+  /* 8) 흰 접힌 이불 깃(폴드) */
+  { x0: 0.05, y0: 0.55, z0: 0.405, x1: 0.95, y1: 0.655, z1: 0.475, t: TILE.pWhite },
+  { x0: 0.07, y0: 0.655, z0: 0.42, x1: 0.93, y1: 0.672, z1: 0.46, t: TILE.pCream },
+  /* 9) 따뜻한 코랄 이불(몸통) + 양옆으로 흘러내린 이불 자락 */
+  { x0: 0.06, y0: 0.545, z0: 0.47, x1: 0.94, y1: 0.61, z1: 0.895, t: TILE.pCoral },
+  { x0: 0.03, y0: 0.34, z0: 0.47, x1: 0.062, y1: 0.56, z1: 0.895, t: TILE.pCoral },
+  { x0: 0.938, y0: 0.34, z0: 0.47, x1: 0.97, y1: 0.56, z1: 0.895, t: TILE.pCoral },
+  /* 10) 코랄·민트·베이지 체크 무늬 (4열 × 3행, 살짝 도톰하게 얹은 퀼트 사각형) */
+  { x0: 0.072, y0: 0.61, z0: 0.485, x1: 0.272, y1: 0.626, z1: 0.605, t: TILE.pCream },
+  { x0: 0.295, y0: 0.61, z0: 0.485, x1: 0.495, y1: 0.626, z1: 0.605, t: TILE.pMint },
+  { x0: 0.518, y0: 0.61, z0: 0.485, x1: 0.718, y1: 0.626, z1: 0.605, t: TILE.pCream },
+  { x0: 0.741, y0: 0.61, z0: 0.485, x1: 0.941, y1: 0.626, z1: 0.605, t: TILE.pMint },
+  { x0: 0.072, y0: 0.61, z0: 0.625, x1: 0.272, y1: 0.626, z1: 0.745, t: TILE.pMint },
+  { x0: 0.295, y0: 0.61, z0: 0.625, x1: 0.495, y1: 0.626, z1: 0.745, t: TILE.pCream },
+  { x0: 0.518, y0: 0.61, z0: 0.625, x1: 0.718, y1: 0.626, z1: 0.745, t: TILE.pMint },
+  { x0: 0.741, y0: 0.61, z0: 0.625, x1: 0.941, y1: 0.626, z1: 0.745, t: TILE.pCream },
+  { x0: 0.072, y0: 0.61, z0: 0.765, x1: 0.272, y1: 0.626, z1: 0.88, t: TILE.pCream },
+  { x0: 0.295, y0: 0.61, z0: 0.765, x1: 0.495, y1: 0.626, z1: 0.88, t: TILE.pMint },
+  { x0: 0.518, y0: 0.61, z0: 0.765, x1: 0.718, y1: 0.626, z1: 0.88, t: TILE.pCream },
+  { x0: 0.741, y0: 0.61, z0: 0.765, x1: 0.941, y1: 0.626, z1: 0.88, t: TILE.pMint }
 ];
 PROP_MODELS[PROP_CHAIR] = [
   { x0: 0.22, y0: 0, z0: 0.2, x1: 0.32, y1: 0.42, z1: 0.8, t: TILE.planks },
@@ -1471,6 +1569,14 @@ function paintAtlas() {
       px(TILE.pumpkinBottom, pbx, pby, bcol2);
     }
   }
+
+  /* ── v2.4 동물·가구 팔레트 타일 6종 (58~63) — 기존 rnd 순서를 건드리지 않도록 반드시 맨 끝에서 그린다 ── */
+  fill(TILE.pBlush, '#ffaac0'); speckle(TILE.pBlush, ['#ffc1d1', '#ff93ad', '#ffd3df'], 0.4);
+  fill(TILE.pInk, '#332926'); speckle(TILE.pInk, ['#423531', '#251d1b', '#4d3e39'], 0.4);
+  fill(TILE.pGray, '#9aa3ad'); speckle(TILE.pGray, ['#aab3bd', '#8a939d', '#bcc4cd'], 0.42);
+  fill(TILE.pTabby, '#9c5a1e'); speckle(TILE.pTabby, ['#b06a28', '#844a15', '#c07a35'], 0.42);
+  fill(TILE.pCoral, '#f2705c'); speckle(TILE.pCoral, ['#ff8672', '#d95a48', '#ffa08e'], 0.42);
+  fill(TILE.pMint, '#7fd6c2'); speckle(TILE.pMint, ['#96e2d1', '#66c4b0', '#b0ece0'], 0.42);
 }
 
 /* =========================================================================
@@ -1582,7 +1688,9 @@ function pathXAt(z) {
   return 27;
 }
 
-function generateWorld(seed) {
+function generateWorld(seed, tpl) {
+  if (tpl === 'cozy') return generateCozyWorld(seed);
+  TEMPLATE_PROP_META = {};
   world.fill(0);
   seed = seed || 20260101;
   var oldMap = buildOldMap(seed);
@@ -1770,6 +1878,225 @@ function generateWorld(seed) {
   plantTrees(rnd);
   scatterFlowers(rnd);
   return map;
+}
+
+/* =========================================================================
+   v2.4 새 월드 지도 템플릿 — 🏠 아늑한 집 (실내 인테리어 + 반려동물)
+   · 넉넉한 잔디 마당 윗면 y=4(서 있는 높이 5) · 가장자리 모래 해변 · 동쪽 작은 연못
+   · 넓고 탁 트인 나무 오두막(벽 4칸 높이 · 큰 출입구 5×3 · 큰 창문 6곳 · 기와 지붕 · 굴뚝)
+   · 실내: 새 침대 · 협탁 · 책장 · 책장 블록 · 보물상자 · 식탁+의자 4개 · 벤치 2개 · 화분 · 호박등불
+           양탄자/양털 바닥 · 은은한 천장 랜턴
+   · 마당: 현관 베란다 · 조약돌 오솔길 · 모닥불+벤치 · 가로등 · 화분 · 울타리 · 꽃길 · 벚꽃/참나무
+   ※ 템플릿 소품 회전은 TEMPLATE_PROP_META 에 기록 → app.js applyTemplatePropMeta() 가 propState 로 옮긴다
+   ========================================================================= */
+var COZY = {
+  gtop: 4,                                   /* 잔디 윗면 블록 y (서 있는 높이 5) */
+  x0: 19, x1: 33, z0: 14, z1: 28,            /* 집 외벽 범위 (가로 15 × 세로 15, 실내 13×13) */
+  fy: 4,                                     /* 마루 블록 높이 */
+  wy0: 5, wy1: 8,                            /* 벽 높이 4칸 */
+  doorX0: 24, doorX1: 28,                    /* 활짝 트인 출입구 (5칸) */
+  pond: { x: 43.5, z: 36.5, r: 4.2 },
+  spawn: { x: 26.5, z: 39.5, yaw: 0.0, pitch: 0.07 }
+};
+var TEMPLATE_PROP_META = {};
+function cozyProp(x, y, z, id, rot) {
+  setBlock(x, y, z, id);
+  if (rot) TEMPLATE_PROP_META[propKey(x, y, z)] = { rot: rot & 3 };
+}
+function generateCozyWorld(seed) {
+  world.fill(0);
+  TEMPLATE_PROP_META = {};
+  var rnd = mulberry32(((seed || 20260101) ^ 0x2c0a7) | 0);
+  var x, y, z, i;
+  var G = COZY.gtop;
+
+  /* ── 1) 넓은 잔디 마당 (윗면 y=4) · 가장자리 2칸은 낮은 모래 해변 ── */
+  for (z = 0; z < WORLD_D; z++) {
+    for (x = 0; x < WORLD_W; x++) {
+      var edge = Math.min(x, z, WORLD_W - 1 - x, WORLD_D - 1 - z);
+      var top = edge < 2 ? 3 : G;
+      for (y = 0; y <= top; y++) {
+        var t;
+        if (y === top) t = edge < 2 ? SAND : GRASS;
+        else if (y >= top - 2) t = edge < 2 ? SAND : DIRT;
+        else t = STONE;
+        setBlock(x, y, z, t);
+      }
+    }
+  }
+
+  /* ── 2) 동쪽 마당의 작은 연못 + 모래 둘레 ── */
+  var PC = COZY.pond;
+  for (z = 0; z < WORLD_D; z++) {
+    for (x = 0; x < WORLD_W; x++) {
+      var pd = Math.hypot(x + 0.5 - PC.x, z + 0.5 - PC.z);
+      if (pd < PC.r) {
+        setBlock(x, G, z, WATER); setBlock(x, G - 1, z, WATER); setBlock(x, G - 2, z, SAND);
+      } else if (pd < PC.r + 1.3) {
+        setBlock(x, G, z, SAND);
+      }
+    }
+  }
+
+  /* ── 3) 집: 마루(판자) + 벽 4칸 + 큰 창문 + 활짝 트인 출입구 ── */
+  var x0 = COZY.x0, x1 = COZY.x1, z0 = COZY.z0, z1 = COZY.z1, fy = COZY.fy;
+  for (z = z0; z <= z1; z++) for (x = x0; x <= x1; x++) setBlock(x, fy, z, PLANKS);
+  /* 현관 베란다(판자) */
+  for (z = z1 + 1; z <= z1 + 2; z++) for (x = COZY.doorX0 - 1; x <= COZY.doorX1 + 1; x++) setBlock(x, fy, z, PLANKS);
+  for (y = COZY.wy0; y <= COZY.wy1; y++) {
+    for (z = z0; z <= z1; z++) {
+      for (x = x0; x <= x1; x++) {
+        var isSide = (x === x0 || x === x1), isEnd = (z === z0 || z === z1);
+        if (!isSide && !isEnd) continue;
+        var corner = isSide && isEnd;
+        setBlock(x, y, z, corner ? WOOD : PLANKS);
+      }
+    }
+  }
+  /* 출입구: 앞면(z1) 가운데 5칸 × 3칸 높이로 활짝 열어 둔다 */
+  for (x = COZY.doorX0; x <= COZY.doorX1; x++) {
+    setBlock(x, COZY.wy0, z1, AIR); setBlock(x, COZY.wy0 + 1, z1, AIR); setBlock(x, COZY.wy0 + 2, z1, AIR);
+  }
+  /* 큰 창문: 앞면 2곳 · 옆면 4곳 · 뒷면 3곳 (2칸 높이 유리) */
+  function cozyWindow(wx, wz, w) {
+    for (var k = 0; k < w; k++) {
+      var bx = wx + k;
+      if (!inWorld(bx, COZY.wy0 + 1, wz)) continue;
+      setBlock(bx, COZY.wy0 + 1, wz, GLASS);
+      setBlock(bx, COZY.wy0 + 2, wz, GLASS);
+    }
+  }
+  /* 앞면(z1): 문 양옆 큰 창 */
+  cozyWindow(x0 + 1, z1, 3); cozyWindow(x1 - 3, z1, 3);
+  /* 뒷면(z0) */
+  cozyWindow(x0 + 1, z0, 3); cozyWindow(x0 + 6, z0, 3); cozyWindow(x1 - 3, z0, 3);
+  /* 왼쪽·오른쪽 벽 */
+  function cozySideWindow(wwx, wz) {
+    setBlock(wwx, COZY.wy0 + 1, wz, GLASS); setBlock(wwx, COZY.wy0 + 1, wz + 1, GLASS); setBlock(wwx, COZY.wy0 + 1, wz + 2, GLASS);
+    setBlock(wwx, COZY.wy0 + 2, wz, GLASS); setBlock(wwx, COZY.wy0 + 2, wz + 1, GLASS); setBlock(wwx, COZY.wy0 + 2, wz + 2, GLASS);
+  }
+  cozySideWindow(x0, z0 + 3); cozySideWindow(x0, z0 + 9);
+  cozySideWindow(x1, z0 + 3); cozySideWindow(x1, z0 + 9);
+  /* 창문 아래 덧창살(짙은 판자 창대) — 앞면 창 아래 벽을 살짝 도드라지게 */
+  setBlock(x0 + 1, COZY.wy0, z1, PLANKS); setBlock(x0 + 2, COZY.wy0, z1, PLANKS); setBlock(x0 + 3, COZY.wy0, z1, PLANKS);
+  setBlock(x1 - 3, COZY.wy0, z1, PLANKS); setBlock(x1 - 2, COZY.wy0, z1, PLANKS); setBlock(x1 - 1, COZY.wy0, z1, PLANKS);
+
+  /* ── 4) 기와 지붕(사각 힙 지붕) + 굴뚝 ── */
+  var roofLayers = [[18, 34, 13, 29], [19, 33, 14, 28], [21, 31, 16, 26], [23, 29, 18, 24], [25, 27, 20, 22], [26, 26, 21, 21]];
+  for (i = 0; i < roofLayers.length; i++) {
+    var RL = roofLayers[i], ry = 9 + i;
+    for (z = RL[2]; z <= RL[3]; z++) {
+      for (x = RL[0]; x <= RL[1]; x++) {
+        var isEdge = (x === RL[0] || x === RL[1] || z === RL[2] || z === RL[3]);
+        var rt = (i >= 4) ? DARKPLANKS : (isEdge ? TERRACOTTA : TERRACOTTA);
+        setBlock(x, ry, z, rt);
+      }
+    }
+  }
+  /* 지붕 밴드 장식: 처마 끝 한 줄은 벽돌빛 테두리 */
+  for (z = 13; z <= 29; z++) { setBlock(18, 9, z, DARKPLANKS); setBlock(34, 9, z, DARKPLANKS); }
+  for (x = 18; x <= 34; x++) { setBlock(x, 9, 13, DARKPLANKS); setBlock(x, 9, 29, DARKPLANKS); }
+  /* 굴뚝 (지붕 위로 솟은 벽돌 굴뚝) */
+  for (y = 10; y <= 15; y++) setBlock(30, y, 17, BRICK);
+  setBlock(30, 16, 17, STONE);
+  setBlock(29, 15, 17, BRICK); setBlock(31, 15, 17, BRICK);
+
+  /* ── 5) 실내 바닥: 따뜻한 양털·카펫 (마루 y=4 를 덮어 쓴다) ── */
+  function cozyRug(rx0, rx1, rz0, rz1, id) {
+    for (var rz = rz0; rz <= rz1; rz++) for (var rx = rx0; rx <= rx1; rx++) setBlock(rx, fy, rz, id);
+  }
+  cozyRug(20, 23, 16, 19, WOOL_PINK);        /* 침실 양털 카펫 */
+  cozyRug(24, 31, 22, 26, WOOL);             /* 거실 카펫(하양) */
+  cozyRug(26, 29, 23, 25, WOOL_PINK);        /* 거실 카펫 가운데 분홍 */
+  cozyRug(26, 28, 19, 21, WOOL_YELLOW);      /* 식탁 아래 노랑 카펫 */
+
+  /* ── 6) 실내 가구 (y=5 칸) ── */
+  cozyProp(21, 5, 15, PROP_BED, 0);          /* 새 침대 (머리맡 북쪽 벽) */
+  cozyProp(22, 5, 15, PROP_TABLE, 0);        /* 협탁 */
+  cozyProp(25, 5, 15, PROP_SHELF, 2);        /* 책장 ×2 (책이 방 쪽으로) */
+  cozyProp(26, 5, 15, PROP_SHELF, 2);
+  setBlock(28, 5, 15, BOOKSHELF); setBlock(28, 6, 15, BOOKSHELF);   /* 책장 블록 2단 */
+  setBlock(29, 5, 15, BOOKSHELF); setBlock(29, 6, 15, BOOKSHELF);
+  cozyProp(31, 5, 15, PROP_CHEST, 2);        /* 보물상자 (뚜껑이 방 쪽으로) */
+  cozyProp(32, 5, 15, PROP_POT, 0);          /* 화분 */
+  setBlock(20, 5, 27, PUMPKIN);              /* 입구 왼쪽 호박 등불 */
+  setBlock(32, 5, 20, PUMPKIN);              /* 동쪽 벽 호박 등불 */
+  cozyProp(20, 5, 19, PROP_POT, 0);
+  cozyProp(32, 5, 26, PROP_POT, 0);
+  /* 식탁 + 의자 4개 (각자 식탁을 바라본다) */
+  cozyProp(27, 5, 21, PROP_TABLE, 0);
+  cozyProp(26, 5, 21, PROP_CHAIR, 1);
+  cozyProp(28, 5, 21, PROP_CHAIR, 3);
+  cozyProp(27, 5, 20, PROP_CHAIR, 2);
+  cozyProp(27, 5, 22, PROP_CHAIR, 0);
+  /* 거실 벤치 2개 */
+  cozyProp(31, 5, 24, PROP_BENCH, 3);
+  cozyProp(24, 5, 25, PROP_BENCH, 1);
+  /* 입구 옆 화분 2개 */
+  cozyProp(23, 5, 27, PROP_POT, 0);
+  cozyProp(29, 5, 27, PROP_POT, 0);
+  /* 천장에 매단 은은한 랜턴 2개 */
+  setBlock(24, 8, 19, LANTERN); setBlock(29, 8, 24, LANTERN);
+
+  /* ── 7) 오솔길 (조약돌) — 현관에서 남쪽 마당·연못으로 ── */
+  function cozyPath(px0, px1, pz0, pz1) {
+    for (var pz = pz0; pz <= pz1; pz++) for (var px = px0; px <= px1; px++) {
+      if (!inWorld(px, G, pz)) continue;
+      if (getBlock(px, G, pz) === GRASS) setBlock(px, G, pz, ((px + pz) % 5 === 0) ? COBBLE : (((px * 3 + pz) % 4 === 0) ? DIRT : COBBLE));
+    }
+  }
+  cozyPath(25, 27, z1 + 3, 44);              /* 현관 앞 → 남쪽 정원 */
+  cozyPath(28, 37, 36, 37);                  /* 연못으로 가는 길 */
+  for (z = z1 + 3; z <= 43; z++) {           /* 길 양옆 꽃길 */
+    for (i = 0; i < 2; i++) {
+      var fx = i === 0 ? 24 : 28;
+      if (getBlock(fx, G, z) === GRASS && getBlock(fx, G + 1, z) === AIR && rnd() < 0.62) setBlock(fx, G + 1, z, FLOWER);
+    }
+  }
+
+  /* ── 8) 앞마당: 모닥불+벤치 · 가로등 · 화분 · 울타리 ── */
+  cozyProp(28, G + 1, 34, PROP_CAMPFIRE, 0);
+  cozyProp(26, G + 1, 34, PROP_BENCH, 1);
+  cozyProp(30, G + 1, 34, PROP_BENCH, 3);
+  cozyProp(21, G + 1, 31, PROP_LAMP, 0);
+  cozyProp(31, G + 1, 31, PROP_LAMP, 0);
+  cozyProp(38, G + 1, 36, PROP_LAMP, 0);
+  cozyProp(23, G + 1, 29, PROP_POT, 0);
+  cozyProp(29, G + 1, 29, PROP_POT, 0);
+  cozyProp(19, G + 1, 29, PROP_POT, 0);
+  cozyProp(33, G + 1, 29, PROP_POT, 0);
+  for (x = 17; x <= 23; x++) cozyProp(x, G + 1, 47, PROP_FENCE, 0);
+  for (x = 29; x <= 35; x++) cozyProp(x, G + 1, 47, PROP_FENCE, 0);
+
+  /* ── 9) 마당 나무(벚꽃·참나무)와 들꽃 ── */
+  var cozyTrees = [[7, 10, 'oak'], [6, 26, 'oak'], [8, 42, 'oak'], [15, 50, 'oak'], [26, 51, 'oak'], [38, 50, 'oak'], [48, 45, 'oak'],
+    [51, 33, 'oak'], [50, 20, 'oak'], [46, 9, 'oak'], [34, 5, 'oak'], [20, 4, 'oak'], [11, 16, 'oak'], [10, 34, 'oak'],
+    [38, 9, 'sakura'], [43, 48, 'sakura'], [10, 20, 'sakura'], [14, 30, 'oak'], [35, 49, 'sakura'], [47, 14, 'oak']];
+  for (i = 0; i < cozyTrees.length; i++) {
+    var tx = cozyTrees[i][0], tz = cozyTrees[i][1];
+    if (tx >= x0 - 4 && tx <= x1 + 4 && tz >= z0 - 4 && tz <= z1 + 6) continue;
+    if (Math.abs(tx - 26) <= 3 && tz >= 29) continue;              /* 오솔길 자리 */
+    if (Math.hypot(tx + 0.5 - PC.x, tz + 0.5 - PC.z) < PC.r + 3) continue;
+    if (Math.abs(tz - 36) <= 2 && tx <= 38 && tx >= 24) continue;  /* 연못 길 자리 */
+    if (tz === 34 && tx >= 24 && tx <= 32) continue;               /* 모닥불 자리 */
+    if (tz === 47 && ((tx >= 17 && tx <= 23) || (tx >= 29 && tx <= 35))) continue;
+    plantOneTree(tx, tz, cozyTrees[i][2]);
+  }
+  /* 들꽃 산포 (집·길·연못·마당 시설 자리는 피해서) */
+  var placed = 0;
+  for (var tries = 0; tries < 3200 && placed < 85; tries++) {
+    var fxp = 3 + ((rnd() * (WORLD_W - 6)) | 0), fzp = 3 + ((rnd() * (WORLD_D - 6)) | 0);
+    if (fxp >= x0 - 2 && fxp <= x1 + 2 && fzp >= z0 - 2 && fzp <= z1 + 3) continue;
+    if (Math.abs(fxp - 26) <= 1 && fzp >= z1 && fzp <= 45) continue;
+    if (fzp >= 35 && fzp <= 38 && fxp >= 24 && fxp <= 39) continue;
+    if (Math.hypot(fxp + 0.5 - PC.x, fzp + 0.5 - PC.z) < PC.r + 1.8) continue;
+    if (fzp === 34 && fxp >= 24 && fxp <= 32) continue;
+    if (Math.hypot(fxp + 0.5 - COZY.spawn.x, fzp + 0.5 - COZY.spawn.z) < 2.2) continue;
+    if (getBlock(fxp, G, fzp) !== GRASS || getBlock(fxp, G + 1, fzp) !== AIR) continue;
+    setBlock(fxp, G + 1, fzp, FLOWER);
+    placed++;
+  }
+  return null;
 }
 
 function buildHut(rnd) {
@@ -2886,6 +3213,11 @@ function voiceSfx(t, kind) {
     /* 삐약! */
     sfxTone(t, 'sine', 1500, 1950, 0.07, 0.14);
     sfxTone(t, 'sine', 1650, 2100, 0.07, 0.12, 0.1);
+  } else if (kind === 'cat') {
+    /* v2.4 고양이 "야옹~" — 부드럽게 올라갔다 내려오는 사인 파형 */
+    sfxTone(t, 'sine', 620, 880, 0.12, 0.13);
+    sfxTone(t, 'triangle', 880, 560, 0.26, 0.11, 0.1);
+    sfxTone(t, 'sine', 700, 520, 0.18, 0.05, 0.2);
   } else if (kind === 'butterfly') {
     sfxNoise(t, 0.1, 0.07, 'highpass', 2800, 0.8, 0, 0.02);
     sfxTone(t, 'sine', 1200, 1500, 0.09, 0.05);
@@ -3038,7 +3370,7 @@ var F2 = {
   cx: null, cy: null, cz: null, avgShade: null, avgLr: null, avgLg: null, avgLb: null
 };
 /* 정적 월드 면 뒤에 엔티티·드롭아이템 같은 동적 면을 붙여 넣는 여유 슬롯 */
-var R2_DYN_CAP = 2600;
+var R2_DYN_CAP = 9000;   /* v2.4: 부위가 풍부해진 동물·소품을 넉넉히 담도록 2600 → 9000 면 */
 var LANTERNS2D = [];
 var mesh2dVersion = 0;
 var lastClouds2D = 0;
@@ -4370,6 +4702,11 @@ var ENT_DEFS = {
     label: '병아리', group: 'animal', speed: 0.85, h: 0.42, r: 0.24,
     lines: ['삐약!', '♪']
   },
+  /* v2.4 신규 동물: 고양이 — 3가지 털색 변형(치즈 태비 / 흰냥이 / 삼색이), 생선을 가장 좋아한다 */
+  cat: {
+    label: '고양이', group: 'animal', speed: 1.25, h: 0.64, r: 0.34,
+    lines: ['야옹~', '야옹! ♡', '그르릉~']
+  },
   butterfly: {
     label: '나비', group: 'flyer', speed: 1.5, h: 0.4, r: 0.3,
     lines: ['♪', '♡']
@@ -4379,10 +4716,29 @@ var ENT_DEFS = {
     lines: ['♡', '♪']
   }
 };
-var ENTITY_SLOTS = ['farmer', 'gardener', 'traveler', 'sheep', 'dog', 'pig', 'chick', 'butterfly', 'fish', 'remove', 'feed'];
+var ENTITY_SLOTS = ['farmer', 'gardener', 'traveler', 'sheep', 'dog', 'pig', 'chick', 'butterfly', 'fish', 'remove', 'feed', 'cat'];
 /* v2.2 동물 교감: 먹이 주기·쓰다듬기 */
-var CARE_FOLLOW_MS = 15000, CARE_MAX_AFFECTION = 3;
-var CARE_ANIMALS = { sheep: 1, dog: 1, pig: 1, chick: 1 };
+var CARE_FOLLOW_MS = 15000, CARE_FAV_FOLLOW_MS = 30000, CARE_MAX_AFFECTION = 3;
+var CARE_ANIMALS = { sheep: 1, dog: 1, pig: 1, chick: 1, cat: 1 };
+/* v2.4 먹이 5종 — likes(끌리는 동물) · favOf(최애 동물 = 큰 반짝이 + 하트 2배 + 30초 따라오기 + 친밀도 +2) */
+var FOOD_DEFS = {
+  apple:  { key: 'apple', name: '사과', label: '🍎 사과', likes: ['sheep', 'dog', 'pig', 'chick', 'cat'], favOf: ['pig'] },
+  fish:   { key: 'fish', name: '생선', label: '🐟 생선', likes: ['cat'], favOf: ['cat'] },
+  carrot: { key: 'carrot', name: '당근', label: '🥕 당근', likes: ['sheep', 'pig'], favOf: ['sheep'] },
+  bone:   { key: 'bone', name: '뼈다귀', label: '🦴 뼈다귀', likes: ['dog'], favOf: ['dog'] },
+  seed:   { key: 'seed', name: '씨앗', label: '🌾 씨앗', likes: ['chick'], favOf: ['chick'] }
+};
+var FOOD_KEYS = ['apple', 'fish', 'carrot', 'bone', 'seed'];
+/* 낚시대 유인 반경(블록) — 호감 10 · 최애 14 */
+var LURE_RADIUS_LIKE = 10, LURE_RADIUS_FAV = 14;
+function isAnimalFavorite(kind, foodKey) {
+  var F = FOOD_DEFS[foodKey];
+  return !!(F && F.favOf.indexOf(kind) >= 0);
+}
+function animalFavoriteFood(kind) {
+  for (var i = 0; i < FOOD_KEYS.length; i++) if (FOOD_DEFS[FOOD_KEYS[i]].favOf.indexOf(kind) >= 0) return FOOD_KEYS[i];
+  return null;
+}
 
 var ENT_ANCHORS = {
   farmer: [[25, 31], [27, 34], [25, 37], [29, 38], [23, 36], [28, 41]],
@@ -4392,6 +4748,7 @@ var ENT_ANCHORS = {
   dog: [[27, 27], [25, 29], [30, 27], [27, 33], [31, 34], [23, 31]],
   pig: [[24, 33], [30, 31], [22, 30], [29, 28], [21, 39], [18, 41]],
   chick: [[26, 28], [25, 27], [28, 33], [30, 35], [24, 31], [27, 30]],
+  cat: [[23, 18], [29, 23], [26, 25], [24, 32], [30, 34], [27, 38], [33, 38], [22, 38]],
   butterfly: [[28, 13], [25, 17], [31, 15], [27, 20], [30, 10], [24, 20]],
   fish: [[27.9, 31.4], [44.5, 29.5], [46.5, 32.5]]
 };
@@ -4409,6 +4766,22 @@ function groundAt(x, z) {
   var bx = Math.floor(x), bz = Math.floor(z);
   if (bx < 0 || bz < 0 || bx >= WORLD_W || bz >= WORLD_D) return null;
   for (var y = WORLD_H - 1; y >= 0; y--) {
+    var b = getBlock(bx, y, bz);
+    if (b === AIR || b === FLOWER || isProp(b)) continue;
+    if (b === WATER) return null;
+    return y + 1;
+  }
+  return null;
+}
+/* v2.4: 기준 높이 refY 에서 아래으로 내려가며 발밑 바닥을 찾는다 — 지붕·천정이 있는 '아늑한 집' 실내에서도
+   그 아래 마루 높이를 정확히 돌려준다. 물을 만나면 null(물 회피). 기존 groundAt(맨 위부터 탐색)의
+   단층 월드 동작과 완전히 같고, 다층 구조에서만 다르다. */
+function groundAtNear(x, z, refY) {
+  var bx = Math.floor(x), bz = Math.floor(z);
+  if (bx < 0 || bz < 0 || bx >= WORLD_W || bz >= WORLD_D) return null;
+  var top = Math.floor((refY === undefined ? WORLD_H : refY) + 0.05);
+  if (top > WORLD_H - 1) top = WORLD_H - 1;
+  for (var y = top; y >= 0; y--) {
     var b = getBlock(bx, y, bz);
     if (b === AIR || b === FLOWER || isProp(b)) continue;
     if (b === WATER) return null;
@@ -4440,7 +4813,9 @@ function findWaterNear(x, z, maxR) {
         if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
         var px = x + dx, pz = z + dz;
         if (px < 1.5 || pz < 1.5 || px > WORLD_W - 1.5 || pz > WORLD_D - 1.5) continue;
-        if (getBlock(px, WATER_LEVEL, pz) === WATER && getBlock(px, WATER_LEVEL - 1, pz) === WATER) return { x: px + 0.5, z: pz + 0.5 };
+        /* v2.4: 좌표가 실수여도 안전하게 칸 단위로 물을 검사 (예전엔 소수 좌표에서 항상 빗나가 폴백으로만 물고기가 생깅다) */
+        var bx = Math.floor(px), bz = Math.floor(pz);
+        if (getBlock(bx, WATER_LEVEL, bz) === WATER && getBlock(bx, WATER_LEVEL - 1, bz) === WATER) return { x: bx + 0.5, z: bz + 0.5 };
       }
     }
     r++;
@@ -4455,7 +4830,13 @@ function entLerpAngle(a, b, t) {
 }
 
 /* ---------------- 스폰 / 기본 배치 ---------------- */
-function spawnEntity(kind, x, y, z, silent) {
+var catVariantNext = 0;   /* 고양이 털색 변형을 차례대로 돌려가며 낸다 (치즈 태비 → 흰냥이 → 삼색이) */
+function nextCatVariant() {
+  var v = catVariantNext % 3;
+  catVariantNext = (v + 1) % 3;
+  return v;
+}
+function spawnEntity(kind, x, y, z, silent, variant) {
   var D = ENT_DEFS[kind];
   if (!D || entities.length >= ENT_MAX) return null;
   var e = {
@@ -4467,7 +4848,10 @@ function spawnEntity(kind, x, y, z, silent) {
     bubble: null, follow: false, blockT: 0, detour: Math.random() < 0.5 ? 1 : -1,
     dirSign: Math.random() < 0.5 ? 1 : -1, angle: Math.random() * 6.28, rad: 1.0 + Math.random() * 0.5,
     cx: x, cz: z, waterY: WATER_LEVEL + 0.6,
-    affection: 0, followUntil: 0, happyBounces: 0
+    affection: 0, followUntil: 0, happyBounces: 0,
+    /* v2.4: 고양이 털색 변형(0 치즈 태비 · 1 흰냥이 · 2 삼색이) · 눈 깜박임 · 앉아 쉬기 · 낚시대 유인 단계 */
+    variant: (kind === 'cat') ? (variant !== undefined ? (variant | 0) % 3 : nextCatVariant()) : 0,
+    blinkT: 1.2 + Math.random() * 3.2, sitAmt: 0, lure: 0, lureHeartT: 0.4 + Math.random() * 0.8
   };
   if (D.group === 'swimmer') {
     e.cx = x; e.cz = z;
@@ -4477,7 +4861,7 @@ function spawnEntity(kind, x, y, z, silent) {
     e.modeT = 2 + Math.random() * 4;
     entPickTarget(e);
   } else {
-    var gh = groundAt(x, z);
+    var gh = groundAtNear(x, z, (y > 0 && y < WORLD_H ? y : undefined));
     if (gh !== null) { e.gy = gh; e.y = gh; }
     /* v2.3: 소환 자리가 블록·소품 속이면 가까운 빈 칸으로 */
     if (gh !== null && entBlockedAt(e.x, e.y, e.z, D.r, D.h)) {
@@ -4492,6 +4876,7 @@ function spawnEntity(kind, x, y, z, silent) {
   return e;
 }
 function spawnDefaultEntities() {
+  if (typeof getSlotTemplate === 'function' && getSlotTemplate(worlds.active) === 'cozy') { spawnCozyEntities(); return; }
   var defs = [
     ['farmer', 26.5, 33.5], ['gardener', 28.5, 19.5], ['traveler', 35.5, 32.5],
     ['sheep', 22.5, 42.5], ['sheep', 31.5, 43.5], ['sheep', 26.5, 45.5],
@@ -4518,6 +4903,34 @@ function spawnDefaultEntities() {
   entDirty = true;
   entStamp++;
 }
+/* v2.4 아늑한 집 템플릿 기본 반려동물 — 집 안 고양이·강아지 + 앞마당 고양이·강아지·양·병아리 + 나비·연못 물고기 */
+function spawnCozyEntities() {
+  entities.length = 0;
+  var defs = [
+    ['cat', 24.5, 17.5, 0], ['cat', 31.5, 32.5, 1], ['cat', 22.5, 31.5, 2],   /* 치즈 태비 · 흰냥이 · 삼색이 */
+    ['dog', 28.5, 24.5], ['dog', 24.5, 36.5],
+    ['sheep', 35.5, 40.5], ['sheep', 36.5, 44.5],
+    ['chick', 22.5, 36.5], ['chick', 23.5, 38.5],
+    ['butterfly', 25.0, 32.0], ['butterfly', 33.0, 35.0],
+    ['fish', 0, 0], ['fish', 0, 0]
+  ];
+  for (var i = 0; i < defs.length; i++) {
+    var k = defs[i][0], D = ENT_DEFS[k];
+    if (D.group === 'swimmer') {
+      var fw = findWaterNear(COZY.pond.x, COZY.pond.z, 5);
+      if (fw) spawnEntity(k, fw.x, WATER_LEVEL + 0.6, fw.z, true);
+    } else if (D.group === 'flyer') {
+      var fg = findGroundNear(defs[i][1], defs[i][2], 4) || { x: defs[i][1], z: defs[i][2], y: 8 };
+      spawnEntity(k, fg.x, fg.y + 1.6, fg.z, true);
+    } else {
+      var ghC = groundAtNear(defs[i][1], defs[i][2], 6);
+      var g = ghC !== null ? { x: defs[i][1], z: defs[i][2], y: ghC } : (findGroundNear(defs[i][1], defs[i][2], 3) || { x: defs[i][1], z: defs[i][2], y: 5 });
+      spawnEntity(k, g.x, g.y, g.z, true, k === 'cat' ? defs[i][3] : undefined);
+    }
+  }
+  entDirty = true;
+  entStamp++;
+}
 function loadEntities() {
   entities.length = 0;
   var raw = safeGet(slotKey('entities'));
@@ -4537,14 +4950,14 @@ function loadEntities() {
             if (!fw) continue;
             sx = fw.x; sz = fw.z; sy = WATER_LEVEL + 0.6;
           } else if (D.group === 'flyer') {
-            var ghf = groundAt(sx, sz); if (ghf === null) ghf = surfaceY(sx, sz);
+            var ghf = groundAtNear(sx, sz, sy + 0.5); if (ghf === null) ghf = surfaceY(sx, sz);
             sy = ghf + 1.6;
           } else {
-            var gh = groundAt(sx, sz);
+            var gh = groundAtNear(sx, sz, sy + 0.5);
             if (gh === null) { var fg = findGroundNear(sx, sz, 5); if (!fg) continue; sx = fg.x; sz = fg.z; sy = fg.y; }
             else sy = gh;
           }
-          var e = spawnEntity(it.k, sx, sy, sz, true);
+          var e = spawnEntity(it.k, sx, sy, sz, true, isFinite(it.v) ? (it.v | 0) : undefined);
           if (e) {
             e.y = sy;
             if (isFinite(it.affection)) e.affection = clamp(it.affection | 0, 0, CARE_MAX_AFFECTION);
@@ -4563,6 +4976,7 @@ function collectEntitiesSave() {
     var e = entities[i];
     var o = { k: e.k, x: Math.round(e.x * 100) / 100, y: Math.round(e.y * 100) / 100, z: Math.round(e.z * 100) / 100 };
     if (e.affection > 0) o.affection = e.affection | 0;
+    if (e.k === 'cat') o.v = (e.variant | 0) % 3;
     arr.push(o);
   }
   return arr;
@@ -4584,7 +4998,7 @@ function entPickTarget(e) {
     if (ox < 3 || oz < 3 || ox > WORLD_W - 3 || oz > WORLD_D - 3) continue;
     if (Math.hypot(ox - e.x, oz - e.z) < 1.5) continue;
     if (D.group === 'flyer') { e.tx = ox; e.tz = oz; return; }
-    var gh = groundAt(ox, oz);
+    var gh = groundAtNear(ox, oz, e.gy);
     if (gh === null) continue;
     if (Math.abs(gh - e.gy) > 5) continue;
     if (entBlockedAt(ox, gh, oz, D.r, D.h)) continue;   /* v2.3: 벽·소품 속을 목적지로 삼지 않는다 */
@@ -4628,7 +5042,7 @@ function entTryMove(e, nx, nz, D) {
   var mdx = nx - e.x, mdz = nz - e.z, ml = Math.hypot(mdx, mdz) || 1;
   var ux = mdx / ml, uz = mdz / ml;
   if (nx < 2.5 || nz < 2.5 || nx > WORLD_W - 2.5 || nz > WORLD_D - 2.5) return null;
-  var gh = groundAt(nx, nz);
+  var gh = groundAtNear(nx, nz, e.gy);
   if (gh === null) return null;                 // 물 회피
   var dy = gh - e.gy;
   if (dy > 1.05 || dy < -1.05) return null;     // 1칸 초과 단차·벽 회피
@@ -4641,7 +5055,7 @@ function entTryMove(e, nx, nz, D) {
   /* v2.3: 몸이 닿은 것이 소품이 아니고, 진행 방향 바로 앞 칸이 딱 1칸 높은 단단한 블록이며
      올라간 자리 위 2칸이 비어 있을 때에만 살짝 올라간다 (소품·2칸 이상 벽은 절대 통과 불가) */
   if (entBlockedPropAt(nx, gh, nz, D.r, D.h)) return null;
-  var ah = groundAt(Math.floor(nx + ux * (D.r + 0.06)) + 0.5, Math.floor(nz + uz * (D.r + 0.06)) + 0.5);
+  var ah = groundAtNear(Math.floor(nx + ux * (D.r + 0.06)) + 0.5, Math.floor(nz + uz * (D.r + 0.06)) + 0.5, e.gy);
   if (ah === null) return null;
   if (ah - gh <= 0.05 || ah - gh > 1.05) return null;
   if (ah - e.gy > 1.05) return null;
@@ -4675,6 +5089,55 @@ function entFacePlayer(e, dt, rate) {
   var ang = Math.atan2(player.x - e.x, player.z - e.z);
   e.yaw = entLerpAngle(e.yaw, ang, Math.min(1, dt * rate));
 }
+/* =========================================================================
+   v2.4 먹이 낚시대 유인
+   · state.lureOn 이고 6 먹이 탭의 낚시대(rod)를 들고 있으면,
+     　끌리는 동물(호감 반드: 반경 10 · 최애: 반경 14)이 고개를 돌려 총총총 따라온다.
+   · 최애 먹이는 더 멀리서도 더 빠르게(속도 ×1.45) 따라오고 하트를 자주 퐁퐁 터뜨린다.
+   · 기존 충돌(entStep)을 그대로 쓴다 → 블록·소품을 뚫지 않고 슬쩍 비켜 간다.
+   ========================================================================= */
+function lureAttractLevel(e) {
+  if (typeof state === 'undefined' || !state || !state.lureOn) return 0;
+  if (typeof title !== 'undefined' && title.state !== 'play') return 0;
+  if (state.page !== HOTBAR_FOOD_PAGE || state.sel !== HOTBAR_ROD_SLOT) return 0;
+  if (!e || !e.def || e.def.group !== 'animal') return 0;
+  var F = FOOD_DEFS[state.lureBait];
+  if (!F) return 0;
+  if (F.favOf.indexOf(e.k) >= 0) return 2;
+  if (F.likes.indexOf(e.k) >= 0) return 1;
+  return 0;
+}
+function entLureTick(e, dt, tSec, now, pd, lv) {
+  var D = e.def;
+  var fav = lv === 2;
+  var stopD = fav ? 1.9 : 2.2;          /* 플레이어 앞 1.8~2.5블록 거리를 예쁘게 유지 */
+  var dx = player.x - e.x, dz = player.z - e.z;
+  if (pd > stopD) {
+    var ang = Math.atan2(dx, dz);
+    var sp = D.speed * (fav ? 1.45 : 1.12);
+    if (!entStep(e, ang, sp, dt)) {
+      e.blockT += dt;
+      var off = Math.sin(e.blockT * 3.4) * 1.15 * e.detour;
+      if (!entStep(e, ang + off, sp * 0.85, dt)) {
+        if (e.blockT > 1.3) { e.detour = -e.detour; e.blockT = 0; }
+        entFacePlayer(e, dt, 9);
+      }
+    } else e.blockT = 0;
+    e.phase += dt * (fav ? 8 : 5.5);
+  } else {
+    entFacePlayer(e, dt, 11);
+    e.phase += dt * (fav ? 11 : 7);
+    e.blockT = 0;
+  }
+  /* 하트 폴짝: 최애는 자주 팡팡, 호감은 가끔 */
+  e.lureHeartT = (e.lureHeartT === undefined ? 0.5 : e.lureHeartT) - dt;
+  if (e.lureHeartT <= 0) {
+    e.lureHeartT = fav ? (0.75 + Math.random() * 0.45) : (1.9 + Math.random() * 1.3);
+    if (e.hopT <= 0) e.hopT = 0.26;
+    spawnHearts(e.x, e.y + (D.h || 1) + 0.12, e.z, fav ? 3 : 1);
+  }
+  e.mode = 'idle'; e.modeT = 0.5; e.tx = undefined; e.tz = undefined;
+}
 function entSay(e, text, ms) {
   e.bubble = { text: text, until: performance.now() + (ms || 1600) };
 }
@@ -4686,6 +5149,10 @@ function entTick(dt, tSec) {
     var e = entities[i];
     var D = e.def;
     if (e.greetCd > 0) e.greetCd -= dt;
+    /* v2.4: 눈 깜박임 타이머 (blinkT < 0 인 0.13초 동안 눈을 감는다) */
+    if (e.blinkT === undefined) e.blinkT = 1.2 + Math.random() * 2.6;
+    e.blinkT -= dt;
+    if (e.blinkT < -0.13) e.blinkT = 2.0 + Math.random() * 3.4;
     if (e.hopT > 0) {
       e.hopT -= dt;
       if (e.hopT <= 0) {
@@ -4699,7 +5166,14 @@ function entTick(dt, tSec) {
     e.moving = false;
     if (D.group === 'swimmer') { entFishTick(e, dt, tSec); }
     else if (D.group === 'flyer') { entFlyTick(e, dt, tSec); }
-    else { entLandTick(e, dt, tSec, now, playing); }
+    else {
+      entLandTick(e, dt, tSec, now, playing);
+      /* v2.4: 고양이는 한가로이 앉아 쉬기를 좋아한다 (앉으면 몸을 낮추고 꼬리를 감는다) */
+      if (e.k === 'cat') {
+        var wantSit = (e.mode === 'idle' && !e.moving && e.hopT <= 0 && !e.follow && !e.lure && playing) ? 1 : 0;
+        e.sitAmt = clamp((e.sitAmt || 0) + (wantSit ? dt * 0.8 : -dt * 7), 0, 1);
+      }
+    }
   }
   if (playing && (entDirty || now - lastEntSave > 6000)) {
     lastEntSave = now;
@@ -4710,6 +5184,9 @@ function entTick(dt, tSec) {
 function entLandTick(e, dt, tSec, now, playing) {
   var D = e.def, k = e.k;
   var pd = Math.hypot(player.x - e.x, player.z - e.z);
+  /* v2.4: 먹이 낚시대 유인 단계 (0 없음 · 1 호감 반경 10 · 2 최애 반경 14) */
+  var lureLv = lureAttractLevel(e);
+  e.lure = lureLv;
   /* ── 가까이 오면 반응 ── */
   if (playing) {
     /* v2.2: 먹이/쓰다듬기로 받은 "따라오기" 15초 타이머 */
@@ -4739,6 +5216,16 @@ function entLandTick(e, dt, tSec, now, playing) {
         entSay(e, D.lines[(Math.random() * D.lines.length) | 0], 1400);
         sfx('voice', k);
       }
+    } else if (k === 'cat') {
+      /* v2.4 고양이: 가까이 오면 "야옹~" + 하트, 한가로이 있을 땐 가끔 깡총 */
+      if (pd < 2.3 && e.greetCd <= 0) {
+        e.greetCd = 6.5; e.hopT = 0.3;
+        entSay(e, (Math.random() < 0.55 ? '야옹~ ♡' : D.lines[(Math.random() * D.lines.length) | 0]), 1500);
+        sfx('voice', 'cat');
+        spawnHearts(e.x, e.y + 0.9, e.z, 2);
+      } else if (!e.follow && e.mode === 'idle' && e.hopT <= 0 && Math.random() < dt * 0.16) {
+        e.hopT = 0.24;
+      }
     }
   } else {
     e.follow = false;
@@ -4750,6 +5237,11 @@ function entLandTick(e, dt, tSec, now, playing) {
     e.phase += dt * 6;
     if (e.modeT <= 0) { e.mode = 'idle'; e.modeT = 0.8 + Math.random() * 1.4; e.idleYaw = e.yaw; }
     return;
+  }
+  /* ── v2.4 먹이 낚시대 유인: 낚시대를 들고 있으면 끌리는 동물이 고개를 돌려 총총총 따라온다 ── */
+  if (lureLv > 0 && playing) {
+    var lureR = (lureLv === 2) ? LURE_RADIUS_FAV : LURE_RADIUS_LIKE;
+    if (pd <= lureR) { entLureTick(e, dt, tSec, now, pd, lureLv); return; }
   }
   /* ── 강아지: 가까우면 꼬리 흔들며 졸졸 따라옴 ── */
   if (e.follow) {
@@ -4889,10 +5381,31 @@ function koSubj(word) {
   if (c < 0xAC00 || c > 0xD7A3) return '가';
   return ((c - 0xAC00) % 28) > 0 ? '이' : '가';
 }
-function isFeedToolSelected() {
-  return state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + ENTITY_SLOTS.indexOf('feed');
+function koJosa(word, withB, noB) {
+  var s = String(word || '');
+  if (!s) return noB;
+  var c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return noB;
+  return ((c - 0xAC00) % 28) > 0 ? withB : noB;
 }
-function careForEntity(e, byFeed) {
+/* 지금 들고 있는 먹이 키 — 6 먹이 탭의 먹이 5종 / 5 생명 탭의 🍎 먹이(=사과) / 낚시대를 들었으면 낚시대 끝 먹이 */
+function selectedFoodKey() {
+  if (typeof state === 'undefined' || !state) return null;
+  if (state.page === HOTBAR_FOOD_PAGE) {
+    var fk = FOOD_SLOTS[state.sel - HOTBAR_FOOD_BASE];
+    if (fk && fk !== 'rod') return fk;
+    if (fk === 'rod') return state.lureBait || 'apple';
+    return null;
+  }
+  if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + ENTITY_SLOTS.indexOf('feed')) return 'apple';
+  return null;
+}
+function isFeedToolSelected() {
+  return selectedFoodKey() !== null;
+}
+/* 먹이 주기(byFeed=true, foodKey: 'apple'|'fish'|'carrot'|'bone'|'seed') · 쓰다듬기(byFeed=false)
+   v2.4: 최애 먹이면 — 큰 반짝이 + 분홍 하트 2배(12개) + "최애다! 💕" + 30초 따라오기 + 친밀도 +2 */
+function careForEntity(e, byFeed, foodKey) {
   if (!e) return false;
   var L = e.def.label || '';
   if (!isCareAnimal(e.k)) {
@@ -4901,24 +5414,43 @@ function careForEntity(e, byFeed) {
     return true;
   }
   var now = performance.now();
-  e.hopT = ENT_HOP_DUR;            // 신난 폴짝 (연달아 3번)
-  e.happyBounces = 2;
-  e.greetCd = 2.8;
+  var fk = byFeed ? (foodKey || 'apple') : null;
+  var F = fk ? FOOD_DEFS[fk] : null;
+  if (byFeed && !F) { fk = 'apple'; F = FOOD_DEFS.apple; }
+  var fav = !!(byFeed && isAnimalFavorite(e.k, fk));
   e.blockT = 0;
-  if (byFeed) e.affection = Math.min(CARE_MAX_AFFECTION, (e.affection || 0) + 1);
-  e.follow = true;
-  e.followUntil = now + CARE_FOLLOW_MS;
+  e.greetCd = fav ? 3.2 : 2.8;
   e.mode = 'idle'; e.modeT = 0.5 + Math.random() * 0.4;
   e.tx = undefined; e.tz = undefined;
-  entSay(e, byFeed ? '냠냠! ♥' : '신나! ♥', 1600);
-  spawnHearts(e.x, e.y + (e.def.h || 1) + 0.15, e.z, byFeed ? 6 : 5);
-  sfx('feed', e.k, byFeed ? 1 : 0.85);
-  showToast(byFeed ? (L + '에게 먹이를 줬어요! ♥') : (L + koSubj(L) + ' 신나서 따라와요! ♥'));
+  if (fav) {
+    /* ── 최애 먹이! ── */
+    e.hopT = ENT_HOP_DUR; e.happyBounces = 3;
+    e.affection = Math.min(CARE_MAX_AFFECTION, (e.affection || 0) + 2);
+    e.follow = true;
+    e.followUntil = now + CARE_FAV_FOLLOW_MS;
+    entSay(e, '최애다! 💕', 1900);
+    spawnHearts(e.x, e.y + (e.def.h || 1) + 0.15, e.z, 12);
+    if (typeof spawnPropBurst === 'function') {
+      spawnPropBurst(e.x, e.y + (e.def.h || 1) * 0.75, e.z, ['#fff6cc', '#ffe6a8', '#ffd15c', '#ff9bc7', '#ffc4dc', '#ffffff'], 20, { star: true, spread: 1.25, size: 5, sizeVar: 6, life: 0.9 });
+    }
+    sfx('feed', e.k, 1); sfx('chime');
+    showToast(L + ' 최애다! 💕 ' + F.name + koJosa(F.name, '을', '를') + ' 제일 좋아해요!');
+  } else {
+    e.hopT = ENT_HOP_DUR;            // 신난 폴짝 (연달아 3번)
+    e.happyBounces = 2;
+    if (byFeed) e.affection = Math.min(CARE_MAX_AFFECTION, (e.affection || 0) + 1);
+    e.follow = true;
+    e.followUntil = now + CARE_FOLLOW_MS;
+    entSay(e, byFeed ? '냠냠! ♥' : '신나! ♥', 1600);
+    spawnHearts(e.x, e.y + (e.def.h || 1) + 0.15, e.z, byFeed ? 6 : 5);
+    sfx('feed', e.k, byFeed ? 1 : 0.85);
+    showToast(byFeed ? (L + '에게 먹이를 줬어요! ♥') : (L + koSubj(L) + ' 신나서 따라와요! ♥'));
+  }
   entStamp++;
-  saveEntitiesNow();               // 친밀도(affection)도 bw.entities.v1 에 저장
+  saveEntitiesNow();               // 친밀도(affection)·고양이 털색 변형도 bw.entities.v1 에 저장
   return true;
 }
-function feedEntity(e) { return careForEntity(e, true); }
+function feedEntity(e, foodKey) { return careForEntity(e, true, foodKey || 'apple'); }
 function petEntity(e) { return careForEntity(e, false); }
 function tryEntityInteract() {
   if (titleActive()) return false;
@@ -4927,7 +5459,7 @@ function tryEntityInteract() {
   if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + 9) {
     removeEntityByUser(e);
   } else if (isFeedToolSelected()) {
-    feedEntity(e);
+    feedEntity(e, selectedFoodKey());
   } else {
     petEntity(e);
   }
@@ -4975,7 +5507,7 @@ function entFindClearSpotNear(e) {
         var cx = bx + dx, cz = bz + dz;
         if (cx < 3 || cz < 3 || cx > WORLD_W - 4 || cz > WORLD_D - 4) continue;
         var px = cx + 0.5, pz = cz + 0.5;
-        var gh = groundAt(px, pz);
+        var gh = groundAtNear(px, pz, e.gy);
         if (gh === null) continue;
         if (Math.abs(gh - e.gy) > 2) continue;
         if (entBlockedAt(px, gh, pz, D.r, D.h)) continue;
@@ -5036,7 +5568,7 @@ function placeEntityFromSlot(t) {
   } else {
     var cx = tg.x + tg.nx, cz = tg.z + tg.nz;
     if (cx < 2.5 || cz < 2.5 || cx > WORLD_W - 2.5 || cz > WORLD_D - 2.5) return;
-    var gh = groundAt(cx + 0.5, cz + 0.5);
+    var gh = groundAtNear(cx + 0.5, cz + 0.5, tg.y + tg.ny);
     if (gh === null) { showToast('물 위엔 놓을 수 없어요'); sfx('pop'); return; }
     tx = cx + 0.5; tz = cz + 0.5; ty = gh + (D.group === 'flyer' ? 1.6 : 0);
   }
@@ -5097,7 +5629,7 @@ function updateDrops(dt, tSec) {
       if (getBlock(Math.floor(d.x), Math.floor(d.y), Math.floor(d.z)) === WATER) {
         d.landed = true; d.baseY = WATER_LEVEL + 0.82; d.vx = 0; d.vz = 0; continue;
       }
-      var gh = groundAt(d.x, d.z);
+      var gh = groundAtNear(d.x, d.z, d.y);
       var floorY = (gh !== null ? gh : 1) + 0.3;
       if (d.vy < 0 && d.y <= floorY) { d.y = floorY; d.landed = true; d.baseY = floorY; d.vx = 0; d.vz = 0; }
     } else {
@@ -5137,6 +5669,11 @@ function initCollectibles() {
     var kind = spots[i][0];
     var g = findGroundNear(spots[i][1], spots[i][2], 6);
     if (!g) continue;
+    if (typeof getSlotTemplate === 'function' && getSlotTemplate(worlds.active) === 'cozy') {
+      var gcy = groundAtNear(g.x + 0.5, g.z + 0.5, 6);
+      if (gcy === null) continue;
+      g.y = gcy;
+    }
     collectibles.push({
       kind: kind, x: g.x + 0.5, y: g.y + 0.62, z: g.z + 0.5,
       active: true, respawnAt: 0, phase: Math.random() * 6.28
@@ -5465,9 +6002,33 @@ function drawCollectibleSparkles(c, tSec) {
   }
   c.globalAlpha = 1;
 }
+/* v2.4: 동물 발밑의 부드러운 그림자 — #fx 오버레이에 부드러운 타원 그라데이션 (2D·WebGL 공통) */
+function drawEntityShadows(c) {
+  if (!camBasis || !camBasis.eye) return;
+  for (var i = 0; i < entities.length; i++) {
+    var e = entities[i];
+    if (e.def.group === 'swimmer' || e.def.group === 'flyer') continue;
+    var ddx = e.x - player.x, ddz = e.z - player.z;
+    if (ddx * ddx + ddz * ddz > 400) continue;
+    var s = projPoint(e.x, e.y + 0.03, e.z);
+    if (!s || s.s < 2) continue;
+    var rx = Math.max(3, Math.min(110, (e.def.r || 0.4) * s.s * 1.2));
+    var ry = rx * 0.36;
+    var g = c.createRadialGradient(s.x, s.y, rx * 0.12, s.x, s.y, rx);
+    g.addColorStop(0, 'rgba(8,12,22,0.36)');
+    g.addColorStop(0.6, 'rgba(8,12,22,0.17)');
+    g.addColorStop(1, 'rgba(8,12,22,0)');
+    c.save();
+    c.globalAlpha = 1;
+    c.fillStyle = g;
+    c.beginPath(); c.ellipse(s.x, s.y, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+}
 /* stepFx(앱)에서 매 프레임 호출 */
 function stepEntityFx(dt, tSec, c) {
   stepHearts(dt);
+  drawEntityShadows(c);
   drawPropFx(c, tSec);
   drawEntityBubbles(c);
   drawHearts(c);
@@ -5525,12 +6086,16 @@ function entPartFaces(ex, ey, ez, yaw, hop, part, cb) {
   }
 }
 
-/* ── 엔티티별 복셀 파츠 (프레임마다 재사용하는 파트 풀 — GC 부담 최소화) ── */
+/* ── 엔티티별 복셀 파츠 (프레임마다 재사용하는 파트 풀 — GC 부담 최소화) ──
+   v2.4: 동물 전면 업그레이드 — 둥근 비율 · 눈 하이라이트(반짝임)·깜박임 · 볼터치 · 분홍 코/귀
+   · 네 다리 걷기 애니메이션 · 흔들/살랑거리는 꼬리 · 고양이 3가지 털색 변형(치즈 태비/흰냥이/삼색이)
+   lod=1(먼 거리)이면 수염·하이라이트·볼터치·무늬를 빼서 면 수를 줄인다. */
 var _partPool = [];
-function entBuildParts(e, tSec, out) {
+function entBuildParts(e, tSec, out, lod) {
   out.length = 0;
   var D = e.def, k = e.k;
   var pi = 0;
+  lod = lod ? 1 : 0;
   function PB(cx, cy, cz, w, h, d, t, e2, axis, ang, px, py, pz) {
     var o = _partPool[pi];
     if (!o) { o = { rot: { axis: 'x', ang: 0, px: 0, py: 0, pz: 0 } }; _partPool[pi] = o; }
@@ -5542,6 +6107,11 @@ function entBuildParts(e, tSec, out) {
     } else o.rotOn = false;
     out.push(o);
   }
+  var walk = e.moving ? Math.sin(e.phase) : 0;
+  var blink = (e.blinkT !== undefined && e.blinkT < 0);
+  var happy = (e.follow || (e.lure | 0) > 0 || e.greetCd > 1.3 || (e.happyBounces || 0) > 0);
+  var bob = e.moving ? Math.abs(walk) * 0.018 : 0;
+
   if (D.group === 'villager') {
     var sw = e.moving ? Math.sin(e.phase) * 0.55 : 0;
     var aw = e.moving ? Math.sin(e.phase) * 0.5 : 0;
@@ -5559,49 +6129,298 @@ function entBuildParts(e, tSec, out) {
     PB(0, 1.5, 0, 0.4, 0.38, 0.4, D.skin);
     PB(0, 1.74, 0, 0.46, 0.14, 0.46, D.hat);
     PB(0, 1.69, 0.23, 0.46, 0.07, 0.16, D.hat);
+    if (!lod && !blink) {
+      PB(-0.09, 1.54, 0.205, 0.05, 0.07, 0.02, TILE.pInk);
+      PB(0.09, 1.54, 0.205, 0.05, 0.07, 0.02, TILE.pInk);
+      PB(-0.075, 1.565, 0.22, 0.022, 0.022, 0.01, TILE.pWhite);
+      PB(0.105, 1.565, 0.22, 0.022, 0.022, 0.01, TILE.pWhite);
+    } else if (blink) {
+      PB(-0.09, 1.525, 0.205, 0.055, 0.018, 0.02, TILE.pInk);
+      PB(0.09, 1.525, 0.205, 0.055, 0.018, 0.02, TILE.pInk);
+    }
   } else if (k === 'sheep') {
-    var sw2 = e.moving ? Math.sin(e.phase) * 0.45 : 0;
-    PB(0, 0.58, 0, 0.62, 0.5, 0.78, TILE.pWhite);
-    PB(0, 0.86, 0, 0.5, 0.16, 0.6, TILE.pWhite);
-    PB(0, 0.6, 0.5, 0.34, 0.34, 0.3, TILE.pSkin);
-    PB(0, 0.18, 0.24, 0.42, 0.36, 0.14, TILE.pDark, 0, 'x', sw2, 0, 0.36, 0.24);
-    PB(0, 0.18, -0.24, 0.42, 0.36, 0.14, TILE.pDark, 0, 'x', -sw2, 0, 0.36, -0.24);
+    var sw2 = walk * 0.5;
+    var fl = Math.sin(tSec * 2.2 + e.phase) * 0.03;
+    /* 보송보송 양털 몸통 — 둥근 솜뭉치 여러 개 */
+    PB(0, 0.56 + bob, -0.02, 0.62, 0.42, 0.74, TILE.pWhite);
+    PB(-0.20, 0.74 + bob + fl, 0.06, 0.28, 0.24, 0.34, TILE.pWhite);
+    PB(0.20, 0.74 + bob - fl, -0.06, 0.28, 0.24, 0.34, TILE.pWhite);
+    PB(0.02, 0.80 + bob, 0.22, 0.32, 0.20, 0.28, TILE.pWhite);
+    PB(-0.04, 0.78 + bob, -0.24, 0.34, 0.22, 0.26, TILE.pWhite);
+    PB(0, 0.44 + bob, 0.30, 0.30, 0.26, 0.20, TILE.pCream);
+    if (!lod) {
+      PB(-0.24, 0.52 + bob, -0.02, 0.18, 0.30, 0.42, TILE.pCream);
+      PB(0.24, 0.52 + bob, 0.02, 0.18, 0.30, 0.42, TILE.pCream);
+    }
+    /* 얼굴 + 머리 위 솜털 */
+    PB(0, 0.66 + bob, 0.50, 0.32, 0.30, 0.28, TILE.pSkin);
+    PB(0, 0.84 + bob, 0.44, 0.30, 0.12, 0.26, TILE.pWhite);
+    PB(0, 0.875 + bob, 0.50, 0.14, 0.07, 0.12, TILE.pWhite);
+    /* 쫑긋 처진 귀 */
+    PB(-0.20, 0.72 + bob, 0.46, 0.16, 0.07, 0.10, TILE.pSkin, 0, 'z', 0.45 + fl, -0.16, 0.73 + bob, 0.46);
+    PB(0.20, 0.72 + bob, 0.46, 0.16, 0.07, 0.10, TILE.pSkin, 0, 'z', -0.45 - fl, 0.16, 0.73 + bob, 0.46);
+    PB(0, 0.585 + bob, 0.645, 0.06, 0.035, 0.02, TILE.pPink);
+    if (!blink) {
+      PB(-0.085, 0.675 + bob, 0.632, 0.055, 0.07, 0.03, TILE.pInk);
+      PB(0.085, 0.675 + bob, 0.632, 0.055, 0.07, 0.03, TILE.pInk);
+      if (!lod) {
+        PB(-0.07, 0.70 + bob, 0.65, 0.025, 0.025, 0.01, TILE.pWhite);
+        PB(0.10, 0.70 + bob, 0.65, 0.025, 0.025, 0.01, TILE.pWhite);
+      }
+    } else {
+      PB(-0.085, 0.655 + bob, 0.632, 0.06, 0.018, 0.03, TILE.pInk);
+      PB(0.085, 0.655 + bob, 0.632, 0.06, 0.018, 0.03, TILE.pInk);
+    }
+    if (!lod) {
+      PB(-0.14, 0.615 + bob, 0.625, 0.07, 0.038, 0.02, TILE.pBlush);
+      PB(0.14, 0.615 + bob, 0.625, 0.07, 0.038, 0.02, TILE.pBlush);
+    }
+    /* 네 다리 — 앞뒤 교차로 자연스럽게 걷는다 */
+    PB(-0.17, 0.17, 0.24, 0.13, 0.34, 0.13, TILE.pTabby, 0, 'x', sw2, -0.17, 0.34, 0.24);
+    PB(0.17, 0.17, 0.24, 0.13, 0.34, 0.13, TILE.pTabby, 0, 'x', -sw2, 0.17, 0.34, 0.24);
+    PB(-0.17, 0.17, -0.24, 0.13, 0.34, 0.13, TILE.pTabby, 0, 'x', -sw2, -0.17, 0.34, -0.24);
+    PB(0.17, 0.17, -0.24, 0.13, 0.34, 0.13, TILE.pTabby, 0, 'x', sw2, 0.17, 0.34, -0.24);
+    /* 동그란 솜 꼬리 (살랑) */
+    var tw = Math.sin(tSec * 3 + e.phase) * 0.32;
+    PB(Math.sin(tw) * 0.04, 0.60 + bob, -0.46, 0.17, 0.17, 0.14, TILE.pWhite, 0, 'y', tw, 0, 0, -0.4);
   } else if (k === 'dog') {
-    var sw3 = e.moving ? Math.sin(e.phase) * 0.55 : 0;
-    var wag = (e.follow || e.greetCd > 2.0) ? Math.sin(tSec * 17 + e.phase) * 0.65 : Math.sin(tSec * 3 + e.phase) * 0.15;
-    PB(0, 0.42, -0.05, 0.34, 0.32, 0.58, TILE.pCream);
-    PB(0, 0.56, 0.36, 0.36, 0.34, 0.32, TILE.pCream);
-    PB(-0.14, 0.76, 0.34, 0.1, 0.14, 0.1, TILE.pOrange);
-    PB(0.14, 0.76, 0.34, 0.1, 0.14, 0.1, TILE.pOrange);
-    PB(0, 0.48, 0.55, 0.18, 0.14, 0.12, TILE.pWhite);
-    PB(0, 0.15, 0.2, 0.3, 0.3, 0.12, TILE.pCream, 0, 'x', sw3, 0, 0.3, 0.2);
-    PB(0, 0.15, -0.26, 0.3, 0.3, 0.12, TILE.pCream, 0, 'x', -sw3, 0, 0.3, -0.26);
-    PB(0, 0.56, -0.4, 0.1, 0.1, 0.26, TILE.pCream, 0, 'y', wag, 0, 0, -0.3);
+    var sw3 = walk * 0.6;
+    var wagAmt = happy ? 0.7 : 0.24;
+    var wag = Math.sin(tSec * (happy ? 15 : 3.4) + e.phase) * wagAmt;
+    var earF = Math.sin(tSec * 5 + e.phase) * 0.05 + (e.moving ? walk * 0.1 : 0);
+    /* 몸통 + 배 + 가슴 솜털 */
+    PB(0, 0.40 + bob, -0.06, 0.32, 0.28, 0.54, TILE.pCream);
+    PB(0, 0.33 + bob, 0.02, 0.26, 0.15, 0.46, TILE.pWhite);
+    PB(0, 0.30 + bob, 0.22, 0.24, 0.22, 0.12, TILE.pWhite);
+    /* 머리 + 주둥이 + 반짝이는 눈 · 볼터치 · 눈썹 점 */
+    PB(0, 0.57 + bob, 0.36, 0.34, 0.30, 0.30, TILE.pCream);
+    PB(0, 0.515 + bob, 0.535, 0.20, 0.14, 0.14, TILE.pWhite);
+    PB(0, 0.555 + bob, 0.612, 0.075, 0.055, 0.03, TILE.pInk);
+    if (!blink) {
+      PB(-0.095, 0.615 + bob, 0.516, 0.055, 0.07, 0.03, TILE.pInk);
+      PB(0.095, 0.615 + bob, 0.516, 0.055, 0.07, 0.03, TILE.pInk);
+      if (!lod) {
+        PB(-0.08, 0.64 + bob, 0.534, 0.025, 0.025, 0.01, TILE.pWhite);
+        PB(0.11, 0.64 + bob, 0.534, 0.025, 0.025, 0.01, TILE.pWhite);
+      }
+    } else {
+      PB(-0.095, 0.598 + bob, 0.516, 0.06, 0.018, 0.03, TILE.pInk);
+      PB(0.095, 0.598 + bob, 0.516, 0.06, 0.018, 0.03, TILE.pInk);
+    }
+    if (!lod) {
+      PB(-0.105, 0.675 + bob, 0.512, 0.07, 0.035, 0.02, TILE.pOrange);
+      PB(0.105, 0.675 + bob, 0.512, 0.07, 0.035, 0.02, TILE.pOrange);
+      PB(-0.14, 0.555 + bob, 0.512, 0.06, 0.035, 0.02, TILE.pBlush);
+      PB(0.14, 0.555 + bob, 0.512, 0.06, 0.035, 0.02, TILE.pBlush);
+    }
+    /* 축 늘어진 귀 (살랑) */
+    PB(-0.19, 0.60 + bob, 0.33, 0.10, 0.22, 0.16, TILE.pOrange, 0, 'z', 0.25 + earF, -0.17, 0.68 + bob, 0.33);
+    PB(0.19, 0.60 + bob, 0.33, 0.10, 0.22, 0.16, TILE.pOrange, 0, 'z', -0.25 - earF, 0.17, 0.68 + bob, 0.33);
+    /* 신날 때 앙 하고 내민 분홍 혀 */
+    if (happy && !lod) PB(0, 0.455 + bob, 0.60, 0.055, 0.06, 0.02, TILE.pPink);
+    /* 네 다리 + 하얀 앞발 */
+    PB(-0.11, 0.15, 0.20, 0.11, 0.28, 0.11, TILE.pCream, 0, 'x', sw3, -0.11, 0.28, 0.20);
+    PB(0.11, 0.15, 0.20, 0.11, 0.28, 0.11, TILE.pCream, 0, 'x', -sw3, 0.11, 0.28, 0.20);
+    PB(-0.11, 0.15, -0.28, 0.11, 0.28, 0.11, TILE.pCream, 0, 'x', -sw3, -0.11, 0.28, -0.28);
+    PB(0.11, 0.15, -0.28, 0.11, 0.28, 0.11, TILE.pCream, 0, 'x', sw3, 0.11, 0.28, -0.28);
+    if (!lod) {
+      PB(-0.11, 0.04, 0.20, 0.115, 0.075, 0.15, TILE.pWhite, 0, 'x', sw3, -0.11, 0.28, 0.20);
+      PB(0.11, 0.04, 0.20, 0.115, 0.075, 0.15, TILE.pWhite, 0, 'x', -sw3, 0.11, 0.28, 0.20);
+    }
+    /* 흔드는 꼬리 3마디 */
+    var ty0 = 0.50 + bob;
+    PB(Math.sin(wag) * 0.05, ty0 + 0.02, -0.36, 0.085, 0.10, 0.14, TILE.pCream, 0, 'y', wag, 0, 0, -0.32);
+    PB(Math.sin(wag * 1.25) * 0.12, ty0 + 0.12, -0.40, 0.075, 0.10, 0.12, TILE.pCream, 0, 'y', wag * 1.25, 0, 0, -0.38);
+    PB(Math.sin(wag * 1.5) * 0.19, ty0 + 0.23, -0.41, 0.07, 0.11, 0.10, TILE.pWhite, 0, 'y', wag * 1.5, 0, 0, -0.4);
   } else if (k === 'pig') {
-    var sw4 = e.moving ? Math.sin(e.phase) * 0.45 : 0;
-    PB(0, 0.4, 0, 0.46, 0.4, 0.66, TILE.pPink);
-    PB(0, 0.48, 0.44, 0.4, 0.36, 0.3, TILE.pPink);
-    PB(0, 0.4, 0.64, 0.2, 0.16, 0.1, TILE.pRed);
-    PB(-0.14, 0.7, 0.38, 0.1, 0.1, 0.08, TILE.pPink);
-    PB(0.14, 0.7, 0.38, 0.1, 0.1, 0.08, TILE.pPink);
-    PB(0, 0.12, 0.2, 0.42, 0.24, 0.14, TILE.pPink, 0, 'x', sw4, 0, 0.24, 0.2);
-    PB(0, 0.12, -0.2, 0.42, 0.24, 0.14, TILE.pPink, 0, 'x', -sw4, 0, 0.24, -0.2);
+    var sw4 = walk * 0.55;
+    var sn = Math.sin(tSec * 2.6 + e.phase) * 0.12;
+    PB(0, 0.40 + bob, 0.0, 0.44, 0.36, 0.62, TILE.pPink);
+    PB(0, 0.33 + bob, 0.02, 0.36, 0.16, 0.50, TILE.pBlush);
+    PB(0, 0.48 + bob, 0.42, 0.38, 0.34, 0.30, TILE.pPink);
+    PB(0, 0.43 + bob, 0.60, 0.22, 0.15, 0.11, TILE.pBlush);
+    PB(-0.05, 0.43 + bob, 0.655, 0.04, 0.06, 0.02, TILE.pInk);
+    PB(0.05, 0.43 + bob, 0.655, 0.04, 0.06, 0.02, TILE.pInk);
+    if (!blink) {
+      PB(-0.12, 0.545 + bob, 0.575, 0.055, 0.065, 0.03, TILE.pInk);
+      PB(0.12, 0.545 + bob, 0.575, 0.055, 0.065, 0.03, TILE.pInk);
+      if (!lod) {
+        PB(-0.105, 0.568 + bob, 0.592, 0.022, 0.022, 0.01, TILE.pWhite);
+        PB(0.135, 0.568 + bob, 0.592, 0.022, 0.022, 0.01, TILE.pWhite);
+      }
+    } else {
+      PB(-0.12, 0.53 + bob, 0.575, 0.06, 0.018, 0.03, TILE.pInk);
+      PB(0.12, 0.53 + bob, 0.575, 0.06, 0.018, 0.03, TILE.pInk);
+    }
+    if (!lod) {
+      PB(-0.16, 0.46 + bob, 0.565, 0.06, 0.035, 0.02, TILE.pBlush);
+      PB(0.16, 0.46 + bob, 0.565, 0.06, 0.035, 0.02, TILE.pBlush);
+    }
+    /* 살랑 접힌 귀 */
+    PB(-0.15, 0.68 + bob, 0.40, 0.13, 0.12, 0.07, TILE.pPink, 0, 'z', 0.55 + sn, -0.13, 0.64 + bob, 0.40);
+    PB(0.15, 0.68 + bob, 0.40, 0.13, 0.12, 0.07, TILE.pPink, 0, 'z', -0.55 - sn, 0.13, 0.64 + bob, 0.40);
+    /* 네 다리 */
+    PB(-0.13, 0.15, 0.20, 0.12, 0.24, 0.12, TILE.pPink, 0, 'x', sw4, -0.13, 0.27, 0.20);
+    PB(0.13, 0.15, 0.20, 0.12, 0.24, 0.12, TILE.pPink, 0, 'x', -sw4, 0.13, 0.27, 0.20);
+    PB(-0.13, 0.15, -0.20, 0.12, 0.24, 0.12, TILE.pPink, 0, 'x', -sw4, -0.13, 0.27, -0.20);
+    PB(0.13, 0.15, -0.20, 0.12, 0.24, 0.12, TILE.pPink, 0, 'x', sw4, 0.13, 0.27, -0.20);
+    /* 나선형 꼬리 (살랑) */
+    var curl = Math.sin(tSec * 6 + e.phase) * 0.35;
+    PB(0, 0.48 + bob, -0.35, 0.06, 0.06, 0.12, TILE.pPink, 0, 'y', curl, 0, 0.48, -0.32);
+    PB(0.03 * Math.sin(curl), 0.55 + bob, -0.38, 0.06, 0.10, 0.06, TILE.pPink, 0, 'y', -curl, 0, 0.48, -0.36);
   } else if (k === 'chick') {
     var peck = e.hopT > 0 ? Math.sin(Math.PI * (1 - e.hopT / 0.3)) * 0.55 : 0;
-    PB(0, 0.2, 0, 0.26, 0.24, 0.3, TILE.pYellow);
-    PB(0, 0.36, 0.08, 0.2, 0.17, 0.2, TILE.pYellow, 0, 'x', peck, 0, 0.28, 0.02);
-    PB(0, 0.34, 0.22, 0.08, 0.06, 0.08, TILE.pOrange, 0, 'x', peck, 0, 0.28, 0.02);
-    PB(0, 0.05, 0, 0.16, 0.1, 0.08, TILE.pOrange);
+    var flapW = e.moving ? Math.sin(e.phase * 2) * 0.5 : (e.hopT > 0 ? Math.sin(tSec * 20) * 0.6 : 0);
+    PB(0, 0.18 + bob, 0, 0.25, 0.22, 0.28, TILE.pYellow);
+    PB(0, 0.29 + bob, -0.02, 0.16, 0.08, 0.18, TILE.pYellow);
+    PB(0, 0.20 + bob, -0.16, 0.08, 0.06, 0.08, TILE.pYellow);
+    /* 머리 (콕콕 쪼기) + 주황 부리 */
+    PB(0, 0.33 + bob, 0.08, 0.20, 0.18, 0.19, TILE.pYellow, 0, 'x', peck, 0, 0.26, 0.02);
+    PB(0, 0.315 + bob, 0.195, 0.085, 0.05, 0.075, TILE.pOrange, 0, 'x', peck, 0, 0.26, 0.02);
+    if (!blink) {
+      PB(-0.062, 0.355 + bob, 0.168, 0.042, 0.048, 0.02, TILE.pInk, 0, 'x', peck, 0, 0.26, 0.02);
+      PB(0.062, 0.355 + bob, 0.168, 0.042, 0.048, 0.02, TILE.pInk, 0, 'x', peck, 0, 0.26, 0.02);
+      if (!lod) {
+        PB(-0.052, 0.37 + bob, 0.18, 0.018, 0.018, 0.01, TILE.pWhite, 0, 'x', peck, 0, 0.26, 0.02);
+        PB(0.052, 0.37 + bob, 0.18, 0.018, 0.018, 0.01, TILE.pWhite, 0, 'x', peck, 0, 0.26, 0.02);
+      }
+    } else {
+      PB(-0.062, 0.345 + bob, 0.168, 0.044, 0.014, 0.02, TILE.pInk, 0, 'x', peck, 0, 0.26, 0.02);
+      PB(0.062, 0.345 + bob, 0.168, 0.044, 0.014, 0.02, TILE.pInk, 0, 'x', peck, 0, 0.26, 0.02);
+    }
+    if (!lod) {
+      PB(-0.085, 0.305 + bob, 0.16, 0.04, 0.024, 0.02, TILE.pBlush);
+      PB(0.085, 0.305 + bob, 0.16, 0.04, 0.024, 0.02, TILE.pBlush);
+    }
+    /* 날갯짝 (푸드덕) */
+    PB(-0.145, 0.19 + bob, 0.0, 0.05, 0.13, 0.17, TILE.pYellow, 0, 'z', 0.5 + flapW, -0.12, 0.24 + bob, 0.0);
+    PB(0.145, 0.19 + bob, 0.0, 0.05, 0.13, 0.17, TILE.pYellow, 0, 'z', -0.5 - flapW, 0.12, 0.24 + bob, 0.0);
+    /* 두 발 */
+    PB(-0.06, 0.045, 0.03, 0.04, 0.09, 0.04, TILE.pOrange, 0, 'x', e.moving ? walk * 0.6 : 0, 0, 0.09, 0.02);
+    PB(0.06, 0.045, 0.03, 0.04, 0.09, 0.04, TILE.pOrange, 0, 'x', e.moving ? -walk * 0.6 : 0, 0, 0.09, 0.02);
+    if (!lod) {
+      PB(-0.06, 0.015, 0.06, 0.08, 0.03, 0.11, TILE.pOrange);
+      PB(0.06, 0.015, 0.06, 0.08, 0.03, 0.11, TILE.pOrange);
+    }
+  } else if (k === 'cat') {
+    /* ── v2.4 고양이: 3가지 털색 변형 (0 치즈 태비 · 1 흰냥이 · 2 삼색이) ── */
+    var cv2 = (e.variant | 0) % 3;
+    var CC = [
+      { body: TILE.pOrange, belly: TILE.pCream, stripe: TILE.pTabby, tip: TILE.pTabby, earIn: TILE.pPink, patch: null, eye: TILE.pInk },
+      { body: TILE.pWhite, belly: TILE.pWhite, stripe: TILE.pCream, tip: TILE.pCream, earIn: TILE.pPink, patch: null, eye: TILE.pTeal },
+      { body: TILE.pWhite, belly: TILE.pWhite, stripe: TILE.pTabby, tip: TILE.pTabby, earIn: TILE.pPink, patch: TILE.pOrange, eye: TILE.pInk }
+    ][cv2];
+    var sit = e.sitAmt || 0;
+    var drop = sit * 0.075;                 /* 앉으면 몸을 낮춘다 */
+    var tilt = Math.sin(tSec * 0.95 + e.phase * 1.7) * 0.13;      /* 갸웃거림 */
+    var swA = Math.sin(tSec * 2.7 + e.phase), swB = Math.sin(tSec * 2.7 + e.phase + 1.2), swC = Math.sin(tSec * 2.7 + e.phase + 2.4);
+    var cw = walk * 0.55;
+    /* 몸통 + 배 + 가슴 솜털 */
+    PB(0, 0.30 - drop + bob, -0.03, 0.27, 0.24 + drop * 0.4, 0.42, CC.body);
+    PB(0, 0.245 - drop * 0.5 + bob, 0.02, 0.21, 0.15, 0.36, CC.belly);
+    PB(0, 0.315 - drop + bob, 0.17, 0.19, 0.15, 0.09, CC.belly);
+    /* 털 무늬: 치즈 태비 등줄무늬 3개 / 삼색이 얼룩 2개 */
+    if (cv2 === 0 && !lod) {
+      PB(0, 0.422 - drop + bob, -0.14, 0.28, 0.022, 0.05, CC.stripe);
+      PB(0, 0.422 - drop + bob, -0.03, 0.28, 0.022, 0.05, CC.stripe);
+      PB(0, 0.422 - drop + bob, 0.08, 0.28, 0.022, 0.05, CC.stripe);
+    } else if (cv2 === 2) {
+      PB(-0.085, 0.36 - drop + bob, 0.02, 0.115, 0.115, 0.20, CC.patch);
+      PB(0.07, 0.30 - drop + bob, -0.16, 0.14, 0.15, 0.15, TILE.pTabby);
+    }
+    /* 머리 (갸웃) — 회전 피벗은 목(0, 0.40, 0.14) */
+    var HY = 0.48 - drop + bob, HZ = 0.21;
+    var HPX = 0, HPY = 0.40 - drop + bob, HPZ = 0.14;
+    PB(0, HY, HZ, 0.30, 0.25, 0.25, CC.body, 0, 'z', tilt, HPX, HPY, HPZ);
+    if (cv2 === 2) PB(-0.075, HY + 0.09, HZ + 0.01, 0.13, 0.075, 0.20, CC.patch, 0, 'z', tilt, HPX, HPY, HPZ);
+    if (cv2 === 0 && !lod) {
+      PB(-0.05, HY + 0.118, HZ, 0.03, 0.03, 0.16, CC.stripe, 0, 'z', tilt, HPX, HPY, HPZ);
+      PB(0.03, HY + 0.118, HZ, 0.03, 0.03, 0.16, CC.stripe, 0, 'z', tilt, HPX, HPY, HPZ);
+    }
+    /* 얼굴: 뭉툭한 입·분홍 코·반짝이는 눈(깜박임)·볼터치·수염 */
+    PB(0, HY - 0.055, HZ + 0.135, 0.15, 0.095, 0.045, CC.belly, 0, 'z', tilt, HPX, HPY, HPZ);
+    PB(0, HY - 0.03, HZ + 0.165, 0.04, 0.03, 0.02, TILE.pPink, 0, 'z', tilt, HPX, HPY, HPZ);
+    if (!blink) {
+      PB(-0.085, HY + 0.005, HZ + 0.128, 0.06, 0.075, 0.02, CC.eye, 0, 'z', tilt, HPX, HPY, HPZ);
+      PB(0.085, HY + 0.005, HZ + 0.128, 0.06, 0.075, 0.02, CC.eye, 0, 'z', tilt, HPX, HPY, HPZ);
+      if (!lod) {
+        PB(-0.072, HY + 0.03, HZ + 0.14, 0.025, 0.025, 0.012, TILE.pWhite, 0, 'z', tilt, HPX, HPY, HPZ);
+        PB(0.098, HY + 0.03, HZ + 0.14, 0.025, 0.025, 0.012, TILE.pWhite, 0, 'z', tilt, HPX, HPY, HPZ);
+        PB(-0.085, HY + 0.018, HZ + 0.14, 0.018, 0.018, 0.01, TILE.pWhite, 0, 'z', tilt, HPX, HPY, HPZ);
+      }
+    } else {
+      PB(-0.085, HY - 0.01, HZ + 0.128, 0.065, 0.018, 0.02, TILE.pInk, 0, 'z', tilt, HPX, HPY, HPZ);
+      PB(0.085, HY - 0.01, HZ + 0.128, 0.065, 0.018, 0.02, TILE.pInk, 0, 'z', tilt, HPX, HPY, HPZ);
+    }
+    if (!lod) {
+      PB(-0.135, HY - 0.055, HZ + 0.125, 0.065, 0.035, 0.02, TILE.pBlush, 0, 'z', tilt, HPX, HPY, HPZ);
+      PB(0.135, HY - 0.055, HZ + 0.125, 0.065, 0.035, 0.02, TILE.pBlush, 0, 'z', tilt, HPX, HPY, HPZ);
+    }
+    /* 뾰족한 삼각 귀 (45° 돌린 마름모) + 분홍 안쪽 귀 — 갸웃(tilt)을 반영한 위치에서 귀 중심으로 45° 회전 */
+    var ctl = Math.cos(tilt), stl = Math.sin(tilt);
+    function headPt(lx2, ly2) { return [lx2 * ctl - (ly2 - HPY) * stl, HPY + lx2 * stl + (ly2 - HPY) * ctl]; }
+    var earL = headPt(-0.10, HY + 0.15), earR = headPt(0.10, HY + 0.15);
+    PB(earL[0], earL[1], HZ - 0.005, 0.112, 0.112, 0.07, CC.body, 0, 'z', Math.PI / 4, earL[0], earL[1], HZ - 0.005);
+    PB(earR[0], earR[1], HZ - 0.005, 0.112, 0.112, 0.07, CC.body, 0, 'z', Math.PI / 4, earR[0], earR[1], HZ - 0.005);
+    if (!lod) {
+      PB(earL[0], earL[1], HZ + 0.030, 0.06, 0.06, 0.02, CC.earIn, 0, 'z', Math.PI / 4, earL[0], earL[1], HZ + 0.030);
+      PB(earR[0], earR[1], HZ + 0.030, 0.06, 0.06, 0.02, CC.earIn, 0, 'z', Math.PI / 4, earR[0], earR[1], HZ + 0.030);
+      /* 양옆 수염 2쌍 (눈에 띄게 살랑) — 뿌리(볼)도 갸웃을 따라간다 */
+      var whL1 = headPt(-0.18, HY - 0.035), whL2 = headPt(-0.175, HY - 0.068);
+      var whR1 = headPt(0.18, HY - 0.035), whR2 = headPt(0.175, HY - 0.068);
+      var wrL1 = headPt(-0.10, HY - 0.035), wrL2 = headPt(-0.10, HY - 0.068);
+      var wrR1 = headPt(0.10, HY - 0.035), wrR2 = headPt(0.10, HY - 0.068);
+      PB(whL1[0], whL1[1], HZ + 0.132, 0.15, 0.012, 0.012, TILE.pWhite, 0, 'z', 0.12, wrL1[0], wrL1[1], HZ + 0.132);
+      PB(whL2[0], whL2[1], HZ + 0.132, 0.14, 0.012, 0.012, TILE.pWhite, 0, 'z', -0.08, wrL2[0], wrL2[1], HZ + 0.132);
+      PB(whR1[0], whR1[1], HZ + 0.132, 0.15, 0.012, 0.012, TILE.pWhite, 0, 'z', -0.12, wrR1[0], wrR1[1], HZ + 0.132);
+      PB(whR2[0], whR2[1], HZ + 0.132, 0.14, 0.012, 0.012, TILE.pWhite, 0, 'z', 0.08, wrR2[0], wrR2[1], HZ + 0.132);
+    }
+    /* 네 다리 + 둥근 흰 앞발 (앉으면 뒷다리는 접어 숨긴다) */
+    PB(-0.095, 0.115, 0.13, 0.075, 0.20, 0.075, CC.body, 0, 'x', cw, -0.095, 0.225, 0.13);
+    PB(0.095, 0.115, 0.13, 0.075, 0.20, 0.075, CC.body, 0, 'x', -cw, 0.095, 0.225, 0.13);
+    PB(-0.095, 0.032, 0.145, 0.085, 0.065, 0.105, CC.belly, 0, 'x', cw, -0.095, 0.225, 0.13);
+    PB(0.095, 0.032, 0.145, 0.085, 0.065, 0.105, CC.belly, 0, 'x', -cw, 0.095, 0.225, 0.13);
+    if (sit < 0.55) {
+      PB(-0.095, 0.115, -0.14, 0.075, 0.20, 0.075, CC.body, 0, 'x', -cw, -0.095, 0.225, -0.14);
+      PB(0.095, 0.115, -0.14, 0.075, 0.20, 0.075, CC.body, 0, 'x', cw, 0.095, 0.225, -0.14);
+      PB(-0.095, 0.032, -0.125, 0.085, 0.065, 0.105, CC.belly, 0, 'x', -cw, -0.095, 0.225, -0.14);
+      PB(0.095, 0.032, -0.125, 0.085, 0.065, 0.105, CC.belly, 0, 'x', cw, 0.095, 0.225, -0.14);
+    } else {
+      PB(-0.12, 0.085, -0.13, 0.11, 0.13, 0.20, CC.body);
+      PB(0.12, 0.085, -0.13, 0.11, 0.13, 0.20, CC.body);
+    }
+    /* S자로 살랑살랑 움직이는 긴 꼬리 (5마디) */
+    var TB = 0.34 - drop * 0.6;
+    PB(0.03 * swA, TB + 0.02, -0.27, 0.065, 0.075, 0.11, CC.body, 0, 'y', swA * 0.5, 0, TB, -0.24);
+    PB(0.07 * swA, TB + 0.07, -0.33, 0.06, 0.075, 0.11, CC.body, 0, 'y', swB * 0.65, 0, TB + 0.05, -0.30);
+    PB(0.10 * swB, TB + 0.14, -0.35, 0.058, 0.075, 0.10, CC.body, 0, 'y', swC * 0.8, 0, TB + 0.11, -0.34);
+    PB(0.12 * swA, TB + 0.22, -0.33, 0.055, 0.075, 0.10, CC.body, 0, 'y', swA * 0.95, 0, TB + 0.18, -0.35);
+    PB(0.11 * swC, TB + 0.30, -0.29, 0.05, 0.07, 0.09, CC.tip, 0, 'y', swB * 1.1, 0, TB + 0.25, -0.33);
   } else if (k === 'butterfly') {
-    var flap = Math.sin(tSec * 22 + e.phase) * 0.85;
+    var flap = Math.sin(tSec * 22 + e.phase) * 0.9;
     var wingT = (e.id % 2) ? TILE.pPink : TILE.pYellow;
-    PB(0, 0, 0, 0.07, 0.07, 0.2, TILE.pDark);
-    PB(-0.13, 0, 0, 0.24, 0.03, 0.22, wingT, 0, 'z', flap, 0, 0, 0);
-    PB(0.13, 0, 0, 0.24, 0.03, 0.22, wingT, 0, 'z', -flap, 0, 0, 0);
+    var wingT2 = (e.id % 2) ? TILE.pYellow : TILE.pTeal;
+    PB(0, 0, 0, 0.06, 0.06, 0.2, TILE.pTabby);
+    PB(-0.13, 0.02, 0.03, 0.24, 0.03, 0.2, wingT, 0, 'z', flap, 0, 0, 0);
+    PB(0.13, 0.02, 0.03, 0.24, 0.03, 0.2, wingT, 0, 'z', -flap, 0, 0, 0);
+    if (!lod) {
+      PB(-0.09, -0.02, -0.1, 0.14, 0.025, 0.12, wingT2, 0, 'z', flap * 0.8, 0, 0, 0);
+      PB(0.09, -0.02, -0.1, 0.14, 0.025, 0.12, wingT2, 0, 'z', -flap * 0.8, 0, 0, 0);
+      PB(0, 0.06, 0.11, 0.02, 0.06, 0.02, TILE.pTabby);
+    }
   } else if (k === 'fish') {
-    var wig = Math.sin(tSec * 9 + e.phase) * 0.55;
-    PB(0, 0, 0, 0.18, 0.14, 0.36, (e.id % 2) ? TILE.pOrange : TILE.pWhite);
-    PB(0, 0, -0.24, 0.16, 0.1, 0.16, TILE.pWhite, 0, 'y', wig, 0, 0, -0.16);
+    var wig = Math.sin(tSec * 9 + e.phase) * 0.6;
+    var bodyT = (e.id % 2) ? TILE.pOrange : TILE.pTeal;
+    PB(0, 0, 0, 0.17, 0.14, 0.34, bodyT);
+    PB(0, -0.01, 0.0, 0.175, 0.05, 0.26, TILE.pWhite);
+    PB(Math.sin(wig) * 0.06, 0, -0.23, 0.14, 0.09, 0.15, bodyT, 0, 'y', wig, 0, 0, -0.16);
+    if (!lod) {
+      PB(0, 0.09, -0.02, 0.03, 0.07, 0.14, TILE.pYellow);
+      PB(0.09, -0.02, 0.04, 0.03, 0.08, 0.08, TILE.pYellow, 0, 'x', wig * 0.5, 0.07, 0, 0.04);
+      PB(-0.09, -0.02, 0.04, 0.03, 0.08, 0.08, TILE.pYellow, 0, 'x', -wig * 0.5, -0.07, 0, 0.04);
+      PB(-0.045, 0.025, 0.135, 0.035, 0.035, 0.02, TILE.pWhite);
+      PB(-0.045, 0.025, 0.148, 0.02, 0.02, 0.012, TILE.pTabby);
+    }
   }
 }
 
@@ -5630,8 +6449,8 @@ function entEmit2DCb(q, nx, ny, nz, shade, fx, fy, fz) {
   F2.avgLr[idx] = 0; F2.avgLg[idx] = 0; F2.avgLb[idx] = 0;
   F2.n = idx + 1;
 }
-function entEmit2D(e, tSec) {
-  entBuildParts(e, tSec, _partBuf);
+function entEmit2D(e, tSec, lod) {
+  entBuildParts(e, tSec, _partBuf, lod);
   for (var pi = 0; pi < _partBuf.length; pi++) {
     _cbPart = _partBuf[pi];
     entPartFaces(e.x, e.y, e.z, e.yaw, e.hopVal || 0, _cbPart, entEmit2DCb);
@@ -5648,7 +6467,8 @@ function buildDynamic2D(tSec) {
     e = entities[i];
     dx = e.x - eye[0]; dy = e.y - eye[1]; dz = e.z - eye[2];
     if (dx * dx + dy * dy + dz * dz > cullR2) continue;
-    entEmit2D(e, tSec);
+    var lod2 = (dx * dx + dy * dy + dz * dz > 121) ? 1 : 0;   /* v2.4: 11블록 밖은 간단 부위만 */
+    entEmit2D(e, tSec, lod2);
   }
   /* 드롭 미니 블록 */
   for (i = 0; i < drops.length; i++) {
@@ -5677,11 +6497,12 @@ function buildDynamic2D(tSec) {
 }
 
 /* ---------------- WebGL: 동적 VBO로 엔티티·드롭·수집품 렌더 ---------------- */
-var _dynGL = new Float32Array(22000 * 8);
+var _DYNGL_MAX = 72000;   /* v2.4: 부위가 늘어난 동물들(최대 40마리)도 넉넉히 담도록 22000 → 72000 정점 */
+var _dynGL = new Float32Array(_DYNGL_MAX * 8);
 var _dynGLCount = 0, lastDynGLVerts = 0, bufDynGL = null;
 var _GL_UVX = [0, 1, 1, 0, 1, 0], _GL_UVY = [0, 0, 1, 0, 1, 1];
 function entEmitGLCb(q, nx, ny, nz, shade, fx, fy, fz) {
-  if (_dynGLCount + 6 > 22000) return;
+  if (_dynGLCount + 6 > _DYNGL_MAX) return;
   var part = _cbPart;
   var p = TIME_PRESET[state.mode] || TIME_PRESET.day;
   var amb = p.amb;
@@ -5700,8 +6521,8 @@ function entEmitGLCb(q, nx, ny, nz, shade, fx, fy, fz) {
     _dynGLCount++;
   }
 }
-function entEmitGL(e, tSec) {
-  entBuildParts(e, tSec, _partBuf);
+function entEmitGL(e, tSec, lod) {
+  entBuildParts(e, tSec, _partBuf, lod);
   for (var pi = 0; pi < _partBuf.length; pi++) {
     _cbPart = _partBuf[pi];
     entPartFaces(e.x, e.y, e.z, e.yaw, e.hopVal || 0, _cbPart, entEmitGLCb);
@@ -5716,7 +6537,8 @@ function drawEntitiesGL(tSec) {
     e = entities[i];
     dx = e.x - eye[0]; dy = e.y - eye[1]; dz = e.z - eye[2];
     if (dx * dx + dy * dy + dz * dz > 3600) continue;
-    entEmitGL(e, tSec);
+    var lod3 = (dx * dx + dy * dy + dz * dz > 324) ? 1 : 0;   /* v2.4: 18블록 밖은 간단 부위만 */
+    entEmitGL(e, tSec, lod3);
   }
   for (i = 0; i < drops.length; i++) {
     var d = drops[i];
@@ -5831,6 +6653,27 @@ function drawEntityIcon(cv, kind) {
     R(0.46, 0.37, 0.08, 0.07, '#e8873a');
     R(0.40, 0.30, 0.05, 0.055, '#3a2a22'); R(0.55, 0.30, 0.05, 0.055, '#3a2a22');
     R(0.40, 0.84, 0.06, 0.1, '#e8873a'); R(0.54, 0.84, 0.06, 0.1, '#e8873a');
+  } else if (kind === 'cat') {
+    /* v2.4 고양이 아이콘 — 치즈 태비 얼굴 (뾰족 귀 · 반짝이는 눈 · 분홍 코 · 수염) */
+    c.fillStyle = '#e8873a';
+    c.beginPath(); c.moveTo(S * 0.18, S * 0.44); c.lineTo(S * 0.24, S * 0.10); c.lineTo(S * 0.45, S * 0.29); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(S * 0.82, S * 0.44); c.lineTo(S * 0.76, S * 0.10); c.lineTo(S * 0.55, S * 0.29); c.closePath(); c.fill();
+    c.fillStyle = '#f2a0bc';
+    c.beginPath(); c.moveTo(S * 0.255, S * 0.37); c.lineTo(S * 0.275, S * 0.20); c.lineTo(S * 0.385, S * 0.30); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(S * 0.745, S * 0.37); c.lineTo(S * 0.725, S * 0.20); c.lineTo(S * 0.615, S * 0.30); c.closePath(); c.fill();
+    c.fillStyle = '#e8873a';
+    c.beginPath(); c.ellipse(S * 0.5, S * 0.56, S * 0.33, S * 0.29, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#9c5a1e';
+    c.fillRect(S * 0.47, S * 0.29, S * 0.06, S * 0.09); c.fillRect(S * 0.365, S * 0.315, S * 0.045, S * 0.07); c.fillRect(S * 0.59, S * 0.315, S * 0.045, S * 0.07);
+    c.fillStyle = '#fbf1dc'; c.beginPath(); c.ellipse(S * 0.5, S * 0.675, S * 0.15, S * 0.105, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#2b2320'; c.beginPath(); c.ellipse(S * 0.37, S * 0.54, S * 0.055, S * 0.078, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(S * 0.63, S * 0.54, S * 0.055, S * 0.078, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(S * 0.386, S * 0.518, S * 0.024, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(S * 0.646, S * 0.518, S * 0.024, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ff8fa8'; c.beginPath(); c.moveTo(S * 0.468, S * 0.625); c.lineTo(S * 0.532, S * 0.625); c.lineTo(S * 0.5, S * 0.665); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,150,175,0.8)'; c.beginPath(); c.ellipse(S * 0.27, S * 0.655, S * 0.06, S * 0.035, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(S * 0.73, S * 0.655, S * 0.06, S * 0.035, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#fffdf6'; c.lineWidth = Math.max(1, S * 0.022); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(S * 0.30, S * 0.64); c.lineTo(S * 0.07, S * 0.60); c.moveTo(S * 0.30, S * 0.70); c.lineTo(S * 0.07, S * 0.74);
+    c.moveTo(S * 0.70, S * 0.64); c.lineTo(S * 0.93, S * 0.60); c.moveTo(S * 0.70, S * 0.70); c.lineTo(S * 0.93, S * 0.74); c.stroke();
   } else if (kind === 'butterfly') {
     c.fillStyle = '#f2a0bc';
     c.beginPath(); c.ellipse(S * 0.32, S * 0.40, S * 0.2, S * 0.24, -0.5, 0, Math.PI * 2); c.fill();
@@ -5858,7 +6701,9 @@ window.__bwEntityInfo = function () {
       return {
         k: e.k, x: +e.x.toFixed(2), y: +e.y.toFixed(2), z: +e.z.toFixed(2), mode: e.mode, follow: !!e.follow,
         followUntil: Math.round(e.followUntil || 0), affection: e.affection | 0, hopT: +(e.hopT || 0).toFixed(2), happyBounces: e.happyBounces | 0,
-        bubble: e.bubble ? e.bubble.text : null
+        bubble: e.bubble ? e.bubble.text : null,
+        variant: e.variant | 0, lure: e.lure | 0, sit: +(e.sitAmt || 0).toFixed(2), moving: !!e.moving, yaw: +(e.yaw || 0).toFixed(3),
+        blink: (e.blinkT !== undefined && e.blinkT < 0), parts: entBuildParts(e, 0, _partBuf, 0) || _partBuf.length
       };
     }),
     drops: drops.length,
@@ -6223,8 +7068,16 @@ function closeResetConfirm() {
   confirmStep = 1;
 }
 
-/* ---------------- v2.2 월드 관리 (슬롯 3 · 내보내기/불러오기 · 새로 시작) ---------------- */
-var wm = { destSlot: 1, lastExport: null, lastImport: null, copyOk: false };
+/* ---------------- v2.2 월드 관리 (슬롯 3 · 내보내기/불러오기 · 새로 시작) ----------------
+   v2.4: 월드 지도 템플릿 선택(wm.tpl = 'island' | 'cozy') 추가 */
+var wm = { destSlot: 1, lastExport: null, lastImport: null, copyOk: false, tpl: 'island' };
+function wmSyncTplUI() {
+  var bi = document.getElementById('wmTplIsland'), bc = document.getElementById('wmTplCozy');
+  if (bi) { bi.classList.toggle('on', wm.tpl !== 'cozy'); bi.setAttribute('aria-pressed', wm.tpl !== 'cozy' ? 'true' : 'false'); }
+  if (bc) { bc.classList.toggle('on', wm.tpl === 'cozy'); bc.setAttribute('aria-pressed', wm.tpl === 'cozy' ? 'true' : 'false'); }
+  var now = document.getElementById('wmTplNow');
+  if (now) now.textContent = TEMPLATE_NAMES[wm.tpl] || '기본 섬';
+}
 
 function wmFmtTime(ts) {
   if (!ts) return '';
@@ -6249,11 +7102,12 @@ function wmSlotSummary(slot) {
     if (ra) { try { var arr = JSON.parse(ra); entCount = arr && arr.length !== undefined ? arr.length : 0; } catch (e) {} }
     hasData = safeGet(slotKey('player', slot)) !== null || safeGet(slotKey('ver', slot)) !== null || re !== null || ra !== null;
   }
-  return { slot: slot, name: worlds.names[slot] || ('슬롯 ' + slot), isActive: isActive, editCount: eCount, entCount: entCount, savedAt: worlds.savedAt[slot] || 0, hasData: hasData };
+  return { slot: slot, name: worlds.names[slot] || ('슬롯 ' + slot), isActive: isActive, editCount: eCount, entCount: entCount, savedAt: worlds.savedAt[slot] || 0, hasData: hasData, template: getSlotTemplate(slot) };
 }
 function wmSavedSummaryHTML(sum) {
   if (!sum.hasData) return '아직 비어 있어요 — 불러오면 새 섬이 시작돼요';
   var parts = [];
+  if (sum.template === 'cozy') parts.push('🏠 <b>아늑한 집</b>');
   parts.push('블록 <b>' + sum.editCount + '개</b>');
   parts.push('생명 <b>' + sum.entCount + '마리</b>');
   if (sum.savedAt) parts.push(wmFmtTime(sum.savedAt) + ' 저장');
@@ -6264,6 +7118,7 @@ function refreshWorldUI() {
   if (!wrap) return;
   var nowEl = document.getElementById('wmNow');
   if (nowEl) nowEl.textContent = '지금 ' + worlds.names[worlds.active] + ' (슬롯 ' + worlds.active + ')';
+  wmSyncTplUI();
   wrap.innerHTML = '';
   for (var s = 1; s <= WORLD_SLOTS; s++) {
     (function (s) {
@@ -6313,6 +7168,14 @@ function refreshWorldUI() {
         lb.setAttribute('data-slot', String(s));
         lb.addEventListener('click', function () { var sl = +this.getAttribute('data-slot'); switchSlot(sl); });
         row.appendChild(lb);
+        /* v2.4: 빈 슬롯은 '🏠 아늑한 집' 지도로 바로 시작할 수 있는 버튼을 함께 제공 */
+        if (!sum.hasData) {
+          var cb = document.createElement('button'); cb.className = 'wm-btn cozy'; cb.id = 'wm-cozy-' + s;
+          cb.textContent = '🏠 아늑한 집으로 시작';
+          cb.setAttribute('data-slot', String(s));
+          cb.addEventListener('click', function () { var sl = +this.getAttribute('data-slot'); wmStartSlotWithTemplate(sl, 'cozy'); });
+          row.appendChild(cb);
+        }
       }
       card.appendChild(row);
       wrap.appendChild(card);
@@ -6336,17 +7199,31 @@ function wmSaveActive() {
 function wmOpenNewConfirm() {
   var c = document.getElementById('wmNewConfirm');
   var n = document.getElementById('wmNewName');
+  var t = document.getElementById('wmNewTpl');
   if (n) n.textContent = worlds.names[worlds.active] + ' (슬롯 ' + worlds.active + ')';
+  if (t) t.textContent = TEMPLATE_NAMES[wm.tpl] || '기본 섬';
   if (c) c.hidden = false;
   sfx('ui');
 }
 function wmCloseNewConfirm() { var c = document.getElementById('wmNewConfirm'); if (c) c.hidden = true; }
 function wmDoNewWorld() {
   var s = worlds.active;
+  var tpl = (wm.tpl === 'cozy') ? 'cozy' : 'island';
   wmCloseNewConfirm();
-  resetWorld();
-  showToast('슬롯 ' + s + '을 새로 시작했어요!');
+  resetWorld(tpl);
+  showToast(tpl === 'cozy' ? ('슬롯 ' + s + '을 아늑한 집으로 새로 시작했어요!') : ('슬롯 ' + s + '을 새로 시작했어요!'));
   sfx('chime');
+}
+/* v2.4: 빈 슬롯을 고른 지도 템플릿으로 바로 시작 — switchSlot 후 그 슬롯만 새 지도로 깔아 준다(다른 슬롯 불변) */
+function wmStartSlotWithTemplate(slot, tpl) {
+  if (titleActive()) return false;
+  var t = clamp(slot | 0, 1, WORLD_SLOTS);
+  if (t !== worlds.active) { if (!switchSlot(t)) return false; }
+  resetWorld(tpl === 'cozy' ? 'cozy' : 'island');
+  showToast(tpl === 'cozy' ? ('슬롯 ' + t + '에 아늑한 집을 차렸어요! 🏠') : ('슬롯 ' + t + '을 새로 시작했어요!'));
+  sfx('chime');
+  refreshWorldUI();
+  return true;
 }
 
 /* ---- 내보내기 (파일 · 코드) ---- */
@@ -6366,6 +7243,7 @@ function wmBuildSaveObject() {
     worldVer: WORLD_VER,
     name: worlds.names[worlds.active] || ('슬롯 ' + worlds.active),
     slot: worlds.active,
+    template: getSlotTemplate(worlds.active),
     savedAt: new Date().toISOString(),
     edits: JSON.parse(JSON.stringify(edits)),
     entities: ents,
@@ -6507,10 +7385,17 @@ function wmValidateSave(obj) {
     }
   }
   var nm = typeof obj.name === 'string' ? obj.name.trim().slice(0, 16) : '';
+  /* v2.4: 지도 템플릿은 선택 항목 — 예전(v2.3 이하) 저장에는 없어도 'island' 로 불러온다 */
+  var tplOut = 'island';
+  if (obj.template !== undefined) {
+    if (obj.template !== 'island' && obj.template !== 'cozy') return { ok: false, error: '알 수 없는 월드 지도가 들어 있어요.' };
+    tplOut = obj.template;
+  }
   return {
     ok: true,
     save: {
       name: nm,
+      template: tplOut,
       edits: editsOut,
       entities: entsOut,
       propState: propsOut,
@@ -6527,6 +7412,7 @@ function wmWriteSlot(slot, save) {
   safeSet(slotKey('player', slot), JSON.stringify(save.player));
   safeSet(slotKey('props', slot), JSON.stringify(save.propState || {}));
   safeSet(slotKey('ver', slot), String(WORLD_VER));
+  setSlotTemplate(slot, save.template === 'cozy' ? 'cozy' : 'island');
   if (save.name) {
     var clash = false;
     for (var ns = 1; ns <= WORLD_SLOTS; ns++) { if (ns !== slot && worlds.names[ns] === save.name) { clash = true; break; } }
@@ -6574,10 +7460,14 @@ function wmApplyImport(text) {
 }
 function initWorldUI() {
   wm.destSlot = worlds.active;
+  wm.tpl = getSlotTemplate(worlds.active);
   refreshWorldUI();
 }
 (function bindWorldUI() {
   function on(id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); }
+  /* v2.4: 새 월드 지도 템플릿 버튼 (기본 섬 / 아늑한 집) */
+  on('wmTplIsland', 'click', function () { wm.tpl = 'island'; wmSyncTplUI(); var c = document.getElementById('wmNewConfirm'); if (c) c.hidden = true; sfx('ui'); });
+  on('wmTplCozy', 'click', function () { wm.tpl = 'cozy'; wmSyncTplUI(); var c = document.getElementById('wmNewConfirm'); if (c) c.hidden = true; sfx('ui'); });
   on('wmSave', 'click', function () { wmSaveActive(); });
   on('wmExportFile', 'click', function () { wmExportFile(); });
   on('wmCopyCode', 'click', function () { wmOpenCodePanel(); });
@@ -6736,7 +7626,7 @@ function closePhoto() {
   on('btnResetOk', 'click', function () {
     if (confirmStep === 1) { confirmStep = 2; applyConfirmStep(); sfx('ui'); return; }
     closeResetConfirm();
-    resetWorld();
+    resetWorld(getSlotTemplate(worlds.active));
     sfx('chime');
     showSelName('새로운 섬이 준비됐어요', 1800);
   });
@@ -6773,7 +7663,9 @@ window.__bwWorldInfo = function () {
     slots: slots, destSlot: wm.destSlot, copyOk: wm.copyOk,
     lastExport: wm.lastExport ? { name: wm.lastExport.name, bytes: wm.lastExport.bytes, kind: wm.lastExport.kind } : null,
     lastImport: wm.lastImport,
-    legacyMigrated: !!window.__bwMigratedFromLegacy
+    legacyMigrated: !!window.__bwMigratedFromLegacy,
+    templates: { 1: getSlotTemplate(1), 2: getSlotTemplate(2), 3: getSlotTemplate(3) },
+    activeTemplate: getSlotTemplate(worlds.active), tplChoice: wm.tpl
   };
 };
 /* =========================================================================
@@ -6861,7 +7753,10 @@ var ZOOM_MIN = 0.6, ZOOM_MAX = 2.5, ZOOM_STEP = 0.2;
 var state = {
   mode: 'day', sound: true, sel: 0, zoom: 1, page: 0,
   bgmMuted: false, bgmVol: 0.55, sfxMuted: false, sfxVol: 0.8, lookSens: 1.0,
-  propRot: null   /* v2.3: 다음에 놓을 방향 소품의 각도(0~3). null이면 놓을 때 플레이어 쪽을 자동으로 바라본다 */
+  propRot: null,   /* v2.3: 다음에 놓을 방향 소품의 각도(0~3). null이면 놓을 때 플레이어 쪽을 자동으로 바라본다 */
+  /* v2.4: 먹이 낚시대(6 먹이 탭) — lureOn 이면 낚시대를 들고 있고 lureBait 먹이가 낚싯대 끝에 달려 유인한다 */
+  lureOn: false, lureBait: 'apple',
+  hbFold: false    /* v2.4: 블록 창(핫바) 접기 ▾ 상태 */
 };
 var player = {
   x: SPAWN.x, y: SPAWN.y, z: SPAWN.z, vy: 0,
@@ -6903,6 +7798,7 @@ function slotKey(kind, slot) {
     if (kind === 'entities') return KEY_ENT;
     if (kind === 'props') return KEY_PROPSTATE;
     if (kind === 'ver') return KEY_VER;
+    if (kind === 'template') return KEY_TEMPLATE;
   }
   var p = 'bw.slot' + s + '.';
   if (kind === 'edits') return p + 'edits.v1';
@@ -6910,7 +7806,43 @@ function slotKey(kind, slot) {
   if (kind === 'entities') return p + 'entities.v1';
   if (kind === 'props') return p + 'propState.v1';
   if (kind === 'ver') return p + 'worldVer';
+  if (kind === 'template') return p + 'template.v1';
   return null;
+}
+/* v2.4: 슬롯별 월드 지도 템플릿 — 'island'(기본 섬) | 'cozy'(아늑한 집). 저장값이 없으면 언제나 'island' →
+   기존 사용자 슬롯 1은 절대 자동으로 바뀌지 않는다. */
+var KEY_TEMPLATE = 'bw.template.v1';
+var TEMPLATE_NAMES = { island: '기본 섬', cozy: '아늑한 집' };
+function getSlotTemplate(slot) {
+  var s = slot || worlds.active;
+  var v = safeGet(slotKey('template', s));
+  return v === 'cozy' ? 'cozy' : 'island';
+}
+function setSlotTemplate(slot, tpl) {
+  var s = slot || worlds.active;
+  if (tpl === 'cozy') safeSet(slotKey('template', s), 'cozy');
+  else safeDel(slotKey('template', s));
+}
+/* 현재 슬롯 템플릿의 기본 스폰 자리 (기본 섬: 오두막 앞 / 아늑한 집: 집 앞마당) */
+function spawnForTemplate(tpl) {
+  if (tpl === 'cozy') return { x: COZY.spawn.x, z: COZY.spawn.z, yaw: COZY.spawn.yaw, pitch: COZY.spawn.pitch };
+  return { x: SPAWN.x, z: SPAWN.z, yaw: SPAWN.yaw, pitch: SPAWN.pitch };
+}
+function activeSpawn() { return spawnForTemplate(getSlotTemplate(worlds.active)); }
+/* 템플릿에 심긴 소품의 회전(TEMPLATE_PROP_META)을 propState 로 옮긴다 — 사용자가 저장한 값이 있으면 그대로 둔다 */
+function applyTemplatePropMeta(tpl) {
+  if (tpl !== 'cozy') return 0;
+  var n = 0;
+  for (var k in TEMPLATE_PROP_META) {
+    if (!Object.prototype.hasOwnProperty.call(TEMPLATE_PROP_META, k)) continue;
+    if (propState[k]) continue;
+    var p = k.split(',');
+    var b = getBlock(+p[0], +p[1], +p[2]);
+    if (!isProp(b)) continue;
+    propState[k] = { rot: TEMPLATE_PROP_META[k].rot };
+    n++;
+  }
+  return n;
 }
 function loadWorldsMeta() {
   var raw = safeGet(KEY_WORLDS);
@@ -7715,6 +8647,7 @@ function applyDigHit(t) {
 function placeBlock(t) {
   if (titleActive()) return;
   if (state.page === HOTBAR_ENTITY_PAGE) { placeEntityFromSlot(t); return; }   // 5 생명 탭: 사람·동물 소환
+  if (state.page === HOTBAR_FOOD_PAGE) { foodPagePlaceHint(); return; }         // v2.4 6 먹이 탭: 블록을 놓지 않는다
   var tg = t || target;          // v2.0.2: 터치 톡 탭 등 지정 대상 놓기
   if (!tg) return;
   var x = tg.x + tg.nx, y = tg.y + tg.ny, z = tg.z + tg.nz;
@@ -8171,7 +9104,8 @@ function savePrefs() {
     mode: state.mode, sound: state.sound, sel: state.sel, zoom: Math.round(state.zoom * 100) / 100,
     bgmMuted: state.bgmMuted, bgmVol: Math.round(state.bgmVol * 100) / 100,
     sfxMuted: state.sfxMuted, sfxVol: Math.round(state.sfxVol * 100) / 100,
-    lookSens: Math.round(state.lookSens * 100) / 100
+    lookSens: Math.round(state.lookSens * 100) / 100,
+    lureBait: state.lureBait, hbFold: state.hbFold ? 1 : 0   /* v2.4: 낚시대 먹이 · 핫바 접힘 */
   }));
 }
 var saveTimer = 0;
@@ -8200,7 +9134,7 @@ function loadPrefs() {
            v2.1 이전 저장본(v 필드 없음)만 한 번 옮긴다. 기본·추가(0~23)는 그대로. */
         if (p.v !== 2 && rawSel >= 24) { rawSel += 12; prefsMigrated = true; }
         if (p.v !== 2) prefsMigrated = true;
-        state.sel = clamp(rawSel, 0, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
+        state.sel = clamp(rawSel, 0, HOTBAR_ENTITY_BASE + 12 + FOOD_SLOTS.length - 1);
       }
       if (p && isFinite(p.zoom)) state.zoom = clamp(+p.zoom, ZOOM_MIN, ZOOM_MAX);
       if (p && typeof p.bgmMuted === 'boolean') state.bgmMuted = p.bgmMuted;
@@ -8208,11 +9142,14 @@ function loadPrefs() {
       if (p && isFinite(p.bgmVol)) state.bgmVol = clamp(+p.bgmVol, 0, 1);
       if (p && isFinite(p.sfxVol)) state.sfxVol = clamp(+p.sfxVol, 0, 1);
       if (p && isFinite(p.lookSens)) state.lookSens = clamp(+p.lookSens, 0.5, 1.8);
+      if (p && typeof p.lureBait === 'string' && FOOD_KEYS.indexOf(p.lureBait) >= 0) state.lureBait = p.lureBait;
+      if (p && p.hbFold === 1) state.hbFold = true;
       state.sound = !state.sfxMuted;
       state.page = Math.floor(state.sel / HOTBAR_PAGE_SIZE);
     } catch (e) {}
   }
   if (prefsMigrated) savePrefs();   // v2.1 핫바 인덱스 이동을 새 형식(v:2)으로 한 번 저장
+  state.lureOn = (state.page === HOTBAR_FOOD_PAGE && state.sel === HOTBAR_ROD_SLOT);
 }
 /* 슬롯 하나의 월드(블록 수정·플레이어 자리)를 메모리로 읽는다. active 슬롯 로드 시에만 호출한다. */
 function loadSlotWorld(slot) {
@@ -8225,9 +9162,11 @@ function loadSlotWorld(slot) {
   var verNum = verRaw === null ? (s === 1 ? 0 : WORLD_VER) : parseInt(verRaw, 10);
   var legacy = !(verNum >= WORLD_VER);
   var offX = legacy ? OX : 0, offZ = legacy ? OZ : 0;
+  var tpl = getSlotTemplate(s);
+  var SP = spawnForTemplate(tpl);
   edits = {};
-  generateWorld(20260101);
-  player.x = SPAWN.x; player.z = SPAWN.z; player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
+  generateWorld(20260101, tpl);
+  player.x = SP.x; player.z = SP.z; player.yaw = SP.yaw; player.pitch = SP.pitch;
   player.fly = false; player.vy = 0; player.onGround = false; player.onGroundNow = false;
   var rawP = safeGet(slotKey('player', s));
   if (rawP) {
@@ -8243,7 +9182,7 @@ function loadSlotWorld(slot) {
       if (q && typeof q.fly === 'boolean') player.fly = q.fly;
     } catch (e) {}
   } else {
-    player.y = surfaceY(SPAWN.x, SPAWN.z) + 0.02;
+    player.y = surfaceY(SP.x, SP.z) + 0.02;
   }
   var rawE = safeGet(slotKey('edits', s));
   if (rawE) {
@@ -8260,7 +9199,7 @@ function loadSlotWorld(slot) {
     } catch (err) {}
   }
   if (collides(player.x, player.y, player.z)) {
-    player.x = SPAWN.x; player.z = SPAWN.z; player.y = surfaceY(SPAWN.x, SPAWN.z) + 1.2;
+    player.x = SP.x; player.z = SP.z; player.y = surfaceY(SP.x, SP.z) + 1.2;
   }
   if (legacy) {
     safeSet(slotKey('ver', s), String(WORLD_VER));
@@ -8269,7 +9208,10 @@ function loadSlotWorld(slot) {
   } else if (verRaw === null) {
     safeSet(slotKey('ver', s), String(WORLD_VER));
   }
+  var rawPropsBefore = safeGet(slotKey('props', s));
   loadPropState(s);
+  /* v2.4: 아늑한 집 템플릿 — 저장된 소품 상태가 아직 없으면(처음 열기) 템플릿 소품 회전을 채운다 */
+  if (tpl === 'cozy' && (rawPropsBefore === null || rawPropsBefore === '{}')) applyTemplatePropMeta('cozy');
 }
 function loadSave() {
   loadPrefs();
@@ -8315,9 +9257,12 @@ function switchSlot(targetSlot) {
   return true;
 }
 
-function resetWorld() {
-  /* v2.2: 지금 활성 슬롯 하나만 처음 섬으로 되돌린다 (다른 슬롯은 손대지 않는다) */
+function resetWorld(tpl) {
+  /* v2.2: 지금 활성 슬롯 하나만 처음 섬으로 되돌린다 (다른 슬롯은 손대지 않는다)
+     v2.4: tpl = 'island'(기본 섬) | 'cozy'(아늑한 집) — 인자가 없으면 기본 섬(예전과 동일) */
   var s = worlds.active;
+  var template = (tpl === 'cozy') ? 'cozy' : 'island';
+  setSlotTemplate(s, template);
   edits = {};
   propState = {};
   propDirty = false;
@@ -8326,7 +9271,8 @@ function resetWorld() {
   safeDel(slotKey('player', s));
   safeDel(slotKey('props', s));
   safeSet(slotKey('ver', s), String(WORLD_VER));
-  generateWorld(20260101);
+  generateWorld(20260101, template);
+  applyTemplatePropMeta(template);
   undoStack.length = 0; syncUndoBtn();
   particles.length = 0; ripples.length = 0; puffs.length = 0;
   if (typeof resetEntitiesToDefault === 'function') resetEntitiesToDefault();
@@ -8336,15 +9282,19 @@ function resetWorld() {
   uploadMesh();
   saveEdits(); savePlayer(); savePrefs();
   if (typeof saveEntitiesNow === 'function') saveEntitiesNow();
+  /* 템플릿 소품 회전이 있는 월드(아늑한 집)만 소품 상태를 즉시 기록 — 기본 섬은 예전처럼 깨끗한 빈 상태(F4) */
+  if (Object.keys(propState).length > 0) safeSet(slotKey('props', s), JSON.stringify(propState));
+  propDirty = false;
   markSlotSaved(s);
   lastSig2D = '';
   if (typeof refreshWorldUI === 'function') refreshWorldUI();
 }
 
 function respawn(full) {
-  player.x = SPAWN.x; player.z = SPAWN.z;
-  player.y = surfaceY(SPAWN.x, SPAWN.z) + 0.02;
-  player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
+  var SP = activeSpawn();
+  player.x = SP.x; player.z = SP.z;
+  player.y = surfaceY(SP.x, SP.z) + 0.02;
+  player.yaw = SP.yaw; player.pitch = SP.pitch;
   player.vy = 0; player.fly = false;
   player.onGround = false; player.onGroundNow = false;
   wasInWaterFlag = false;
@@ -8429,17 +9379,35 @@ function drawPropArt(c, S, id, rot) {
   }
 
   if (id === PROP_BED) {
+    /* v2.4 새 침대: 아치형 헤드보드(슬랫 + 분홍 하트 엠블럼) + 낮은 풋보드 + 네 다리 + 흰 매트리스 + 흰·민트 베개 + 코랄 이불에 흰 접힌 깃·민트/크림 체크 */
     rr(10, 48, 7, 8, 2, '#7d5330');
     rr(47, 48, 7, 8, 2, '#7d5330');
-    rr(5, 14, 9, 38, 3.5, '#b07a45');
-    rr(7.4, 18, 2.6, 28, 1.3, '#d9a468', null);
+    /* 아치형 헤드보드 (계단식 둥근 아치 + 꼭지) */
+    rr(4, 15, 10, 37, 3.5, '#b07a45');
+    rr(6.6, 20, 2.4, 26, 1.2, '#d9a468', null);
+    rr(5.5, 9, 25, 8.5, 4.2, '#c98a4e');
+    rr(12.5, 5.6, 15, 7.5, 3.6, '#c98a4e');
+    rr(12.6, 21, 1.7, 15, 0.8, '#8a5a33', null);
+    rr(16.4, 21, 1.7, 15, 0.8, '#8a5a33', null);
+    /* 분홍 하트 엠블럼 (아치 가운데) */
+    circle(16.4, 9.9, 2.4, '#f2a0bc', null);
+    circle(21.3, 9.9, 2.4, '#f2a0bc', null);
+    poly([[13.7, 10.9], [24.0, 10.9], [18.85, 15.4]], '#f2a0bc');
+    /* 낮은 풋보드 + 기둥 꼭지 */
     rr(11, 42, 46, 8, 2.5, '#a06c40');
-    rr(12, 31, 45, 12, 4, '#fdf7ea');
-    rr(31, 28, 27, 14, 3.5, '#cf4f3e');
-    line(31.5, 33, 57.5, 33, 1.6, '#a53a2c');
-    rr(34, 35, 3, 3, 1, '#ffe6a8', null); rr(40, 35, 3, 3, 1, '#ffe6a8', null); rr(46, 35, 3, 3, 1, '#ffe6a8', null);
-    rr(14, 24, 16, 10, 4.5, '#fffdf6');
+    line(14, 43.4, 52.5, 43.4, 1.3, '#c98a4e');
     rr(52, 26, 6, 20, 2, '#b07a45');
+    rr(52.4, 22.4, 5.2, 5, 2.2, '#c98a4e');
+    /* 도톰한 흰 매트리스 + 흰 베개 + 민트 쿠션 */
+    rr(12, 30, 45, 13.5, 4, '#fdf7ea');
+    rr(14, 22, 17, 11, 5, '#fffdf6');
+    rr(16.4, 24.2, 12.2, 2, 1, '#f1e3c6', null);
+    rr(32.5, 24.6, 10.5, 8.4, 3.5, '#a7e6d4');
+    /* 따뜻한 코랄 이불 + 흰 접힌 깃 + 민트/크림 체크 */
+    rr(30, 27.6, 28, 14.6, 3.5, '#cf4f3e');
+    rr(30, 27.6, 6.4, 14.6, 2.2, '#fffdf6');
+    rr(37.8, 30, 4.3, 4.3, 1, '#a7e6d4', null); rr(43.7, 30, 4.3, 4.3, 1, '#ffe6a8', null); rr(49.6, 30, 4.3, 4.3, 1, '#a7e6d4', null);
+    rr(37.8, 35.5, 4.3, 4.3, 1, '#ffe6a8', null); rr(43.7, 35.5, 4.3, 4.3, 1, '#a7e6d4', null); rr(49.6, 35.5, 4.3, 4.3, 1, '#ffe6a8', null);
   } else if (id === PROP_CHAIR) {
     rr(38, 10, 7, 34, 2.5, '#b07a45');
     rr(45, 14, 5, 30, 2, '#a06c40');
@@ -8580,6 +9548,207 @@ function drawPropHand(cv, id, rot) {
   drawPropArt(cv.getContext('2d'), cv.width, id, rot || 0);
 }
 
+/* =========================================================================
+   v2.4: 먹이 5종(사과·생선·당근·뼈다귀·씨앗) + 먹이 낚시대 벡터 그림
+   핫바 아이콘(64×64)과 1인칭 손 미리보기(232×232)에 같은 그림을 그린다.
+   ========================================================================= */
+function drawFoodArt(c, S, key) {
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, S, S);
+  c.imageSmoothingEnabled = true;
+  try { c.imageSmoothingQuality = 'high'; } catch (e) {}
+  var k = S / 64;
+  c.scale(k, k);
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  var INK = '#3b2a1b';
+  function rrPath(x, y, w, h, r) {
+    r = Math.min(r, w * 0.5, h * 0.5);
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  function rr(x, y, w, h, r, fill, stroke, lw) {
+    c.beginPath(); rrPath(x, y, w, h, r);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function circle(cx, cy, r, fill, stroke, lw) {
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function ell(cx, cy, rx, ry, rot, fill, stroke, lw) {
+    c.beginPath(); c.ellipse(cx, cy, rx, ry, rot || 0, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function line(x1, y1, x2, y2, w, col) {
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2);
+    c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  }
+  function poly(pts, fill, stroke, lw) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke !== null) { c.strokeStyle = stroke || INK; c.lineWidth = lw || 2; c.stroke(); }
+  }
+  function star4(cx, cy, r, fill) {
+    c.beginPath();
+    c.moveTo(cx, cy - r); c.quadraticCurveTo(cx + r * 0.2, cy - r * 0.2, cx + r, cy);
+    c.quadraticCurveTo(cx + r * 0.2, cy + r * 0.2, cx, cy + r);
+    c.quadraticCurveTo(cx - r * 0.2, cy + r * 0.2, cx - r, cy);
+    c.quadraticCurveTo(cx - r * 0.2, cy - r * 0.2, cx, cy - r);
+    c.closePath(); c.fillStyle = fill; c.fill();
+  }
+
+  if (key === 'apple') {
+    /* 빨간 사과 — 두툼한 몸통 + 반짝 하이라이트 + 초록 잎 */
+    circle(24, 37, 14.5, INK, null, 0); circle(40, 37, 14.5, INK, null, 0); circle(32, 41, 15.5, INK, null, 0);
+    circle(24, 37, 13, '#e6454b', null, 0); circle(40, 37, 13, '#e6454b', null, 0); circle(32, 41, 14, '#e6454b', null, 0);
+    ell(23, 32, 4.2, 7.2, -0.5, '#ff9d94', null, 0);
+    ell(45, 38, 2.4, 5, 0.3, 'rgba(160,30,40,0.45)', null, 0);
+    line(31, 24, 34, 13, 3.6, INK); line(31, 24, 33.4, 13.4, 2.2, '#7a5230');
+    ell(42, 16, 8.5, 4.2, -0.5, '#5fbf4a', INK, 1.8);
+    line(38, 19, 46, 13, 1.2, '#3f8f35');
+  } else if (key === 'fish') {
+    /* 싱싱한 파란 생선 — 고양이가 제일 좋아하는 먹이 */
+    poly([[42, 34], [57, 22], [53, 34], [57, 46]], '#5a9be0', INK, 2.2);
+    poly([[25, 25], [31, 13], [37, 25]], '#f2a04c', INK, 2);
+    poly([[28, 43], [34, 51], [37, 43]], '#f2a04c', INK, 1.8);
+    ell(28, 34, 18, 11, 0, '#7fb6e8', INK, 2.2);
+    ell(26, 38.5, 12.5, 4.6, 0, '#dceffc', null, 0);
+    ell(27, 29, 12, 3.4, 0, 'rgba(60,130,210,0.5)', null, 0);
+    c.beginPath(); c.arc(23, 34, 6.5, -0.95, 0.95); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke();
+    circle(15.5, 31.5, 3.8, '#fffdf6', INK, 1.5); circle(15, 31.7, 2, '#2a1a12', null, 0);
+    circle(14.3, 31, 0.8, '#ffffff', null, 0);
+    line(9.5, 36.5, 13, 38, 1.8, INK);
+    for (var fs = 0; fs < 3; fs++) {
+      c.beginPath(); c.arc(30 + fs * 4.6, 33.5, 3.2, -0.7, 0.7); c.strokeStyle = 'rgba(50,110,180,0.55)'; c.lineWidth = 1.2; c.stroke();
+    }
+    circle(58, 12, 2.6, 'rgba(170,220,255,0.85)', '#7fb6e8', 1.2);
+    circle(52, 7.5, 1.7, 'rgba(200,236,255,0.9)', '#7fb6e8', 1);
+  } else if (key === 'carrot') {
+    /* 주황 당근 — 초록 잎이 달린 통통한 몸통 */
+    ell(25, 16, 4.4, 9, -0.55, '#4fa345', INK, 1.8);
+    ell(32.5, 12, 4.4, 10, 0, '#5fbf4a', INK, 1.8);
+    ell(40, 16, 4.4, 9, 0.55, '#4fa345', INK, 1.8);
+    c.beginPath();
+    c.moveTo(21, 24); c.lineTo(43, 24);
+    c.quadraticCurveTo(42, 42, 34, 56); c.quadraticCurveTo(32.5, 59, 31, 56);
+    c.quadraticCurveTo(22, 42, 21, 24); c.closePath();
+    c.fillStyle = '#f58a2e'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.2; c.stroke();
+    line(25, 30, 39, 30, 2, '#ffb560'); line(24.5, 38, 36, 38, 2, '#ffb560'); line(28, 46, 33, 46, 1.8, '#ffb560');
+    line(26, 27, 26, 42, 2.2, 'rgba(255,220,170,0.55)');
+    star4(48, 46, 5.4, '#ffe6a8');
+  } else if (key === 'bone') {
+    /* 크림색 뼈다귀 — 강아지가 제일 좋아하는 먹이 */
+    circle(17, 27, 7.8, INK, null, 0); circle(17, 39, 7.8, INK, null, 0);
+    circle(47, 27, 7.8, INK, null, 0); circle(47, 39, 7.8, INK, null, 0);
+    rr(14, 24, 36, 18, 9, INK, null, 0);
+    circle(17, 27, 6.2, '#f7ecd8', null, 0); circle(17, 39, 6.2, '#f7ecd8', null, 0);
+    circle(47, 27, 6.2, '#f7ecd8', null, 0); circle(47, 39, 6.2, '#f7ecd8', null, 0);
+    rr(15.5, 25.5, 33, 15, 7.5, '#f7ecd8', null, 0);
+    line(19, 28, 45, 28, 2.4, '#fffaf0'); line(19, 37.5, 45, 37.5, 1.8, '#e3d2b0');
+    circle(14.5, 25.5, 1.8, '#fffaf0', null, 0);
+    star4(53, 15, 5, '#ffe6a8');
+  } else if (key === 'seed') {
+    /* 베직 씨앗자루 — 병아리가 제일 좋아하는 먹이 */
+    c.beginPath();
+    c.moveTo(22, 27); c.lineTo(42, 27);
+    c.quadraticCurveTo(51, 43, 43, 55); c.lineTo(21, 55);
+    c.quadraticCurveTo(13, 43, 22, 27); c.closePath();
+    c.fillStyle = '#d9b77e'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.2; c.stroke();
+    line(20, 44, 44, 44, 2.4, '#8a5a33'); line(20, 44, 44, 44, 1.2, '#c49a5c');
+    rr(19, 21, 26, 8, 3.5, '#c49a5c', INK, 2);
+    line(21, 27.5, 43, 27.5, 2.2, '#8a5a33');
+    /* 자루 위로 쏟아지는 황금 씨앗 3알 + 어린 싸 */
+    ell(25, 17, 4.8, 2.9, -0.5, '#f2c94c', INK, 1.6);
+    ell(33, 14, 4.8, 2.9, 0.1, '#ffd95c', INK, 1.6);
+    ell(41, 17, 4.8, 2.9, 0.5, '#f2c94c', INK, 1.6);
+    line(33, 12, 34, 6, 1.8, '#4fa345'); ell(37.5, 6.5, 3.4, 2, -0.5, '#5fbf4a', INK, 1.4);
+    rr(27, 34, 12, 8, 2, '#f7ecd0', INK, 1.4);
+    circle(31, 38, 1.3, '#c99a2e', null, 0); circle(34.6, 38, 1.3, '#c99a2e', null, 0);
+  }
+  c.restore();
+}
+/* 먹이 낚시대 — 살짝 휜 나무 낚시대 + 낚싯줄 + 대롱대롱 달린 먹이.
+   mode: 1 = 핫바 아이콘(64 공간) · 0 = 1인칭 손 미리보기(232 공간) */
+function drawRodArt(c, S, bait, mode, b64) {
+  if (!b64) {
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, S, S);
+    c.imageSmoothingEnabled = true;
+    try { c.imageSmoothingQuality = 'high'; } catch (e) {}
+    var kk = S / 64;
+    c.scale(kk, kk);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+  }
+  var INK = '#3b2a1b';
+  function strokeCurve(pts, w, col) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i + 1 < pts.length; i += 2) c.quadraticCurveTo(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+    c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  }
+  /* 살짝 휜 나무 낚시대 (오른손 잡이 → 왼쪽 위로 띄운다) */
+  var rodPts = [[59, 60], [52, 30], [10, 9]];
+  strokeCurve(rodPts, 5.2, INK);
+  strokeCurve(rodPts, 3.4, '#b07a45');
+  strokeCurve([[57.5, 55], [50.5, 29.5], [13, 10.5]], 1.2, '#e6b877');
+  /* 손잡이(짙은 나무 + 끈) */
+  strokeCurve([[60.5, 62], [58, 54.5], [56.5, 50]], 6.4, INK);
+  strokeCurve([[60.5, 62], [58, 54.5], [56.5, 50]], 4.4, '#7d5330');
+  c.strokeStyle = '#e6b877'; c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(56.2, 52); c.lineTo(60.4, 51); c.moveTo(57.2, 55.5); c.lineTo(61.4, 54.5); c.stroke();
+  /* 릴 */
+  c.beginPath(); c.arc(50.5, 45, 3.8, 0, Math.PI * 2); c.fillStyle = '#8d97a6'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke();
+  c.beginPath(); c.arc(50.5, 45, 1.5, 0, Math.PI * 2); c.fillStyle = '#363b48'; c.fill();
+  /* 낚싯줄: 끝(10,9) → 아래로 늘어지며 대롱대롱 */
+  var linePts = [[10, 9], [4, 19], [13, 28], [11, 37]];
+  strokeCurve(linePts, 2.6, 'rgba(43,35,32,0.45)');
+  strokeCurve(linePts, 1.3, '#eef6ff');
+  /* 줄 끝 고리 */
+  c.beginPath(); c.arc(11.4, 38.5, 2.2, -0.4, Math.PI * 1.15); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke();
+  /* 대롱대롱 달린 먹이 (바이트 키 그리기) */
+  drawBaitMini(c, 11.4, 46.5, bait);
+}
+/* 낚시대 끝에 달린 작은 먹이 — 64 공간 기준 */
+function drawBaitMini(c, cx, cy, bait) {
+  var INK = '#3b2a1b';
+  c.save(); c.translate(cx, cy);
+  if (bait === 'fish') {
+    c.beginPath(); c.ellipse(0, 0, 6.2, 3.6, 0, 0, Math.PI * 2); c.fillStyle = '#7fb6e8'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.4; c.stroke();
+    c.beginPath(); c.moveTo(5.4, 0); c.lineTo(11, -4); c.lineTo(9.2, 0); c.lineTo(11, 4); c.closePath(); c.fillStyle = '#5a9be0'; c.fill(); c.stroke();
+    c.beginPath(); c.arc(-3.2, -0.6, 0.95, 0, Math.PI * 2); c.fillStyle = '#2a1a12'; c.fill();
+  } else if (bait === 'carrot') {
+    c.beginPath(); c.moveTo(-3.4, -6.4); c.lineTo(3.4, -6.4); c.quadraticCurveTo(3, 1, 0, 7.4); c.quadraticCurveTo(-3, 1, -3.4, -6.4); c.closePath();
+    c.fillStyle = '#f58a2e'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.4; c.stroke();
+    c.beginPath(); c.ellipse(0, -9, 2.4, 3.6, 0, 0, Math.PI * 2); c.fillStyle = '#5fbf4a'; c.fill(); c.stroke();
+  } else if (bait === 'bone') {
+    c.fillStyle = INK; c.beginPath(); c.arc(-6, -2.6, 3, 0, Math.PI * 2); c.arc(-6, 2.6, 3, 0, Math.PI * 2); c.arc(6, -2.6, 3, 0, Math.PI * 2); c.arc(6, 2.6, 3, 0, Math.PI * 2); c.fill();
+    c.fillRect(-6, -2.4, 12, 4.8);
+    c.fillStyle = '#f7ecd8'; c.beginPath(); c.arc(-6, -2.6, 2.1, 0, Math.PI * 2); c.arc(-6, 2.6, 2.1, 0, Math.PI * 2); c.arc(6, -2.6, 2.1, 0, Math.PI * 2); c.arc(6, 2.6, 2.1, 0, Math.PI * 2); c.fill();
+    c.fillRect(-6, -2.2, 12, 4.4);
+  } else if (bait === 'seed') {
+    c.beginPath(); c.ellipse(-3.6, 1.2, 3.6, 2.2, -0.5, 0, Math.PI * 2); c.fillStyle = '#f2c94c'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.3; c.stroke();
+    c.beginPath(); c.ellipse(3.2, 1.6, 3.6, 2.2, 0.4, 0, Math.PI * 2); c.fillStyle = '#ffd95c'; c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(0, -2.4, 3.6, 2.2, 0, 0, Math.PI * 2); c.fillStyle = '#f2c94c'; c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(0, -4); c.quadraticCurveTo(0.6, -8, 3.2, -9.4); c.strokeStyle = '#4fa345'; c.lineWidth = 1.6; c.stroke();
+  } else {
+    /* 사과 */
+    c.beginPath(); c.arc(0, 0.6, 5.4, 0, Math.PI * 2); c.fillStyle = '#e6454b'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke();
+    c.beginPath(); c.ellipse(-1.9, -1.2, 1.4, 2.4, -0.5, 0, Math.PI * 2); c.fillStyle = '#ff9d94'; c.fill();
+    c.beginPath(); c.moveTo(0.2, -4.6); c.lineTo(1, -7.6); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke();
+    c.beginPath(); c.ellipse(3.4, -7, 2.8, 1.5, -0.5, 0, Math.PI * 2); c.fillStyle = '#5fbf4a'; c.fill();
+  }
+  c.restore();
+}
+
 function drawBlockIcon(cv, id) {
   var c = cv.getContext('2d');
   c.imageSmoothingEnabled = false;
@@ -8591,21 +9760,31 @@ function drawBlockIcon(cv, id) {
   c.drawImage(atlasCanvas, sx, sy, TILE_PX, TILE_PX, 0, 0, cv.width, cv.height);
 }
 
-var TOTAL_SLOTS = HOTBAR_ENTITY_BASE + 12;
+var TOTAL_SLOTS = HOTBAR_FOOD_BASE + FOOD_SLOTS.length;   /* v2.4: 48 블록·소품 + 12 생명 + 6 먹이·낚시대 = 66 */
 function slotLabel(gi) {
   if (gi < HOTBAR_ENTITY_BASE) { var d = BLOCK_DEF[HOTBAR[gi]]; return d ? d.name : ''; }
-  var kind = ENTITY_SLOTS[gi - HOTBAR_ENTITY_BASE];
-  if (!kind) return '';
-  return kind === 'remove' ? '제거 도구' : (kind === 'feed' ? '먹이(🍎)' : ENT_DEFS[kind].label);
+  if (gi < HOTBAR_FOOD_BASE) {
+    var kind = ENTITY_SLOTS[gi - HOTBAR_ENTITY_BASE];
+    if (!kind) return '';
+    return kind === 'remove' ? '제거 도구' : (kind === 'feed' ? '먹이(🍎)' : ENT_DEFS[kind].label);
+  }
+  var fk = FOOD_SLOTS[gi - HOTBAR_FOOD_BASE];
+  if (!fk) return '';
+  return fk === 'rod' ? '먹이 낚시대' : FOOD_DEFS[fk].label;
 }
 function slotIcon(cv, gi) {
   if (gi < HOTBAR_ENTITY_BASE) drawBlockIcon(cv, HOTBAR[gi]);
-  else drawEntityIcon(cv, ENTITY_SLOTS[gi - HOTBAR_ENTITY_BASE]);
+  else if (gi < HOTBAR_FOOD_BASE) drawEntityIcon(cv, ENTITY_SLOTS[gi - HOTBAR_ENTITY_BASE]);
+  else {
+    var fk = FOOD_SLOTS[gi - HOTBAR_FOOD_BASE];
+    if (fk === 'rod') drawRodArt(cv.getContext('2d'), cv.width, state.lureBait, 1);
+    else drawFoodArt(cv.getContext('2d'), cv.width, fk);
+  }
 }
 function buildHotbar() {
   elHotbar.innerHTML = '';
   var base = state.page * HOTBAR_PAGE_SIZE;
-  var count = state.page === HOTBAR_ENTITY_PAGE ? ENTITY_SLOTS.length : HOTBAR_PAGE_SIZE;
+  var count = state.page === HOTBAR_ENTITY_PAGE ? ENTITY_SLOTS.length : (state.page === HOTBAR_FOOD_PAGE ? FOOD_SLOTS.length : HOTBAR_PAGE_SIZE);
   for (var i = 0; i < count; i++) {
     (function (i) {
       var gi = base + i;
@@ -8614,13 +9793,16 @@ function buildHotbar() {
       if (!label) return;
       var isRemove = state.page === HOTBAR_ENTITY_PAGE && gi === HOTBAR_ENTITY_BASE + 9;
       var isPropIcon = gi < HOTBAR_ENTITY_BASE && isProp(HOTBAR[gi]);
+      var isFoodIcon = gi >= HOTBAR_FOOD_BASE && gi < TOTAL_SLOTS;
       var b = document.createElement('button');
       b.className = 'slot' + (gi === state.sel ? ' on' : '') + (isRemove ? ' danger' : '');
       b.setAttribute('data-slot', String(gi));
       b.setAttribute('aria-label', label);
       b.setAttribute('title', label);
+      if (gi >= HOTBAR_FOOD_BASE) b.setAttribute('data-food', FOOD_SLOTS[gi - HOTBAR_FOOD_BASE]);
+      if (isFoodIcon && state.lureOn && gi !== HOTBAR_ROD_SLOT && FOOD_SLOTS[gi - HOTBAR_FOOD_BASE] === state.lureBait) b.classList.add('bait');   /* 낚시대를 들었을 때 지금 달린 먹이 표시 */
       var cv = document.createElement('canvas');
-      if (isPropIcon) { cv.width = 64; cv.height = 64; cv.className = 'prop-ic'; }
+      if (isPropIcon || isFoodIcon) { cv.width = 64; cv.height = 64; cv.className = 'prop-ic'; }
       else { cv.width = 32; cv.height = 32; }
       slotIcon(cv, gi);
       b.appendChild(cv);
@@ -8646,12 +9828,15 @@ function setPage(p, silent) {
   var np = clamp(p | 0, 0, HOTBAR_PAGES - 1);
   var changed = np !== state.page;
   state.page = np;
-  var maxSel = np === HOTBAR_ENTITY_PAGE ? HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1 : HOTBAR_ENTITY_BASE - 1;
+  var maxSel = np === HOTBAR_ENTITY_PAGE ? HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1 : (np === HOTBAR_FOOD_PAGE ? HOTBAR_ROD_SLOT : HOTBAR_ENTITY_BASE - 1);
   state.sel = clamp(np * HOTBAR_PAGE_SIZE + (state.sel % HOTBAR_PAGE_SIZE), np * HOTBAR_PAGE_SIZE, maxSel);
   if (changed) state.propRot = null;   /* v2.3: 다른 탭으로 옴기면 다음 놓을 방향은 다시 자동 */
+  /* v2.4: 먹이 탭을 떠나면 먹이 낚시대를 집어넣는다(유인 해제) */
+  state.lureOn = (state.page === HOTBAR_FOOD_PAGE && state.sel === HOTBAR_ROD_SLOT);
   buildHotbar();
   syncPageChip();
   updateHandBlock(true);
+  syncHotbarFold();
   if (typeof syncRotateBtn === 'function') syncRotateBtn();
   savePrefs();
   if (!silent) { sfx('select'); showSelName(slotLabel(state.sel), 1200); }
@@ -8659,15 +9844,34 @@ function setPage(p, silent) {
 
 function selectSlot(i) {
   var prev = state.sel;
-  state.sel = clamp(i | 0, 0, TOTAL_SLOTS - 1);
+  i = clamp(i | 0, 0, TOTAL_SLOTS - 1);
+  /* v2.4: 먹이 낚시대를 들고 먹이 칸을 탭하면 낚시대를 유지한 채 끝에 달린 먹이만 교체 */
+  if (state.lureOn && Math.floor(i / HOTBAR_PAGE_SIZE) === HOTBAR_FOOD_PAGE && i !== HOTBAR_ROD_SLOT) {
+    var swapFk = FOOD_SLOTS[i - HOTBAR_FOOD_BASE];
+    if (swapFk && swapFk !== 'rod') {
+      state.lureBait = swapFk;
+      updateHandBlock(true);
+      buildHotbar();
+      showSelName('낚시대 먹이 · ' + FOOD_DEFS[swapFk].name, 1400);
+      if (typeof showToast === 'function') showToast('낚시대 먹이를 ' + FOOD_DEFS[swapFk].name + koJosa(FOOD_DEFS[swapFk].name, '으로', '로') + ' 바꿨어요!');
+      sfx('select');
+      savePrefs();
+      return;
+    }
+  }
+  state.sel = i;
   if (state.page === HOTBAR_ENTITY_PAGE) state.sel = clamp(state.sel, HOTBAR_ENTITY_BASE, HOTBAR_ENTITY_BASE + ENTITY_SLOTS.length - 1);
+  if (state.page === HOTBAR_FOOD_PAGE) state.sel = clamp(state.sel, HOTBAR_FOOD_BASE, HOTBAR_ROD_SLOT);
   var pg = Math.floor(state.sel / HOTBAR_PAGE_SIZE);
   if (pg !== state.page) { state.page = pg; syncPageChip(); buildHotbar(); }
+  state.lureOn = (state.page === HOTBAR_FOOD_PAGE && state.sel === HOTBAR_ROD_SLOT);
   var slots = elHotbar.children;
   var base = state.page * HOTBAR_PAGE_SIZE;
   for (var k = 0; k < slots.length; k++) slots[k].classList.toggle('on', (base + k) === state.sel);
+  if (state.page === HOTBAR_FOOD_PAGE && state.lureOn) buildHotbar();   /* 먹이 표시 갱신 */
   showSelName(slotLabel(state.sel), 1400);
   if (state.sel !== prev) { state.propRot = null; updateHandBlock(true); handSwapFx(); }
+  else if (state.page === HOTBAR_FOOD_PAGE) updateHandBlock(true);
   if (typeof syncRotateBtn === 'function') syncRotateBtn();
   sfx('select');
   savePrefs();
@@ -8798,14 +10002,45 @@ function updateHandBlock(force) {
   if (!force && handBlockId === key) return;
   handBlockId = key;
   if (!elHandBlock) return;
+  if (elHand) elHand.classList.toggle('lure', !!state.lureOn);
   if (state.page === HOTBAR_ENTITY_PAGE) {
     var kind = ENTITY_SLOTS[state.sel - HOTBAR_ENTITY_BASE];
     drawEntityIcon(elHandBlock, kind || 'remove');
+  } else if (state.page === HOTBAR_FOOD_PAGE) {
+    /* v2.4 6 먹이 탭: 먹이 5종은 큼직한 벡터 손 미리보기, 낚시대는 살짝 휜 나무 낚싯대 + 줄 + 먹이 */
+    var fk = FOOD_SLOTS[state.sel - HOTBAR_FOOD_BASE];
+    if (fk === 'rod') drawRodArt(elHandBlock.getContext('2d'), elHandBlock.width, state.lureBait, 0);
+    else drawFoodArt(elHandBlock.getContext('2d'), elHandBlock.width, fk);
   } else {
     var hid = HOTBAR[state.sel];
     if (isProp(hid)) drawPropHand(elHandBlock, hid, (state.propRot !== null) ? state.propRot : 0);
     else drawIsoBlock(elHandBlock, hid);
   }
+}
+
+/* v2.4: 블록 창(핫바) 접기/펼치기 — ▾ 를 탭하면 핫바·탭·이름표를 깔끔하게 숨기고 ▴ 로 다시 펼친다 */
+function syncHotbarFold() {
+  document.body.classList.toggle('hb-collapsed', !!state.hbFold);
+  var b = document.getElementById('btnHotbarFold');
+  if (b) {
+    b.textContent = state.hbFold ? '▴' : '▾';
+    b.setAttribute('aria-expanded', state.hbFold ? 'false' : 'true');
+    b.setAttribute('aria-label', state.hbFold ? '블록 창 펼치기' : '블록 창 접기');
+    b.title = state.hbFold ? '블록 창 펼치기' : '블록 창 접기';
+  }
+}
+function toggleHotbarFold(force) {
+  state.hbFold = (typeof force === 'boolean') ? force : !state.hbFold;
+  syncHotbarFold();
+  sfx('ui');
+  savePrefs();
+  return state.hbFold;
+}
+/* 6 먹이 탭에서 땀·빈 곳을 톡 눌렀을 때 안내 (먹이는 동물에게, 낚시대는 들고 있으면 동물이 따라와요) */
+function foodPagePlaceHint() {
+  var fk = FOOD_SLOTS[state.sel - HOTBAR_FOOD_BASE];
+  if (fk === 'rod' || state.lureOn) { showToast('낚시대를 들면 끌리는 동물이 총총 따라와요! 🎣'); sfx('pop'); }
+  else { showToast('먹이를 줄 동물을 톡 눌러 주세요'); sfx('pop'); }
 }
 
 /* v2.0: 3단계 스윙용 픽셀아트 다이아 곡갱이 — 손잡이 끝(우하단)이 피벗, 머리는 좌상단 십자선 방향 */
@@ -9403,7 +10638,7 @@ function doTouchDig(cx, cy) {
   var e = touchEntityAt(cx, cy);
   if (e) {
     if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + 9) removeEntityByUser(e);
-    else if (typeof isFeedToolSelected === 'function' && isFeedToolSelected()) feedEntity(e);
+    else if (typeof isFeedToolSelected === 'function' && isFeedToolSelected()) feedEntity(e, selectedFoodKey());
     else petEntity(e);
     return true;
   }
@@ -9422,7 +10657,7 @@ function doTouchTap(cx, cy) {
   var eTap = touchEntityAt(cx, cy);
   if (eTap) {
     if (state.page === HOTBAR_ENTITY_PAGE && state.sel === HOTBAR_ENTITY_BASE + 9) { removeEntityByUser(eTap); return true; }
-    if (typeof isFeedToolSelected === 'function' && isFeedToolSelected()) { feedEntity(eTap); return true; }
+    if (typeof isFeedToolSelected === 'function' && isFeedToolSelected()) { feedEntity(eTap, selectedFoodKey()); return true; }
     petEntity(eTap);
     return true;
   }
@@ -9433,6 +10668,13 @@ function doTouchTap(cx, cy) {
     if (!hitE) return false;
     placeEntityFromSlot(hitE);
     return true;
+  }
+  if (state.page === HOTBAR_FOOD_PAGE) {
+    var hitF = raycastAt(cx, cy, 7);
+    /* 먹이·낚시대를 들고 소품을 톡 누르면 소품 상호작용은 그대로 */
+    if (hitF) { var fb0 = getBlock(hitF.x, hitF.y, hitF.z); if (isProp(fb0)) return interactProp(hitF.x, hitF.y, hitF.z, fb0); }
+    foodPagePlaceHint();
+    return false;
   }
   var hit = raycastAt(cx, cy, 7);
   if (!hit) return false;
@@ -9643,6 +10885,9 @@ bindHold(document.getElementById('btnFly'), function () { toggleFlyMode(); }, nu
   /* v2.3: ↻ 회전 버튼 — 44×44 탭 영역, 눌린 틴 표시 */
   var br = document.getElementById('btnRotate');
   if (br) br.addEventListener('click', function (e) { e.preventDefault(); rotateAction(); });
+  /* v2.4: ▾ 핫바 접기/펼치기 버튼 */
+  var bf = document.getElementById('btnHotbarFold');
+  if (bf) bf.addEventListener('click', function (e) { e.preventDefault(); toggleHotbarFold(); });
 })();
 
 /* ---------------- HUD ---------------- */
@@ -9694,9 +10939,10 @@ window.addEventListener('keydown', function (e) {
   if (k === 'f') { toggleFlyMode(); return; }
   if (k === 'z') { undoLastEdit(); return; }
   if (k === 'r') { rotateAction(); return; }
+  if (k === 'h') { toggleHotbarFold(); return; }
   if (k >= '1' && k <= '9') selectSlot(state.page * HOTBAR_PAGE_SIZE + parseInt(k, 10) - 1);
   if (k === '0') selectSlot(state.page * HOTBAR_PAGE_SIZE + 9);
-  if (k === '-' || k === '=') { if (state.page !== HOTBAR_ENTITY_PAGE) selectSlot(state.page * HOTBAR_PAGE_SIZE + (k === '-' ? 10 : 11)); }
+  if (k === '-' || k === '=') { if (state.page !== HOTBAR_ENTITY_PAGE && state.page !== HOTBAR_FOOD_PAGE) selectSlot(state.page * HOTBAR_PAGE_SIZE + (k === '-' ? 10 : 11)); }
   /* v2.0.1: 비행 중에는 Q/C=하강, E=상승 키로 쓴다. 걷기 중에는 기존대로 Q/E 페이지 전환 */
   if (k === 'q') { if (!player.fly) setPage(state.page - 1); }
   if (k === 'e') { if (!player.fly) setPage(state.page + 1); }
@@ -9780,17 +11026,19 @@ function boot() {
   generateWorld(20260101);
   loadWorldsMeta();
   loadSave();
+  var SP0 = activeSpawn();
   if (!safeGet(slotKey('player'))) {
-    player.x = SPAWN.x; player.z = SPAWN.z; player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
-    player.y = surfaceY(SPAWN.x, SPAWN.z) + 0.02;
+    player.x = SP0.x; player.z = SP0.z; player.yaw = SP0.yaw; player.pitch = SP0.pitch;
+    player.y = surfaceY(SP0.x, SP0.z) + 0.02;
   }
   if (collides(player.x, player.y, player.z)) {
-    player.x = SPAWN.x; player.z = SPAWN.z; player.y = surfaceY(SPAWN.x, SPAWN.z) + 1.2;
+    player.x = SP0.x; player.z = SP0.z; player.y = surfaceY(SP0.x, SP0.z) + 1.2;
   }
   wasInWaterFlag = inWater();
   syncShell();
   buildHotbar();
   syncPageChip();
+  syncHotbarFold();
   syncFlyButton();
   syncZoomUI();
   buildPickSprite();
@@ -9811,7 +11059,7 @@ function boot() {
   if (typeof syncRotateBtn === 'function') syncRotateBtn();
   document.getElementById('boot').classList.add('hide');
   requestAnimationFrame(loop);
-  window.__bwBuild = '2.3.0';
+  window.__bwBuild = '2.4.0';
   window.__bwEngine = use2D ? '2d' : 'webgl';
   window.__bwEngineName = use2D ? 'canvas2d' : glName;
   window.__bwReady = true;
@@ -9866,6 +11114,45 @@ window.__bwUndoInfo = function () {
 window.__bwUndo = function () { return undoLastEdit(); };
 window.__bwUnderwater = function () { return { underwater: eyeSubmerged(), flag: underwaterOn, eyeY: camBasis.eye ? +camBasis.eye[1].toFixed(3) : null, surfaceY: WATER_LEVEL + 0.88 }; };
 window.__bwJumpInfo = function () { return { lastTap: jumpTap.last, fly: player.fly }; };
+
+/* v2.4 검수용 API — 먹이·낚시대·지도 템플릿·핫바 접기 */
+window.__bwLureInfo = function () {
+  return {
+    on: !!state.lureOn, bait: state.lureBait, foodKeys: FOOD_KEYS.slice(),
+    page: state.page, sel: state.sel, selLabel: slotLabel(state.sel),
+    handLure: !!(elHand && elHand.classList.contains('lure')),
+    roam: (typeof LURE_RADIUS_LIKE !== 'undefined') ? { like: LURE_RADIUS_LIKE, fav: LURE_RADIUS_FAV } : null,
+    attracted: (typeof entities !== 'undefined') ? entities.map(function (e) { return { k: e.k, lure: e.lure | 0, d: +Math.hypot(player.x - e.x, player.z - e.z).toFixed(2), x: +e.x.toFixed(2), z: +e.z.toFixed(2) }; }).filter(function (o) { return o.lure > 0; }) : [],
+    allDists: (typeof entities !== 'undefined') ? entities.filter(function (e) { return e.def.group === 'animal'; }).map(function (e) { return { k: e.k, d: +Math.hypot(player.x - e.x, player.z - e.z).toFixed(2), lure: e.lure | 0 }; }) : []
+  };
+};
+window.__bwTemplateInfo = function () {
+  return {
+    active: getSlotTemplate(worlds.active),
+    templates: { 1: getSlotTemplate(1), 2: getSlotTemplate(2), 3: getSlotTemplate(3) },
+    spawn: activeSpawn(), special: COZY,
+    templateProps: Object.keys(TEMPLATE_PROP_META).length
+  };
+};
+window.__bwHotbarInfo = function () {
+  var slots = document.querySelectorAll('#hotbar .slot');
+  var el = document.getElementById('hotbar');
+  var r = el.getBoundingClientRect();
+  var cs = getComputedStyle(el);
+  var fb = document.getElementById('btnHotbarFold');
+  var fr = fb.getBoundingClientRect();
+  return {
+    fold: !!state.hbFold, page: state.page, sel: state.sel, slots: slots.length,
+    labels: [].map.call(slots, function (b) { return b.getAttribute('aria-label'); }),
+    ds: [].map.call(slots, function (b) { return +b.getAttribute('data-slot'); }),
+    bait: [].map.call(slots, function (b) { return b.classList.contains('bait') ? b.getAttribute('data-food') : null; }).filter(Boolean),
+    rect: { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) },
+    visible: !!(el.offsetParent || el.getClientRects().length) && cs.display !== 'none' && cs.visibility !== 'hidden',
+    foldRect: { x: +fr.x.toFixed(1), y: +fr.y.toFixed(1), w: +fr.width.toFixed(1), h: +fr.height.toFixed(1) },
+    foldText: fb.textContent, foldHidden: fb.hidden, foldVisible: !!(fb.getClientRects().length) && getComputedStyle(fb).visibility !== 'hidden',
+    chipVisible: document.getElementById('pageChip').getClientRects().length > 0
+  };
+};
 
 /* v2.3 검수용 API — 소품 상태·회전·앉기·불꽃 크기 */
 window.__bwPropInfo = function (x, y, z) {
